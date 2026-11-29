@@ -1,0 +1,7 @@
+variable,etiqueta,f_anova,p_anova,p_bonferroni,significativo_005,significativo_bonferroni
+total_veterinarias,Clínicas veterinarias,5.0133,0.007371343210614051,0.04422805926368431,True,True
+total_pet_shops,Tiendas de mascotas,4.2515,0.015344647520089976,0.09206788512053986,True,False
+pct_micro,% microempresas (0-5),7.3561,0.0007952936549440648,0.004771761929664388,True,True
+tamano_medio_personal,Personal promedio,8.0447,0.0004166066178309298,0.0024996397069855787,True,True
+dist_vet_km,Distancia a vet. cercana (km),10.4543,4.456444432846768e-05,0.00026738666597080605,True,True
+antiguedad_media_anios,Antigüedad media (años),4.9847,0.007576440284337707,0.045458641706026245,True,True

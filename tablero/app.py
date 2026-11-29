@@ -59,6 +59,15 @@ denue = leer(denue_geo_path) if denue_geo_path.exists() else pd.DataFrame()
 denue_resumen_path = ORO / "denue_resumen_municipal.csv"
 resumen_muni = leer(denue_resumen_path) if denue_resumen_path.exists() else pd.DataFrame()
 
+pca_agebs_path = SALIDAS / "multivariado" / "pca_agebs.csv"
+pca_agebs = leer(pca_agebs_path) if pca_agebs_path.exists() else pd.DataFrame()
+pca_var_path = SALIDAS / "multivariado" / "pca_varianza.csv"
+pca_var = leer(pca_var_path) if pca_var_path.exists() else pd.DataFrame()
+pca_cargas_path = SALIDAS / "multivariado" / "pca_cargas.csv"
+pca_cargas = leer(pca_cargas_path) if pca_cargas_path.exists() else pd.DataFrame()
+manova_path = SALIDAS / "multivariado" / "manova_resultados.csv"
+manova_res = leer(manova_path) if manova_path.exists() else pd.DataFrame()
+
 st.title("🐾 Observatorio veterinario de Colima")
 st.caption(
     "Trusted Data Lab · Ingresos de servicios veterinarios para mascotas (INEGI, SCIAN 541941), "
@@ -89,11 +98,12 @@ c2.metric(
 c3.metric("Dólar FIX (último mes)", f"${usd['usd_media'].iloc[-1]:.2f}")
 c4.metric("Última captura", f"{bitacora['timestamp_utc'].max():%d/%m/%Y %H:%M} UTC")
 
-tab_pron, tab_hist, tab_geo, tab_cal = st.tabs(
+tab_pron, tab_hist, tab_geo, tab_pca, tab_cal = st.tabs(
     [
         "Pronóstico",
         "Historia y dólar",
         "Mapa geoespacial (DENUE)",
+        "Mapa multivariado (PCA)",
         "Calidad y linaje",
     ]
 )
@@ -242,6 +252,76 @@ with tab_geo:
         st.warning(
             "Datos del DENUE pendientes: la captura real empieza en cuanto se configure el token "
             "de la API del DENUE. Este mapa no muestra datos de ejemplo."
+        )
+
+# ---------------------------------------------------------------- Multivariado (PCA + MANOVA)
+with tab_pca:
+    st.subheader("🧭 Mapa de perfiles multivariados por AGEB urbana (PCA y MANOVA)")
+    if not pca_agebs.empty and not pca_var.empty:
+        v1 = float(pca_var.loc[0, "varianza_explicada_pct"])
+        v2 = float(pca_var.loc[1, "varianza_explicada_pct"])
+        st.info(
+            "**Para el cliente veterinario:** proyectamos las **240 AGEBs urbanas** de Colima en dos "
+            f"ejes que resumen el **{v1 + v2:.1f} %** de la variación de 6 indicadores del DENUE. "
+            "**PC1 (horizontal)** mide la *escala y profesionalización* (a la derecha hay clínicas "
+            "más grandes y menos microempresas); **PC2 (vertical)** mide la *madurez y densidad de "
+            "tiendas de mascotas* (arriba hay más tiendas y negocios más antiguos). "
+            "El contraste **MANOVA** confirma diferencias significativas entre las tres zonas "
+            "(Pillai = 0.222, p < 0.0001; permutación p = 0.002): **Valle Tecomán-Armería** tiene "
+            "alta densidad de tiendas antiguas pero **4.4× mayor distancia** a la clínica "
+            "veterinaria más cercana (2.76 km vs. 0.63 km en Colima-Villa de Álvarez)."
+        )
+
+        zonas_pca = ["Todas"] + sorted(pca_agebs["zona_urbana"].unique().tolist())
+        zona_pca_sel = st.selectbox("Resaltar zona urbana en el mapa PCA:", zonas_pca)
+        df_pca_plot = (
+            pca_agebs if zona_pca_sel == "Todas" else pca_agebs[pca_agebs["zona_urbana"] == zona_pca_sel]
+        )
+
+        chart_pca = (
+            alt.Chart(df_pca_plot)
+            .mark_circle(size=75, opacity=0.75)
+            .encode(
+                x=alt.X("PC1:Q", title=f"PC1 ({v1:.1f} %) · Escala y profesionalización"),
+                y=alt.Y("PC2:Q", title=f"PC2 ({v2:.1f} %) · Madurez y densidad de tiendas"),
+                color=alt.Color("zona_urbana:N", title="Zona urbana"),
+                tooltip=[
+                    "ageb_id:N",
+                    "municipio:N",
+                    "zona_urbana:N",
+                    alt.Tooltip("total_veterinarias:Q", title="Veterinarias"),
+                    alt.Tooltip("total_pet_shops:Q", title="Tiendas"),
+                    alt.Tooltip("dist_vet_km:Q", title="Dist. vet. (km)", format=".2f"),
+                    alt.Tooltip("pct_micro:Q", title="% micro", format=".1f"),
+                    alt.Tooltip("PC1:Q", format=".2f"),
+                    alt.Tooltip("PC2:Q", format=".2f"),
+                ],
+            )
+            .interactive()
+        )
+        st.altair_chart(chart_pca, width="stretch")
+
+        col_pca1, col_pca2 = st.columns(2)
+        with col_pca1:
+            st.markdown("#### Cargas de los componentes (PC1 a PC3)")
+            if not pca_cargas.empty:
+                st.dataframe(
+                    pca_cargas[["etiqueta", "PC1", "PC2", "PC3"]],
+                    hide_index=True,
+                    width="stretch",
+                )
+        with col_pca2:
+            st.markdown("#### Contraste MANOVA (3 zonas urbanas)")
+            if not manova_res.empty:
+                st.dataframe(
+                    manova_res[["estadistico", "valor", "f_value", "p_value"]],
+                    hide_index=True,
+                    width="stretch",
+                )
+    else:
+        st.warning(
+            "Salidas del análisis multivariado no encontradas. "
+            "Ejecuta `python -m laboratorio.multivariado`."
         )
 
 # ---------------------------------------------------------------- Calidad

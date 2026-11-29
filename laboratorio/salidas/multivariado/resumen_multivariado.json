@@ -1,0 +1,99 @@
+{
+  "n_agebs_total_colima": 271,
+  "n_agebs_urbanas_e0": 240,
+  "conteo_zonas": {
+    "Metropolitana Colima-Villa de Álvarez": 123,
+    "Valle Tecomán-Armería": 63,
+    "Costera Manzanillo": 54
+  },
+  "variables": [
+    "total_veterinarias",
+    "total_pet_shops",
+    "pct_micro",
+    "tamano_medio_personal",
+    "dist_vet_km",
+    "antiguedad_media_anios"
+  ],
+  "mardia": {
+    "n": 240,
+    "p": 6,
+    "b1p_asimetria": 61.6562,
+    "chi2_asimetria": 2505.9885,
+    "gl_asimetria": 56,
+    "p_asimetria": 0.0,
+    "b2p_curtosis": 101.4726,
+    "z_curtosis": 42.5887,
+    "p_curtosis": 0.0,
+    "normal_multivariada": false
+  },
+  "pca_var_pc1_pc2_pct": 52.01,
+  "pca_var_pc1_pc3_pct": 71.4,
+  "manova": [
+    {
+      "estadistico": "Wilks' lambda",
+      "valor": 0.7828,
+      "num_df": 12,
+      "den_df": 464.0,
+      "f_value": 5.0372,
+      "p_value": 6.622260373044527e-08
+    },
+    {
+      "estadistico": "Pillai's trace",
+      "valor": 0.2221,
+      "num_df": 12,
+      "den_df": 466.0,
+      "f_value": 4.8508,
+      "p_value": 1.5137745914227932e-07
+    },
+    {
+      "estadistico": "Hotelling-Lawley trace",
+      "valor": 0.2713,
+      "num_df": 12,
+      "den_df": 357.8157,
+      "f_value": 5.2294,
+      "p_value": 4.034190964644348e-08
+    },
+    {
+      "estadistico": "Roy's greatest root",
+      "valor": 0.2461,
+      "num_df": 6,
+      "den_df": 233.0,
+      "f_value": 9.5573,
+      "p_value": 2.145542986688967e-09
+    }
+  ],
+  "manova_permutacion": {
+    "pillai_observado": 0.2221,
+    "n_permutaciones": 500,
+    "p_permutacion": 0.002
+  },
+  "resumen_zonas": [
+    {
+      "zona_urbana": "Costera Manzanillo",
+      "total_veterinarias": 0.481,
+      "total_pet_shops": 1.796,
+      "pct_micro": 83.881,
+      "tamano_medio_personal": 3.647,
+      "dist_vet_km": 0.782,
+      "antiguedad_media_anios": 7.92
+    },
+    {
+      "zona_urbana": "Metropolitana Colima-Villa de Álvarez",
+      "total_veterinarias": 0.585,
+      "total_pet_shops": 1.52,
+      "pct_micro": 78.009,
+      "tamano_medio_personal": 4.664,
+      "dist_vet_km": 0.632,
+      "antiguedad_media_anios": 8.223
+    },
+    {
+      "zona_urbana": "Valle Tecomán-Armería",
+      "total_veterinarias": 0.222,
+      "total_pet_shops": 2.175,
+      "pct_micro": 95.595,
+      "tamano_medio_personal": 2.898,
+      "dist_vet_km": 2.755,
+      "antiguedad_media_anios": 10.324
+    }
+  ]
+}

@@ -22,3 +22,5 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-28,20:00,21:30,0,codigo,"Optimizacion del pipeline: Parquet Snappy en Plata/Oro y vectorizacion de validar_denue (en pareja)"
 2026-11-28,21:30,22:30,0,pruebas,"Medicion cuantitativa Antes vs Despues (tiempo, RAM, disco y errores de esquema) en laboratorio/optimizacion.py (en pareja)"
 2026-11-28,22:30,23:15,0,documentacion,"Publicacion de dataset curado CC BY 4.0, datasheet.md, ficha E3 y relatoria E3 (en pareja)"
+2026-11-29,00:00,01:15,0,codigo,"Analisis multivariado E3 (Mardia, Mahalanobis, PCA, MANOVA) y pestana Mapa PCA en tablero (en pareja)"
+2026-11-29,01:15,02:30,0,documentacion,"Cierre de auditoria, modelos de proceso MoProSoft/CMMI, retrospectiva PSP, tendencias DataOps y solicitud Sello TDL (en pareja)"

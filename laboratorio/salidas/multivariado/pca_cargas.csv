@@ -1,0 +1,7 @@
+variable,etiqueta,PC1,PC2,PC3,PC4,PC5,PC6
+total_veterinarias,Clínicas veterinarias,0.2164,0.1889,0.7746,-0.3649,-0.4289,-0.0204
+total_pet_shops,Tiendas de mascotas,-0.0206,0.8082,0.071,-0.3326,0.4802,-0.0119
+pct_micro,% microempresas (0-5),-0.9279,-0.0203,0.2235,-0.0048,0.0101,0.2975
+tamano_medio_personal,Personal promedio,0.9349,0.058,-0.1747,-0.048,-0.0208,0.2988
+dist_vet_km,Distancia a vet. cercana (km),-0.2916,0.1964,-0.6871,-0.5017,-0.3906,-0.0038
+antiguedad_media_anios,Antigüedad media (años),-0.0555,0.7203,-0.0751,0.6094,-0.3179,0.004

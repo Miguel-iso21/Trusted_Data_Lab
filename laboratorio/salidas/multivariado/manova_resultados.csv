@@ -1,0 +1,5 @@
+estadistico,valor,num_df,den_df,f_value,p_value
+Wilks' lambda,0.7828,12,464.0,5.0372,6.622260373044527e-08
+Pillai's trace,0.2221,12,466.0,4.8508,1.5137745914227932e-07
+Hotelling-Lawley trace,0.2713,12,357.8157,5.2294,4.034190964644348e-08
+Roy's greatest root,0.2461,6,233.0,9.5573,2.145542986688967e-09

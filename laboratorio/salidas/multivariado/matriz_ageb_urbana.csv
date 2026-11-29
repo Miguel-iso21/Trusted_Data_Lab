@@ -1,0 +1,241 @@
+ageb_id,municipio,zona_urbana,total_establecimientos,total_veterinarias,total_pet_shops,total_esteticas,pct_micro,tamano_medio_personal,antiguedad_media_anios,lat_centro,lon_centro,dist_vet_km
+Armería-0039,Armería,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,13.2639,18.920193213333334,-104.06840764333333,11.0717
+Armería-0081,Armería,Valle Tecomán-Armería,3,1,2,0,100.0,2.5,11.5972,18.940434826666664,-103.96584638666667,0.066
+Armería-0109,Armería,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,10.125,18.932664186666667,-103.97196207666667,1.1431
+Armería-0147,Armería,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,7.0,18.941477685000002,-103.9711351,0.6022
+Armería-0151,Armería,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,8.1806,18.94401402,-103.96637659333334,0.361
+Armería-0166,Armería,Valle Tecomán-Armería,2,1,1,0,100.0,2.5,7.0417,18.937999835,-103.955272095,0.0787
+Armería-019A,Armería,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,7.0417,18.93985095,-103.9640055,0.1903
+Armería-0202,Armería,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,16.375,18.93578709666667,-103.96319642666667,0.2031
+Armería-0217,Armería,Valle Tecomán-Armería,1,1,0,0,100.0,2.5,16.375,18.93631419,-103.96134789,0.0
+Armería-0221,Armería,Valle Tecomán-Armería,4,0,4,0,75.0,3.875,9.8542,18.960240225,-103.95542618500001,2.3957
+Armería-0236,Armería,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,9.2083,18.96297842,-103.95390538000001,2.7113
+Armería-0255,Armería,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,18.93121034,-103.97833651,1.7313
+Armería-0325,Armería,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,5.3472,19.054016253333334,-103.932285,12.5936
+Armería-033A,Armería,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,19.04800884,-103.93160926,12.4189
+Armería-0382,Armería,Valle Tecomán-Armería,5,0,5,0,100.0,2.5,13.625,18.936850702,-103.96559949,0.4494
+Colima-0021,Colima,Metropolitana Colima-Villa de Álvarez,3,2,1,0,66.67,8.5,16.375,19.249965476666667,-103.69779916,0.4973
+Colima-020A,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,16.375,19.094976615,-103.62259202999999,16.2498
+Colima-0290,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,9.2083,19.25395639,-103.69770994,0.1678
+Colima-0318,Colima,Metropolitana Colima-Villa de Álvarez,4,1,3,0,25.0,9.75,5.875,19.25394866,-103.7202537725,0.4263
+Colima-0322,Colima,Metropolitana Colima-Villa de Álvarez,3,1,2,0,66.67,8.5,11.7917,19.25116158333333,-103.71892100999999,0.199
+Colima-0337,Colima,Metropolitana Colima-Villa de Álvarez,2,1,1,0,50.0,5.25,7.0417,19.249001385,-103.70842144,0.1928
+Colima-0341,Colima,Metropolitana Colima-Villa de Álvarez,3,1,2,0,66.67,4.3333,10.125,19.24580568,-103.71776103999998,0.3699
+Colima-0356,Colima,Metropolitana Colima-Villa de Álvarez,2,1,1,0,100.0,2.5,9.5,19.242383574999998,-103.70813817499999,0.0877
+Colima-0394,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.2317524,-103.68195202,1.0856
+Colima-0407,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.23315654,-103.67957862,1.0616
+Colima-0411,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,3.7917,19.25998412,-103.71838094,0.362
+Colima-0479,Colima,Metropolitana Colima-Villa de Álvarez,1,0,0,1,100.0,2.5,7.0417,19.20354049,-103.72089717,2.9725
+Colima-052A,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.23036606,-103.70030651,0.6324
+Colima-0534,Colima,Metropolitana Colima-Villa de Álvarez,3,1,2,0,100.0,2.5,8.6806,19.238462690000002,-103.69075074,0.107
+Colima-0549,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,2.0417,19.23394719,-103.69646974,0.2144
+Colima-0568,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,7.0417,19.23490585,-103.68702367,0.5812
+Colima-0572,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.23876455,-103.68723992,0.3095
+Colima-0676,Colima,Metropolitana Colima-Villa de Álvarez,3,1,2,0,100.0,2.5,16.375,19.259778633333333,-103.72776953333334,0.2392
+Colima-0680,Colima,Metropolitana Colima-Villa de Álvarez,3,2,0,1,66.67,8.5,8.4861,19.254442286666666,-103.72815813333334,0.1436
+Colima-0708,Colima,Metropolitana Colima-Villa de Álvarez,2,2,0,0,50.0,11.5,11.7083,19.24976836,-103.72758694999999,0.0508
+Colima-0712,Colima,Metropolitana Colima-Villa de Álvarez,3,1,2,0,66.67,8.5,11.7917,19.24750353,-103.72120235666667,0.2633
+Colima-0727,Colima,Metropolitana Colima-Villa de Álvarez,5,0,3,1,40.0,8.3,10.6417,19.252912622,-103.73399382,0.6189
+Colima-0731,Colima,Metropolitana Colima-Villa de Álvarez,7,3,4,0,71.43,5.8571,8.6964,19.24555300142857,-103.73872765285715,0.0535
+Colima-0750,Colima,Metropolitana Colima-Villa de Álvarez,9,2,7,0,77.78,5.1111,10.625,19.23842091111111,-103.72898783555556,0.3287
+Colima-0765,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,7.625,19.23325182,-103.72526661,0.5824
+Colima-077A,Colima,Metropolitana Colima-Villa de Álvarez,8,2,6,0,100.0,2.5,9.8333,19.240905975,-103.72133887875,0.2104
+Colima-0784,Colima,Metropolitana Colima-Villa de Álvarez,3,0,3,0,66.67,4.3333,13.2639,19.232005923333332,-103.71417041,0.627
+Colima-0799,Colima,Metropolitana Colima-Villa de Álvarez,1,1,0,0,100.0,2.5,2.0417,19.23462342,-103.71945984,0.0
+Colima-0801,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,3.0417,19.23112312,-103.72457008,0.6628
+Colima-0816,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.22747413,-103.73158364,0.6441
+Colima-0835,Colima,Metropolitana Colima-Villa de Álvarez,1,1,0,0,100.0,2.5,2.0417,19.25848061,-103.71532223,0.0
+Colima-084A,Colima,Metropolitana Colima-Villa de Álvarez,4,2,2,0,50.0,5.25,12.7917,19.24123775,-103.6968916375,0.0221
+Colima-0854,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.23623725,-103.69807142,0.1301
+Colima-0873,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.24169946,-103.70178958,0.2981
+Colima-0888,Colima,Metropolitana Colima-Villa de Álvarez,5,2,3,0,100.0,2.5,7.0083,19.239187498,-103.71194187399999,0.3567
+Colima-0892,Colima,Metropolitana Colima-Villa de Álvarez,3,0,3,0,66.67,4.3333,13.4306,19.238743496666668,-103.70706107,0.3946
+Colima-0939,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,1.625,19.23683175,-103.71179334,0.5467
+Colima-0958,Colima,Metropolitana Colima-Villa de Álvarez,4,2,2,0,100.0,2.5,3.1875,19.23524527,-103.69880319,0.0947
+Colima-1000,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,5.5417,19.22498821,-103.69715798,1.2087
+Colima-1015,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,50.0,11.5,12.7083,19.22660781,-103.69753328,1.031
+Colima-102A,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,11.9583,19.226509655,-103.70461785,1.192
+Colima-1053,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.26407088,-103.71134158,0.749
+Colima-1068,Colima,Metropolitana Colima-Villa de Álvarez,2,2,0,0,50.0,11.5,9.2083,19.271712604999998,-103.713039435,0.2795
+Colima-1072,Colima,Metropolitana Colima-Villa de Álvarez,2,0,1,1,50.0,5.25,14.1667,19.2663116,-103.71766199,0.6532
+Colima-1087,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,7.0417,19.24596505,-103.689760045,0.7202
+Colima-1091,Colima,Metropolitana Colima-Villa de Álvarez,2,1,1,0,100.0,2.5,7.0417,19.241151235,-103.68472055500001,0.0764
+Colima-1176,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.23482639,-103.75185581,0.1969
+Colima-1246,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,2.0417,19.23356455,-103.69028504,0.4994
+Colima-1250,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,5.5417,19.23202967,-103.69226872,0.6364
+Colima-1265,Colima,Metropolitana Colima-Villa de Álvarez,8,0,7,1,87.5,7.25,9.7813,19.24816725625,-103.73019210875,0.3294
+Colima-127A,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.24609266,-103.73249032,0.3088
+Colima-1299,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,50.0,11.5,7.0,19.240814375,-103.688891745,0.3652
+Colima-1301,Colima,Metropolitana Colima-Villa de Álvarez,2,1,1,0,50.0,11.5,2.0417,19.27851336,-103.70996886,0.3112
+Colima-1316,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.23924067,-103.7621058,0.9987
+Colima-1320,Colima,Metropolitana Colima-Villa de Álvarez,4,0,2,2,100.0,2.5,4.5208,19.22910897,-103.7665386975,1.2737
+Colima-1354,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.22616881,-103.71369085,1.1183
+Colima-1424,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,11.9583,19.22402954,-103.71553875,1.2479
+Colima-1439,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,7.0417,19.22724699,-103.7405842,0.4062
+Colima-1458,Colima,Metropolitana Colima-Villa de Álvarez,4,0,4,0,100.0,2.5,13.0625,19.23427865,-103.74050411249999,1.05
+Colima-1462,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,20.5,2.0417,19.23459295,-103.73747074,0.7337
+Colima-1532,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.2525132,-103.68032254,1.3924
+Colima-159A,Colima,Metropolitana Colima-Villa de Álvarez,1,1,0,0,100.0,2.5,7.0417,19.23643688,-103.75263498,0.0
+Colima-1602,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,7.0417,19.23425191,-103.75253127,0.2432
+Colima-1617,Colima,Metropolitana Colima-Villa de Álvarez,2,1,1,0,100.0,2.5,7.0,19.2260958,-103.736016165,0.1578
+Colima-1621,Colima,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,7.0417,19.22385477,-103.73523864,0.2709
+Colima-1640,Colima,Metropolitana Colima-Villa de Álvarez,1,0,0,1,100.0,2.5,7.0417,19.27898263,-103.71356614,0.6705
+Colima-1674,Colima,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,2.0417,19.240374875,-103.67942596500001,0.6322
+Colima-1689,Colima,Metropolitana Colima-Villa de Álvarez,1,0,0,1,100.0,2.5,2.0417,19.21764978,-103.70302865,2.0748
+Manzanillo-0013,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.12520358,-104.26510124,5.1091
+Manzanillo-0047,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.12240106,-104.26890974,4.6065
+Manzanillo-0066,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.1188223,-104.26965293,4.2968
+Manzanillo-009A,Manzanillo,Costera Manzanillo,11,1,10,0,54.55,6.1364,13.3295,19.120421684545455,-104.35338461818182,0.354
+Manzanillo-0174,Manzanillo,Costera Manzanillo,9,2,7,0,77.78,6.5,14.3565,19.05012476888889,-104.31529649222222,0.1098
+Manzanillo-0189,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,16.375,19.05084676,-104.3103039,0.4303
+Manzanillo-0348,Manzanillo,Costera Manzanillo,1,1,0,0,100.0,2.5,7.0417,19.08406693,-104.30818431,0.0
+Manzanillo-0352,Manzanillo,Costera Manzanillo,5,2,3,0,80.0,6.1,4.7417,19.082847684,-104.306264944,0.1232
+Manzanillo-0422,Manzanillo,Costera Manzanillo,2,0,2,0,50.0,5.25,14.1667,19.05658256,-104.29204779,1.7175
+Manzanillo-0511,Manzanillo,Costera Manzanillo,2,0,2,0,100.0,2.5,4.5417,19.122712465,-104.39111875500001,3.6265
+Manzanillo-0564,Manzanillo,Costera Manzanillo,2,0,2,0,100.0,2.5,10.7083,19.091568895,-104.29645873499999,0.4061
+Manzanillo-0583,Manzanillo,Costera Manzanillo,6,1,5,0,66.67,4.3333,10.8611,19.09636604666667,-104.30257286,0.0977
+Manzanillo-0634,Manzanillo,Costera Manzanillo,1,0,0,1,100.0,2.5,2.0417,19.12466093,-104.36239668,0.7914
+Manzanillo-0672,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,16.375,19.09160245,-104.3002753,0.1525
+Manzanillo-087A,Manzanillo,Costera Manzanillo,2,0,2,0,100.0,2.5,11.7083,19.069313415,-104.28404718499999,1.8252
+Manzanillo-0884,Manzanillo,Costera Manzanillo,1,0,1,0,0.0,8.0,16.375,19.06787778,-104.28482426,1.7501
+Manzanillo-0899,Manzanillo,Costera Manzanillo,5,1,4,0,100.0,2.5,12.625,19.114355532,-104.338243296,0.3318
+Manzanillo-0901,Manzanillo,Costera Manzanillo,9,3,5,1,88.89,4.5,9.0417,19.11230843888889,-104.33570961,0.2527
+Manzanillo-0916,Manzanillo,Costera Manzanillo,2,0,2,0,100.0,2.5,9.2083,19.061165369999998,-104.26056475499999,0.6014
+Manzanillo-0935,Manzanillo,Costera Manzanillo,5,0,5,0,20.0,6.9,13.5083,19.060416764000003,-104.257167138,0.2557
+Manzanillo-094A,Manzanillo,Costera Manzanillo,2,1,1,0,100.0,2.5,2.0417,19.058336394999998,-104.25406803,0.1507
+Manzanillo-0969,Manzanillo,Costera Manzanillo,2,1,1,0,100.0,2.5,11.7083,19.10315139,-104.306859065,0.084
+Manzanillo-1026,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,16.375,19.07027639,-104.301697,0.119
+Manzanillo-1030,Manzanillo,Costera Manzanillo,1,1,0,0,100.0,2.5,11.9583,19.06923999,-104.30141439,0.0
+Manzanillo-1045,Manzanillo,Costera Manzanillo,4,1,3,0,100.0,2.5,11.6875,19.0926028075,-104.2989752175,0.118
+Manzanillo-1064,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.09915205,-104.30467166,0.2945
+Manzanillo-1115,Manzanillo,Costera Manzanillo,2,0,2,0,100.0,2.5,7.0,19.12911781,-104.343269525,0.4662
+Manzanillo-1149,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.10187419,-104.30217779,0.5657
+Manzanillo-1168,Manzanillo,Costera Manzanillo,1,0,1,0,0.0,8.0,2.5417,19.09730191,-104.30386727,0.0756
+Manzanillo-1219,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,16.375,19.02468007,-104.31170783,2.8215
+Manzanillo-1242,Manzanillo,Costera Manzanillo,1,1,0,0,100.0,2.5,2.0417,19.12981865,-104.35186169,0.0
+Manzanillo-1257,Manzanillo,Costera Manzanillo,4,1,3,0,100.0,2.5,6.875,19.13520857,-104.34316213,0.1176
+Manzanillo-1261,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.13331374,-104.34146674,0.3759
+Manzanillo-1308,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.11382396,-104.33185006,0.2308
+Manzanillo-1327,Manzanillo,Costera Manzanillo,4,2,2,0,75.0,3.875,4.1667,19.1080379375,-104.318150075,0.1455
+Manzanillo-1331,Manzanillo,Costera Manzanillo,1,0,0,1,100.0,2.5,2.0417,19.10626953,-104.31425416,0.3768
+Manzanillo-1401,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.12352795,-104.33990877,0.2157
+Manzanillo-1473,Manzanillo,Costera Manzanillo,3,0,3,0,100.0,2.5,8.4861,19.127673726666668,-104.35525492,0.4289
+Manzanillo-1488,Manzanillo,Costera Manzanillo,3,0,3,0,100.0,2.5,12.5972,19.126105303333333,-104.35155441666666,0.4142
+Manzanillo-1492,Manzanillo,Costera Manzanillo,2,0,2,0,100.0,2.5,4.5417,19.128401189999998,-104.34504071,0.6197
+Manzanillo-151A,Manzanillo,Costera Manzanillo,1,1,0,0,100.0,2.5,7.0417,19.12734081,-104.33924983,0.0
+Manzanillo-1524,Manzanillo,Costera Manzanillo,1,1,0,0,100.0,2.5,11.9583,19.12542675,-104.33949018,0.0
+Manzanillo-1539,Manzanillo,Costera Manzanillo,3,2,1,0,100.0,2.5,9.0417,19.102493526666667,-104.32509211333333,0.0676
+Manzanillo-1543,Manzanillo,Costera Manzanillo,2,0,1,1,100.0,2.5,7.0,19.108877505000002,-104.32902885,0.78
+Manzanillo-1558,Manzanillo,Costera Manzanillo,1,1,0,0,100.0,2.5,2.0417,19.13119292,-104.3365719,0.0
+Manzanillo-1609,Manzanillo,Costera Manzanillo,1,1,0,0,0.0,8.0,7.0417,19.11728755,-104.33086666,0.0
+Manzanillo-1613,Manzanillo,Costera Manzanillo,1,0,1,0,0.0,8.0,16.375,19.12231119,-104.32306632,0.9918
+Manzanillo-1628,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,7.0417,19.12100994,-104.32225188,0.9952
+Manzanillo-1647,Manzanillo,Costera Manzanillo,1,0,1,0,0.0,8.0,7.0417,19.13032101,-104.33345116,0.3419
+Manzanillo-1666,Manzanillo,Costera Manzanillo,3,0,3,0,66.67,4.3333,5.3472,19.136333073333333,-104.34801459,0.5046
+Manzanillo-176A,Manzanillo,Costera Manzanillo,2,1,1,0,50.0,11.5,9.5,19.152224314999998,-104.33519792,0.087
+Manzanillo-1793,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,7.0417,19.12787743,-104.32745889,1.0259
+Manzanillo-1897,Manzanillo,Costera Manzanillo,3,0,3,0,100.0,2.5,5.375,19.170277073333335,-104.34806290333334,2.4494
+Manzanillo-190A,Manzanillo,Costera Manzanillo,1,0,1,0,100.0,2.5,2.0417,19.15590782,-104.33788001,0.5325
+Tecomán-0200,Tecomán,Valle Tecomán-Armería,2,1,1,0,100.0,2.5,9.2083,18.928727125,-103.88431014,0.0805
+Tecomán-022A,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,16.375,18.909595805000002,-103.86138801,0.5662
+Tecomán-0234,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.90252514,-103.89081784,1.8711
+Tecomán-0272,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,11.7083,18.91626273,-103.860534765,0.2327
+Tecomán-0287,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,9.2083,18.749347375,-103.71825219499999,23.7522
+Tecomán-0291,Tecomán,Valle Tecomán-Armería,5,0,5,0,100.0,2.5,10.7583,18.749652924,-103.72008081199999,23.5956
+Tecomán-0304,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,7.0,18.754292755,-103.724858895,22.8752
+Tecomán-0357,Tecomán,Valle Tecomán-Armería,3,1,2,0,100.0,2.5,11.7917,18.926770243333333,-103.86888869333332,0.0578
+Tecomán-0361,Tecomán,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,11.7917,18.89895467,-103.89134382666667,2.0142
+Tecomán-0395,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,16.375,18.946766855,-103.91614216,3.8082
+Tecomán-0408,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.94569668,-103.90271376,2.6249
+Tecomán-0446,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,14.1667,18.9271986,-103.87836512499999,0.6621
+Tecomán-0450,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,18.92258004,-103.88175108,0.8
+Tecomán-0465,Tecomán,Valle Tecomán-Armería,4,0,4,0,50.0,8.375,14.1667,18.9244524375,-103.87419887749999,0.3582
+Tecomán-047A,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,18.91978538,-103.87553776,0.4893
+Tecomán-0484,Tecomán,Valle Tecomán-Armería,3,0,3,0,66.67,8.5,13.2639,18.914807970000002,-103.88262384000001,0.7243
+Tecomán-0499,Tecomán,Valle Tecomán-Armería,8,1,7,0,87.5,3.1875,9.0625,18.91443167125,-103.87814578125,0.2721
+Tecomán-0501,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,16.375,18.91081937,-103.883081945,0.7991
+Tecomán-0516,Tecomán,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,13.2639,18.91021405,-103.87829717666666,0.396
+Tecomán-0520,Tecomán,Valle Tecomán-Armería,7,1,6,0,100.0,2.5,15.744,18.909662714285712,-103.87276105857143,0.1697
+Tecomán-0535,Tecomán,Valle Tecomán-Armería,2,1,1,0,100.0,2.5,11.7083,18.90482246,-103.87240557,0.0828
+Tecomán-054A,Tecomán,Valle Tecomán-Armería,2,0,2,0,50.0,5.25,16.375,18.903225794999997,-103.87314727,0.1611
+Tecomán-0554,Tecomán,Valle Tecomán-Armería,4,0,4,0,100.0,2.5,11.6875,18.89487996,-103.8774033825,1.1763
+Tecomán-0569,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,9.5,18.907479685,-103.88691192,1.3138
+Tecomán-0573,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,9.2083,18.905281719999998,-103.88939906499999,1.6611
+Tecomán-0592,Tecomán,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,7.0417,18.91866635,-103.88587020333334,0.5307
+Tecomán-0605,Tecomán,Valle Tecomán-Armería,4,0,4,0,100.0,2.5,7.0208,19.0858146325,-103.8721970925,10.9998
+Tecomán-061A,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,19.08477447,-103.86902484,11.2861
+Tecomán-0639,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.891097,-103.87915711,1.6355
+Tecomán-0696,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.89779816,-103.87869289,0.9598
+Tecomán-0709,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,11.9583,18.9169688,-103.88914497,0.5541
+Tecomán-0728,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,7.0417,18.94604067,-103.92139164,3.6882
+Tecomán-0732,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,9.2083,18.91517997,-103.89006839000001,0.7534
+Tecomán-0766,Tecomán,Valle Tecomán-Armería,6,1,5,0,83.33,3.4167,4.5278,18.921844983333333,-103.88871261499999,0.0881
+Tecomán-0770,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,18.92507359,-103.89213072,0.3159
+Tecomán-0817,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.92290916,-103.8932524,0.3415
+Tecomán-0889,Tecomán,Valle Tecomán-Armería,2,0,2,0,100.0,2.5,11.7083,18.92549481,-103.89478738,0.5707
+Tecomán-0906,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.92700971,-103.88957921,0.4413
+Tecomán-0910,Tecomán,Valle Tecomán-Armería,2,1,1,0,100.0,2.5,7.0,18.924300520000003,-103.88925622,0.1589
+Tecomán-0925,Tecomán,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,7.0139,18.933876706666666,-103.88402256333332,0.5402
+Tecomán-093A,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,16.375,18.93892321,-103.89180875,1.308
+Tecomán-0963,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,18.92296907,-103.8966501,0.6985
+Tecomán-0982,Tecomán,Valle Tecomán-Armería,5,1,3,1,60.0,7.2,8.6917,18.913989656,-103.873532616,0.2689
+Tecomán-0997,Tecomán,Valle Tecomán-Armería,3,0,3,0,100.0,2.5,11.5972,18.91427811,-103.86828726666666,0.5735
+Tecomán-1001,Tecomán,Valle Tecomán-Armería,2,1,1,0,50.0,5.25,9.5,18.91719868,-103.862639085,0.0822
+Tecomán-1016,Tecomán,Valle Tecomán-Armería,2,1,1,0,100.0,2.5,7.0,18.914417175,-103.863255985,0.0447
+Tecomán-1035,Tecomán,Valle Tecomán-Armería,1,0,1,0,100.0,2.5,2.0417,18.89790972,-103.88052906,1.0789
+Tecomán-1105,Tecomán,Valle Tecomán-Armería,2,1,1,0,100.0,2.5,2.0417,18.927411695,-103.8716298,0.0678
+Villa de Álvarez-0095,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,4,0,4,0,100.0,2.5,14.1875,19.265549795,-103.7375924525,0.7461
+Villa de Álvarez-0108,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,6,2,4,0,100.0,2.5,10.9583,19.26432355,-103.73276582,0.3394
+Villa de Álvarez-0112,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,0,2,1,66.67,4.3333,8.4861,19.266270763333335,-103.72885014666667,0.3801
+Villa de Álvarez-0127,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.26294065,-103.74506342,0.4424
+Villa de Álvarez-0131,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,0,3,0,66.67,8.5,6.6806,19.261406473333334,-103.74690213999999,0.4441
+Villa de Álvarez-0146,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.25814166,-103.73967742,0.3851
+Villa de Álvarez-0150,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,1,0,0,100.0,2.5,7.0417,19.25888413,-103.73196935,0.0
+Villa de Álvarez-0165,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,1,2,0,100.0,2.5,9.6528,19.257196606666668,-103.74522754666667,0.2282
+Villa de Álvarez-0184,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.24987629,-103.74272311,0.3791
+Villa de Álvarez-0199,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,20.5,16.375,19.27468461,-103.73761192,0.4768
+Villa de Álvarez-0201,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,1,2,0,100.0,2.5,6.8194,19.27835927,-103.73826204,0.065
+Villa de Álvarez-024A,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,4,2,2,0,100.0,2.5,11.6875,19.2731909875,-103.7475205575,0.1155
+Villa de Álvarez-0254,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,1,1,0,50.0,5.25,14.1667,19.252662535,-103.744107875,0.2001
+Villa de Álvarez-0288,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,1,2,0,100.0,2.5,6.5417,19.27831186,-103.72857825333334,0.0827
+Villa de Álvarez-0305,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,1,0,0,100.0,2.5,5.5417,19.27682175,-103.74734979,0.0
+Villa de Álvarez-031A,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,0,2,1,100.0,2.5,8.4861,19.26569603,-103.75077689333334,0.3559
+Villa de Álvarez-0339,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,5,1,4,0,80.0,6.1,9.7917,19.251316023999998,-103.75499316999999,0.083
+Villa de Álvarez-0343,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,1,1,0,100.0,2.5,14.1667,19.280138755,-103.742013875,0.0955
+Villa de Álvarez-0358,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,1,1,1,66.67,8.5,2.0417,19.27292447666667,-103.74447398666666,0.067
+Villa de Álvarez-0362,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,1,1,0,0.0,8.0,9.2083,19.25961142,-103.72572392000001,0.0668
+Villa de Álvarez-0413,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,5,3,1,1,80.0,3.6,7.025,19.251961026,-103.755577628,0.0446
+Villa de Álvarez-0432,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,6,4,2,0,50.0,7.3333,9.3056,19.286372898333333,-103.73375892333333,0.1993
+Villa de Álvarez-0447,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,16.375,19.28861597,-103.73940491,0.4533
+Villa de Álvarez-0466,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,1,0,0,0.0,8.0,11.9583,19.28422136,-103.72767983,0.0
+Villa de Álvarez-0470,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,7.0417,19.28881334,-103.74371915,0.7469
+Villa de Álvarez-0502,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.30049918,-103.73989281,1.4544
+Villa de Álvarez-0521,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,0,3,0,100.0,2.5,5.375,19.297148460000003,-103.73630837666667,0.9708
+Villa de Álvarez-0555,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,1,2,0,100.0,2.5,3.7083,19.28144069,-103.73471212333334,0.3541
+Villa de Álvarez-0574,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,50.0,5.25,11.7083,19.275462485,-103.730819485,0.3755
+Villa de Álvarez-0589,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,1,1,100.0,2.5,11.9583,19.263570934999997,-103.75998877500001,0.6373
+Villa de Álvarez-0606,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,2,0,0,100.0,2.5,7.0417,19.25944826,-103.75223738,0.1409
+Villa de Álvarez-0610,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,6,3,3,0,66.67,4.3333,9.1528,19.25319284,-103.74857203166665,0.3096
+Villa de Álvarez-0625,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,2,1,0,100.0,2.5,5.375,19.247861176666664,-103.75060539333333,0.2501
+Villa de Álvarez-0714,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,0,1,100.0,2.5,2.0417,19.28878255,-103.72838888,0.5126
+Villa de Álvarez-0733,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,16.375,19.29362115,-103.73220141,0.5696
+Villa de Álvarez-0748,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,11.7083,19.290126755,-103.73326721000001,0.1657
+Villa de Álvarez-0752,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,11.9583,19.24747109,-103.76633963,1.0237
+Villa de Álvarez-0786,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,7.0,19.241291850000003,-103.76926787,0.316
+Villa de Álvarez-0790,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,20.5,2.0417,19.24202073,-103.76416933,0.8299
+Villa de Álvarez-0841,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,1,0,1,100.0,2.5,4.5417,19.23919626,-103.77073795,0.0985
+Villa de Álvarez-088A,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,7.0417,19.28835732,-103.72578638,0.501
+Villa de Álvarez-0894,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.29213412,-103.73924921,0.6825
+Villa de Álvarez-095A,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,1,0,0,100.0,2.5,2.0417,19.28123839,-103.73807911,0.0
+Villa de Álvarez-0983,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,4,3,1,0,100.0,2.5,5.7708,19.2627204725,-103.7518420875,0.0816
+Villa de Álvarez-106A,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,3,0,3,0,100.0,2.5,5.375,19.26404774,-103.77296417000001,0.3523
+Villa de Álvarez-1074,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,1,1,0,100.0,2.5,4.0417,19.262778595,-103.770522555,0.2121
+Villa de Álvarez-1089,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,7.0,19.263222945000003,-103.768296905,0.1999
+Villa de Álvarez-1144,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,2.0417,19.28173041,-103.76212403,1.6439
+Villa de Álvarez-1159,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,9.5,19.274086025000003,-103.781392485,1.6305
+Villa de Álvarez-120A,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,100.0,2.5,1.0417,19.261120124999998,-103.77258602500001,0.4862
+Villa de Álvarez-1233,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,0,0,0.0,8.0,7.0417,19.28290008,-103.76853293,2.0498
+Villa de Álvarez-1252,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,100.0,2.5,2.0417,19.28881469,-103.75135414,1.312
+Villa de Álvarez-1267,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,1,0,1,0,0.0,8.0,2.0417,19.26952703,-103.77838607,1.0749
+Villa de Álvarez-1318,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,0,2,0,50.0,11.5,2.5417,19.2668912,-103.74067522,0.4075
+Villa de Álvarez-1322,Villa de Álvarez,Metropolitana Colima-Villa de Álvarez,2,1,1,0,100.0,2.5,9.2083,19.266933545,-103.74538577999999,0.0871

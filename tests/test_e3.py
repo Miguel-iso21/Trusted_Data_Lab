@@ -1,7 +1,8 @@
-"""Pruebas de la entrega E3: optimización medida, publicación de dataset curado y licencia."""
+"""Pruebas de la entrega E3: optimización medida, publicación de dataset curado, PCA y MANOVA."""
 
 import pandas as pd
 
+from laboratorio.multivariado import VARS_ANALISIS, ejecutar_multivariado
 from laboratorio.optimizacion import medir_optimizacion
 from pipeline.publicar import publicar_dataset
 
@@ -39,3 +40,29 @@ def test_optimizacion_medida_reduce_errores_y_tiempo():
     assert res["mejora_10x"]["errores_esquema_despues"] == 0
     assert res["mejora_10x"]["reduccion_tiempo_pct"] > 50.0
     assert res["mejora_10x"]["reduccion_disco_pct"] > 50.0
+
+
+def test_multivariado_genera_mardia_pca_y_manova(tmp_path):
+    """Verifica matriz de >=5 variables, prueba de Mardia, PCA y MANOVA con Wilks/Pillai."""
+    res = ejecutar_multivariado(salidas_dir=tmp_path)
+    assert len(VARS_ANALISIS) >= 5
+    assert res["n_agebs_urbanas_e0"] >= 100
+    assert "b1p_asimetria" in res["mardia"]
+    assert res["pca_var_pc1_pc2_pct"] > 40.0
+    assert res["manova_permutacion"]["p_permutacion"] < 0.05
+
+    esperados = [
+        "matriz_ageb_urbana.csv",
+        "matriz_covarianzas.csv",
+        "matriz_correlaciones.csv",
+        "pca_varianza.csv",
+        "pca_cargas.csv",
+        "pca_agebs.csv",
+        "manova_resultados.csv",
+        "anovas_univariados.csv",
+        "qq_mahalanobis.png",
+        "pca_sedimentacion.png",
+        "pca_biplot.png",
+    ]
+    for nombre in esperados:
+        assert (tmp_path / nombre).exists(), f"Falta salida multivariada: {nombre}"

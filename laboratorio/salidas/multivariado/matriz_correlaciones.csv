@@ -1,0 +1,7 @@
+,total_veterinarias,total_pet_shops,pct_micro,tamano_medio_personal,dist_vet_km,antiguedad_media_anios
+total_veterinarias,1.0,0.1189,-0.0401,0.0983,-0.2075,-0.0203
+total_pet_shops,0.1189,1.0,0.0215,0.0176,0.0953,0.2226
+pct_micro,-0.0401,0.0215,1.0,-0.8188,0.1104,0.0152
+tamano_medio_personal,0.0983,0.0176,-0.8188,1.0,-0.1102,-0.0184
+dist_vet_km,-0.2075,0.0953,0.1104,-0.1102,1.0,0.0276
+antiguedad_media_anios,-0.0203,0.2226,0.0152,-0.0184,0.0276,1.0
