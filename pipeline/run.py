@@ -1,7 +1,7 @@
 """Corre bronce -> plata -> oro para todas las fuentes. Falla (exit 1) si la puerta rechaza demasiado."""
 import sys
 
-from pipeline import limpieza, oro
+from pipeline import limpieza, oro, publicar
 from pipeline.config import BRONCE
 
 MAX_RECHAZO = 0.05  # objetivo de calidad: <= 5% de registros en cuarentena
@@ -19,4 +19,5 @@ if __name__ == "__main__":
         peor = max(peor, tasa)
 
     oro.ejecutar()
+    publicar.publicar_dataset()
     sys.exit(0 if peor <= MAX_RECHAZO else 1)

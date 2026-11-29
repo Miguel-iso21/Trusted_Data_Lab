@@ -107,50 +107,70 @@ def validar(df: pd.DataFrame, fuente: str = "banxico") -> tuple[pd.DataFrame, pd
 
 
 def validar_denue(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Puerta de calidad geoespacial para INEGI DENUE."""
+    """Puerta de calidad geoespacial vectorizada para INEGI DENUE."""
     df = df.reset_index(drop=True)
-    motivos: dict[int, list[str]] = {}
+    if df.empty:
+        rechazados = df.copy()
+        rechazados["motivo_rechazo"] = pd.Series(dtype=str)
+        return df.copy(), rechazados
 
     bbox = DENUE_BBOX_COLIMA
-    for i, row in df.iterrows():
-        id_d = row.get("id_denue")
-        if pd.isna(id_d) or str(id_d).strip() == "":
-            motivos.setdefault(i, []).append("id_denue: obligatorio")
+    id_col = df["id_denue"] if "id_denue" in df.columns else pd.Series([None] * len(df))
+    nom_col = df["nombre_comercial"] if "nombre_comercial" in df.columns else pd.Series([None] * len(df))
+    lat_raw = df["latitud"] if "latitud" in df.columns else pd.Series([None] * len(df))
+    lon_raw = df["longitud"] if "longitud" in df.columns else pd.Series([None] * len(df))
+    muni_col = (
+        df["municipio"].fillna("").astype(str).str.strip()
+        if "municipio" in df.columns
+        else pd.Series([""] * len(df))
+    )
+    cod_col = (
+        df["codigo_actividad"].fillna("").astype(str).str.strip()
+        if "codigo_actividad" in df.columns
+        else pd.Series([""] * len(df))
+    )
 
-        nombre = row.get("nombre_comercial")
-        if pd.isna(nombre) or str(nombre).strip() == "":
-            motivos.setdefault(i, []).append("nombre_comercial: obligatorio")
+    lat_num = pd.to_numeric(lat_raw, errors="coerce")
+    lon_num = pd.to_numeric(lon_raw, errors="coerce")
 
-        lat = row.get("latitud")
-        lon = row.get("longitud")
-        if pd.isna(lat) or pd.isna(lon):
-            motivos.setdefault(i, []).append("coordenadas: latitud_o_longitud_nula")
+    err_id = id_col.isna() | (id_col.astype(str).str.strip() == "")
+    err_nom = nom_col.isna() | (nom_col.astype(str).str.strip() == "")
+    err_coord_null = lat_raw.isna() | lon_raw.isna()
+    err_coord_type = (~err_coord_null) & (lat_num.isna() | lon_num.isna())
+    err_lat_rng = (~lat_num.isna()) & (~lat_num.between(bbox["lat_min"], bbox["lat_max"]))
+    err_lon_rng = (~lon_num.isna()) & (~lon_num.between(bbox["lon_min"], bbox["lon_max"]))
+    err_muni = ~muni_col.isin(DENUE_MUNICIPIOS)
+    err_cod = ~cod_col.isin(DENUE_SECTORES)
+
+    tiene_error = (
+        err_id | err_nom | err_coord_null | err_coord_type | err_lat_rng | err_lon_rng | err_muni | err_cod
+    )
+    malos_idx = df.index[tiene_error].tolist()
+    motivos_lista: list[str] = []
+    for idx in malos_idx:
+        m: list[str] = []
+        if err_id.iat[idx]:
+            m.append("id_denue: obligatorio")
+        if err_nom.iat[idx]:
+            m.append("nombre_comercial: obligatorio")
+        if err_coord_null.iat[idx]:
+            m.append("coordenadas: latitud_o_longitud_nula")
+        elif err_coord_type.iat[idx]:
+            m.append("coordenadas: tipo_invalido")
         else:
-            try:
-                flat, flon = float(lat), float(lon)
-                if not (bbox["lat_min"] <= flat <= bbox["lat_max"]):
-                    motivos.setdefault(i, []).append(
-                        f"latitud: fuera_de_rango_colima({bbox['lat_min']}, {bbox['lat_max']})"
-                    )
-                if not (bbox["lon_min"] <= flon <= bbox["lon_max"]):
-                    motivos.setdefault(i, []).append(
-                        f"longitud: fuera_de_rango_colima({bbox['lon_min']}, {bbox['lon_max']})"
-                    )
-            except (ValueError, TypeError):
-                motivos.setdefault(i, []).append("coordenadas: tipo_invalido")
+            if err_lat_rng.iat[idx]:
+                m.append(f"latitud: fuera_de_rango_colima({bbox['lat_min']}, {bbox['lat_max']})")
+            if err_lon_rng.iat[idx]:
+                m.append(f"longitud: fuera_de_rango_colima({bbox['lon_min']}, {bbox['lon_max']})")
+        if err_muni.iat[idx]:
+            m.append(f"municipio: no_pertenece_a_colima ({muni_col.iat[idx]})")
+        if err_cod.iat[idx]:
+            m.append(f"codigo_actividad: sector_no_monitoreado ({cod_col.iat[idx]})")
+        motivos_lista.append(" | ".join(m))
 
-        muni = str(row.get("municipio", "")).strip()
-        if muni not in DENUE_MUNICIPIOS:
-            motivos.setdefault(i, []).append(f"municipio: no_pertenece_a_colima ({muni})")
-
-        cod = str(row.get("codigo_actividad", "")).strip()
-        if cod not in DENUE_SECTORES:
-            motivos.setdefault(i, []).append(f"codigo_actividad: sector_no_monitoreado ({cod})")
-
-    malos = sorted(motivos)
-    rechazados = df.loc[malos].copy()
-    rechazados["motivo_rechazo"] = [" | ".join(motivos[i]) for i in malos]
-    aprobados = df.drop(index=malos).copy()
+    rechazados = df.loc[malos_idx].copy()
+    rechazados["motivo_rechazo"] = motivos_lista
+    aprobados = df.drop(index=malos_idx).copy()
     return aprobados, rechazados
 
 
@@ -189,6 +209,7 @@ def ejecutar(fuente: str = "banxico") -> dict:
                 f.write(gdf.to_json())
 
         ok.to_csv(PLATA / "denue_colima.csv", index=False)
+        ok.to_parquet(PLATA / "denue_colima.parquet", index=False, compression="snappy")
         malos.to_csv(CUARENTENA / "denue_rechazados.csv", index=False)
 
         resumen = {
@@ -209,10 +230,9 @@ def ejecutar(fuente: str = "banxico") -> dict:
     ok, malos = validar(crudo, fuente)
     ok = marcar_atipicos_iqr(ok.sort_values("fecha"))
 
-    ok.to_csv(
-        PLATA / f"{fuente}_diario.csv" if fuente == "banxico" else PLATA / f"{fuente}_mensual.csv",
-        index=False,
-    )
+    nombre_plata = f"{fuente}_diario" if fuente == "banxico" else f"{fuente}_mensual"
+    ok.to_csv(PLATA / f"{nombre_plata}.csv", index=False)
+    ok.to_parquet(PLATA / f"{nombre_plata}.parquet", index=False, compression="snappy")
     malos.to_csv(CUARENTENA / f"{fuente}_rechazados.csv", index=False)
     resumen = {
         "fuente": fuente,

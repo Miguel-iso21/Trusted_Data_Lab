@@ -326,21 +326,34 @@ def procesar_denue_oro(plata: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]
     return df, resumen
 
 
+def _leer_plata(nombre_base: str) -> pd.DataFrame:
+    """Lee Capa Plata priorizando Parquet (más rápido y preserva esquema); respaldo CSV."""
+    ruta_pq = PLATA / f"{nombre_base}.parquet"
+    if ruta_pq.exists():
+        return pd.read_parquet(ruta_pq)
+    return pd.read_csv(PLATA / f"{nombre_base}.csv")
+
+
 def ejecutar() -> dict:
     ORO.mkdir(parents=True, exist_ok=True)
-    usd = a_mensual(pd.read_csv(PLATA / "banxico_diario.csv"))
-    vet = ingresos_mensual(pd.read_csv(PLATA / "inegi_mensual.csv"))
+    usd = a_mensual(_leer_plata("banxico_diario"))
+    vet = ingresos_mensual(_leer_plata("inegi_mensual"))
 
     usd.to_csv(ORO / "usd_mxn_mensual.csv", index=False)
+    usd.to_parquet(ORO / "usd_mxn_mensual.parquet", index=False, compression="snappy")
     vet.to_csv(ORO / "vet_ingresos_mensual.csv", index=False)
+    vet.to_parquet(ORO / "vet_ingresos_mensual.parquet", index=False, compression="snappy")
 
     resultados = {"usd": len(usd), "vet": len(vet)}
 
-    denue_plata = PLATA / "denue_colima.csv"
-    if denue_plata.exists():
-        df_geo, df_resumen = procesar_denue_oro(pd.read_csv(denue_plata))
+    denue_pq = PLATA / "denue_colima.parquet"
+    denue_csv = PLATA / "denue_colima.csv"
+    if denue_pq.exists() or denue_csv.exists():
+        df_geo, df_resumen = procesar_denue_oro(_leer_plata("denue_colima"))
         df_geo.to_csv(ORO / "denue_colima_geo.csv", index=False)
+        df_geo.to_parquet(ORO / "denue_colima_geo.parquet", index=False, compression="snappy")
         df_resumen.to_csv(ORO / "denue_resumen_municipal.csv", index=False)
+        df_resumen.to_parquet(ORO / "denue_resumen_municipal.parquet", index=False, compression="snappy")
         if HAS_GEOPANDAS and not df_geo.empty:
             gdf = gpd.GeoDataFrame(
                 df_geo,

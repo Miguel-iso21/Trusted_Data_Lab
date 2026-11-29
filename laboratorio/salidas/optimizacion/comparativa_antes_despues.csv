@@ -1,0 +1,5 @@
+escala,registros_totales,configuracion,tiempo_medio_s,pico_ram_mb,disco_kb,errores_esquema_relectura
+1x,2375,Antes (CSV + iterrows),0.7027,1.379,570.07,2
+1x,2375,Después (Parquet + vectorizado),0.1181,0.319,84.71,0
+20x,47500,Antes (CSV + iterrows),12.2517,17.326,11395.46,2
+20x,47500,Después (Parquet + vectorizado),0.4499,4.495,198.28,0
