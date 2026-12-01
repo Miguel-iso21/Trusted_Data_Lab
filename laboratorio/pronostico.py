@@ -83,32 +83,35 @@ def dickey_fuller(y: pd.Series):
         serie, d = serie.diff().dropna(), d + 1
 
 
-def main(archivo: Path, col: str):
-    SALIDAS.mkdir(parents=True, exist_ok=True)
+def main(archivo: Path, col: str, salidas_dir: Path | None = None):
+    salidas = salidas_dir or SALIDAS
+    salidas.mkdir(parents=True, exist_ok=True)
     y = cargar(archivo, col)
     print(f"Serie: {col}, {len(y)} periodos ({y.index.min():%Y-%m} a {y.index.max():%Y-%m})")
 
     # 1. Caracterizacion y descomposicion (multiplicativa si la amplitud crece con el nivel)
     modelo_desc = "multiplicative" if (y > 0).all() else "additive"
     dec = seasonal_decompose(y, model=modelo_desc, period=12)
-    dec.plot().savefig(SALIDAS / "descomposicion.png", dpi=120)
+    dec.plot().savefig(salidas / "descomposicion.png", dpi=120)
     plt.close("all")
 
-    # 2. Estacionariedad
-    d, tabla_adf = dickey_fuller(y)
-    tabla_adf.to_csv(SALIDAS / "dickey_fuller.csv", index=False)
+    # Separar entrenamiento y prueba ANTES de elegir d (evita fuga de informacion de prueba)
+    train, test = y.iloc[:-H_PRUEBA], y.iloc[-H_PRUEBA:]
+
+    # 2. Estacionariedad solo sobre entrenamiento
+    d, tabla_adf = dickey_fuller(train)
+    tabla_adf.to_csv(salidas / "dickey_fuller.csv", index=False)
     print(tabla_adf.to_string(index=False))
 
-    # 3. ACF y PACF sobre la serie diferenciada d veces
-    yd = y.diff(d).dropna() if d else y
+    # 3. ACF y PACF sobre la serie de entrenamiento diferenciada d veces
+    yd = train.diff(d).dropna() if d else train
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.5))
-    plot_acf(yd, lags=24, ax=ax[0])
-    plot_pacf(yd, lags=24, ax=ax[1], method="ywm")
-    fig.savefig(SALIDAS / "acf_pacf.png", dpi=120)
+    plot_acf(yd, lags=min(24, len(yd) // 2 - 1), ax=ax[0])
+    plot_pacf(yd, lags=min(24, len(yd) // 2 - 1), ax=ax[1], method="ywm")
+    fig.savefig(salidas / "acf_pacf.png", dpi=120)
     plt.close("all")
 
     # 4. Cuatro modelos entrenados con train y evaluados en test
-    train, test = y.iloc[:-H_PRUEBA], y.iloc[-H_PRUEBA:]
     arima_tr, orden = elegir_arima(train, d)
     ajustes = {
         "Suavizamiento simple": lambda s: ajustar_ets(s, None, None),
@@ -121,10 +124,16 @@ def main(archivo: Path, col: str):
         preds[nombre] = r.forecast(H_PRUEBA).values
         filas.append({"modelo": nombre, "parametros": "", "AIC": r.aic, **metricas(test, preds[nombre])})
     preds[f"ARIMA{orden}"] = arima_tr.forecast(H_PRUEBA).values
-    filas.append({"modelo": f"ARIMA{orden}", "parametros": "elegido por AIC", "AIC": arima_tr.aic,
-                  **metricas(test, preds[f"ARIMA{orden}"])})
+    filas.append(
+        {
+            "modelo": f"ARIMA{orden}",
+            "parametros": "elegido por AIC",
+            "AIC": arima_tr.aic,
+            **metricas(test, preds[f"ARIMA{orden}"]),
+        }
+    )
     tabla = pd.DataFrame(filas).sort_values("RMSE")
-    tabla.to_csv(SALIDAS / "comparacion_modelos.csv", index=False)
+    tabla.to_csv(salidas / "comparacion_modelos.csv", index=False)
     print(tabla.to_string(index=False))
 
     ganador = tabla.iloc[0]["modelo"]
@@ -135,7 +144,7 @@ def main(archivo: Path, col: str):
         r = SARIMAX(y, order=orden, trend="c" if d == 0 else "n").fit(disp=False)
         fut = r.get_forecast(H_FUTURO).summary_frame(alpha=0.05)
         fut = fut.rename(columns={"mean_ci_lower": "inferior_95", "mean_ci_upper": "superior_95"})
-        residuos = r.resid.iloc[d + 1:] if d else r.resid
+        residuos = r.resid.iloc[d + 1 :] if d else r.resid
     else:
         configs = {
             "Suavizamiento simple": (None, None),
@@ -150,14 +159,17 @@ def main(archivo: Path, col: str):
     fut = fut[["mean", "inferior_95", "superior_95"]]
     fut.index = pd.date_range(y.index[-1] + pd.offsets.MonthBegin(), periods=H_FUTURO, freq="MS")
     fut.index.name = "mes"
-    fut.to_csv(SALIDAS / "pronostico.csv")
+    fut.to_csv(salidas / "pronostico.csv")
 
     lb = acorr_ljungbox(residuos.dropna(), lags=[10], return_df=True)
     p_lb = float(lb["lb_pvalue"].iloc[0])
-    print(f"Ljung-Box (10 rezagos) p={p_lb:.3f} -> "
-          f"{'residuos sin autocorrelacion' if p_lb > 0.05 else 'HAY autocorrelacion residual'}")
+    print(
+        f"Ljung-Box (10 rezagos) p={p_lb:.3f} -> "
+        f"{'residuos sin autocorrelacion' if p_lb > 0.05 else 'HAY autocorrelacion residual'}"
+    )
     pd.DataFrame([{"modelo": ganador, "ljung_box_p": p_lb, "pasa": p_lb > 0.05}]).to_csv(
-        SALIDAS / "residuos.csv", index=False)
+        salidas / "residuos.csv", index=False
+    )
 
     fig, ax = plt.subplots(figsize=(10, 4))
     y.plot(ax=ax, label="historico")
@@ -168,7 +180,8 @@ def main(archivo: Path, col: str):
     ax.fill_between(fut.index, fut["inferior_95"], fut["superior_95"], color="k", alpha=0.15)
     ax.set_title(f"{col}: modelos y pronostico a {H_FUTURO} meses (IC 95%)")
     ax.legend(fontsize=7)
-    fig.savefig(SALIDAS / "pronostico.png", dpi=120, bbox_inches="tight")
+    fig.savefig(salidas / "pronostico.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
     print("\nPronostico:\n", fut.round(3).to_string())
 
 

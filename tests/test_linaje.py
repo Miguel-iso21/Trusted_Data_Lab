@@ -3,6 +3,7 @@
 import pandas as pd
 
 from pipeline.config import ORO
+from pipeline.manifiesto import verificar_manifiesto
 
 
 def test_linaje_todas_las_tablas_oro_tienen_metadatos_de_origen():
@@ -52,3 +53,9 @@ def test_diccionario_oro_incluye_columnas_de_linaje():
     assert "archivo_bronce_origen" in columnas_doc
     assert "fecha_ingesta" in columnas_doc
     assert "fuente_origen" in columnas_doc
+
+
+def test_manifiesto_sha256_integro():
+    """Verifica que el manifiesto SHA-256 existe y coincide con Bronce, Plata y Oro."""
+    assert (ORO / "manifiesto_linaje.json").exists()
+    assert verificar_manifiesto() == []

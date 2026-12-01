@@ -35,15 +35,15 @@ En E2 subestimamos el esfuerzo en **+37.5 %** debido al problema de dependencias
 
 ## 2. Análisis de defectos (inyectados, eliminados y rendimiento de revisiones)
 
-En el periodo E0–E3 se registraron **6 defectos formales** en los archivos individuales de `calidad/defectos-*.csv`, con un costo total de **60 minutos** de corrección (promedio: **10.0 min/defecto**).
+En el periodo E0–E3 se registraron **6 defectos formales** en los archivos individuales de `calidad/defectos-*.csv`, con un costo total conciliado de **57 minutos** de corrección (promedio: **9.5 min/defecto**, tras ajustar el defecto #1 de 10 a 7 min para cuadrar con el bloque `18:45–18:52` de `tiempo-jose-miguel-castellanos.csv`).
 
 | Fase | Defectos inyectados | Defectos eliminados | Minutos de corrección |
 |---|---:|---:|---:|
-| Diseño | 2 (33.3 %) | 0 (0.0 %) | 20 min |
+| Diseño | 2 (33.3 %) | 0 (0.0 %) | 17 min |
 | Código | 3 (50.0 %) | 0 (0.0 %) | 30 min |
 | Revisión | 0 (0.0 %) | 1 (16.7 %) | 10 min |
-| Pruebas | 1 (16.7 %) | 5 (83.3 %) | 50 min |
-| **Total** | **6** | **6** | **60 min** |
+| Pruebas | 1 (16.7 %) | 5 (83.3 %) | 47 min |
+| **Total** | **6** | **6** | **57 min** |
 
 ### Clasificación por tipo PSP
 

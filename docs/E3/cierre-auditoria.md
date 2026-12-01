@@ -7,11 +7,32 @@
 
 ## 1. Contexto de la auditoría
 
-Durante la transición de E2 a E3, el repositorio fue sometido a una revisión exhaustiva de calidad (auditoría interna con base en ISO/IEC 25010 e ISO/IEC 25012 y verificación frente a los criterios de la rúbrica de E2). No se recibieron *issues* abiertos de auditoría cruzada de otro equipo en GitHub al corte del 29 de noviembre; en su lugar, el equipo documentó de forma transparente y cerró **todos los hallazgos críticos, mayores y menores** detectados en la revisión del 26 al 28 de noviembre.
+El repositorio recibió el **Reporte de Auditoría Técnica Cruzada (estado `e1`)** elaborado por **Emilio Ayala y Karol Gabriel Morán Aréchiga** el 29 de noviembre de 2026 (0 hallazgos críticos, 8 mayores y 6 menores), complementado con la revisión interna de E2–E3. Todas las observaciones técnicas de ambos frentes se atendieron con evidencia verificable.
 
 ---
 
-## 2. Registro de hallazgos, acciones correctivas y evidencia de cierre
+## 2. Cierre de hallazgos de la auditoría cruzada (H1–H14)
+
+| ID | Severidad | Hallazgo reportado | Acción correctiva aplicada | Evidencia verificable | Estado |
+|---|---|---|---|---|---|
+| **H1** | Mayor | Bitácora de `e1` cubría solo 57 min (< 7 días requeridos). | Seguimiento continuo a 17.18 días (Banxico/INEGI) y 7.43 días (DENUE) comparado contra OC-1 ($\ge 95\%$). | [`docs/fiabilidad-E1.md`](../fiabilidad-E1.md) §2.1, [`calidad/fiabilidad.csv`](../../calidad/fiabilidad.csv) | **Cerrado** |
+| **H2** | Mayor | `captura.yml` no regeneraba `fiabilidad.csv` ni `pronostico.csv`. | Se agregaron `python -m pipeline.fiabilidad` y `python -m laboratorio.pronostico` a `captura.yml` y se guardan sus salidas en cada ejecución. | [`.github/workflows/captura.yml`](../../.github/workflows/captura.yml) | **Cerrado** |
+| **H3** | Mayor | Sin evidencia de PR/revisión independiente ni protección de rama `main`. | Leonardo Rodríguez ya registra commits en `main`; el proceso queda en [`modelos-proceso.md`](modelos-proceso.md). **Pendiente administrativo en GitHub:** activar *Branch Protection* en `Settings → Branches`. | [`docs/E3/modelos-proceso.md`](modelos-proceso.md), historial Git | **En proceso (config. GitHub)** |
+| **H4** | Mayor | Cobertura no incluía `laboratorio/`, ni pruebas para `run.py` y `pronostico.py`. | Se incluyó `"laboratorio"` en `pyproject.toml`, se extrajo `ejecutar_pipeline()` en `run.py` y se crearon pruebas de umbral > 5 % y `pronostico.main()`. | [`pyproject.toml`](../../pyproject.toml), [`pipeline/run.py`](../../pipeline/run.py), [`tests/test_pronostico.py`](../../tests/test_pronostico.py), [`tests/test_pipeline.py`](../../tests/test_pipeline.py) | **Cerrado** |
+| **H5** | Mayor | Faltaban `LICENSE` en la raíz y `docs/etica-datos.md`. | Se creó `LICENSE` (MIT para código, aclarando CC BY 4.0 para datos) y `docs/etica-datos.md`. | [`LICENSE`](../../LICENSE), [`docs/etica-datos.md`](../etica-datos.md) | **Cerrado** |
+| **H6** | Mayor | `README.md` decía `Tablero público: _pendiente_`. | Se publicó el tablero y se actualizó la URL pública y los comandos E2–E3 en `README.md`. | [`README.md`](../../README.md) | **Cerrado** |
+| **H7** | Mayor | Faltaba el diagnóstico escrito MCAR/MAR/MNAR de faltantes. | Se redactó el diagnóstico formal por fuente y se enlazó en `docs/E1/ENTREGA.md`. | [`docs/faltantes-mcar-mar-mnar.md`](../faltantes-mcar-mar-mnar.md), [`docs/E1/ENTREGA.md`](../E1/ENTREGA.md) | **Cerrado** |
+| **H8** | Mayor | Tablero afirmaba «Con 95 % de confianza…» sin matizar la falla de Ljung-Box en la misma frase. | El mensaje principal del tablero ahora indica explícitamente «intervalo nominal de 95 % (orientativo, ya que los residuos aún muestran patrón en Ljung-Box)». | [`tablero/app.py`](../../tablero/app.py) | **Cerrado** |
+| **H9** | Menor | Linaje Oro → Bronce sin manifiesto criptográfico SHA-256. | Se creó `pipeline/manifiesto.py` (genera `data/oro/manifiesto_linaje.json`) y prueba automática de integridad. | [`pipeline/manifiesto.py`](../../pipeline/manifiesto.py), [`tests/test_linaje.py`](../../tests/test_linaje.py) | **Cerrado** |
+| **H10** | Menor | `ExtractorEtico.get` no reintentaba `ConnectionError`/`Timeout` y dormía tras el último intento. | Se agregaron `except (requests.ConnectionError, requests.Timeout)`, `if i < intentos - 1:` y dos pruebas unitarias. | [`extractores/base.py`](../../extractores/base.py), [`tests/test_extractores.py`](../../tests/test_extractores.py) | **Cerrado** |
+| **H11** | Menor | `dickey_fuller(y)` usaba toda la serie antes de separar `train`/`test`. | Se separó `train`/`test` antes de calcular `d` en `laboratorio/pronostico.py` y se regeneraron las salidas. | [`laboratorio/pronostico.py`](../../laboratorio/pronostico.py) | **Cerrado** |
+| **H12** | Menor | RF-04 y RF-06 en `docs/requerimientos.md` citaban pruebas inexistentes. | Se implementaron `test_rf04_metadatos_bronce_no_nulos` y `test_rf06_deduplicacion_conserva_captura_mas_reciente` y se actualizaron los rastreos. | [`docs/requerimientos.md`](../requerimientos.md), [`tests/test_extractores.py`](../../tests/test_extractores.py), [`tests/test_pipeline.py`](../../tests/test_pipeline.py) | **Cerrado** |
+| **H13** | Menor | Defecto #1 marcaba 10 min vs. 7 min en el registro de tiempo. | Se concilió `minutos_correccion = 7` en `defectos-jose-miguel-castellanos.csv` y `retrospectiva-psp.md` (total 57 min). | [`calidad/defectos-jose-miguel-castellanos.csv`](../../calidad/defectos-jose-miguel-castellanos.csv), [`retrospectiva-psp.md`](retrospectiva-psp.md) | **Cerrado** |
+| **H14** | Menor | `registrar_bitacora` duplicada, `CONTACTO` de relleno y GitHub Actions sin SHA. | Se centralizó `registrar_bitacora` en `extractores/base.py`, se actualizó `CONTACTO`, `captura.yml` exige `TDL_CONTACTO` y las acciones en `ci.yml`/`captura.yml` quedaron fijadas por SHA de commit. | [`extractores/base.py`](../../extractores/base.py), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/captura.yml`](../../.github/workflows/captura.yml) | **Cerrado** |
+
+---
+
+## 3. Registro de hallazgos internos previos (E2–E3)
 
 | ID | Severidad | Hallazgo detectado | Acción correctiva aplicada | Evidencia (commit / archivo) | Estado |
 |---|---|---|---|---|---|
@@ -25,11 +46,10 @@ Durante la transición de E2 a E3, el repositorio fue sometido a una revisión e
 
 ---
 
-## 3. Resumen de cierre
+## 4. Resumen consolidado de cierre
 
-| Severidad | Detectados | Cerrados | Abiertos | Cumple Sello TDL |
-|---|---:|---:|---:|---|
-| **Crítico** | 2 | 2 | **0** | **Sí (requisito: 0 abiertos)** |
-| **Mayor** | 3 | 3 | **0** | Sí |
-| **Menor** | 2 | 2 | **0** | Sí |
-| **Total** | **7** | **7** | **0** | **100 % cerrado** |
+| Origen | Críticos | Mayores | Menores | Cerrados | En proceso (config. GitHub) |
+|---|---:|---:|---:|---:|---:|
+| Auditoría cruzada (`H1–H14`) | 0 | 8 | 6 | 13 | 1 (`H3`: activar Branch Protection) |
+| Auditoría interna (`AUD-01..07`) | 2 | 3 | 2 | 7 | 0 |
+| **Total** | **2** | **11** | **8** | **20** | **1 (0 críticos abiertos)** |

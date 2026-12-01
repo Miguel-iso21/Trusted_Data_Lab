@@ -25,4 +25,4 @@ testpaths = ["tests"]
 pythonpath = ["."]  # para que `pytest` (sin python -m) encuentre extractores/ y pipeline/
 
 [tool.coverage.run]
-source = ["extractores", "pipeline"]
+source = ["extractores", "pipeline", "laboratorio"]

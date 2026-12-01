@@ -142,14 +142,22 @@ tab_plan, tab_usd, tab_geo, tab_crecer, tab_conf = st.tabs(
 # ---------------------------------------------------------------- Tab 1: Planeador de compras
 with tab_plan:
     st.subheader("¿Cuánto y cuándo conviene resurtir tu inventario?")
+    pasa_residuos = bool(residuos.iloc[0]["pasa"])
+    matiz_ic = (
+        "con 95 % de confianza"
+        if pasa_residuos
+        else (
+            "con un intervalo nominal de 95 % (orientativo, ya que los residuos aún "
+            "muestran patrón en Ljung-Box)"
+        )
+    )
     st.info(
         f"**Panorama próximo mes:** para {mes_es(fut['mes'].iloc[0])} la actividad esperada del "
-        f"sector es de **{fut['mean'].iloc[0]:.0f} puntos** (referencia 2018 = 100). Con 95 % de "
-        f"confianza se moverá entre **{fut['inferior_95'].iloc[0]:.0f} y "
-        f"{fut['superior_95'].iloc[0]:.0f}**. A 6 meses ({mes_es(fut['mes'].iloc[-1])}) el rango "
-        f"se amplía de {fut['inferior_95'].iloc[-1]:.0f} a {fut['superior_95'].iloc[-1]:.0f}. "
-        "No se observa una subida brusca general; la clave para tu clínica está en las temporadas "
-        "locales y tu margen de días de stock."
+        f"sector es de **{fut['mean'].iloc[0]:.0f} puntos** (referencia 2018 = 100), {matiz_ic} "
+        f"entre **{fut['inferior_95'].iloc[0]:.0f} y {fut['superior_95'].iloc[0]:.0f}**. A 6 meses "
+        f"({mes_es(fut['mes'].iloc[-1])}) el rango se amplía de {fut['inferior_95'].iloc[-1]:.0f} "
+        f"a {fut['superior_95'].iloc[-1]:.0f}. No se observa una subida brusca general; la clave "
+        "para tu clínica está en las temporadas locales y tu margen de días de stock."
     )
 
     st.markdown("### Simulador de resurtido para tu clínica")

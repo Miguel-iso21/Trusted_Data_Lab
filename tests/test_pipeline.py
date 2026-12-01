@@ -4,6 +4,7 @@ from datetime import date
 import pandas as pd
 
 from extractores.banxico import parsear
+from pipeline import limpieza, run
 from pipeline.limpieza import marcar_atipicos_iqr, validar
 from pipeline.oro import a_mensual
 
@@ -62,3 +63,65 @@ def test_oro_mensual_excluye_mes_en_curso():
     df = pd.DataFrame([_fila(d.strftime("%Y-%m-%d"), 17 + i * 0.01) for i, d in enumerate(dias)])
     m = a_mensual(df, hoy=date(2024, 4, 10))
     assert list(m["mes"].dt.strftime("%Y-%m")) == ["2024-01", "2024-02", "2024-03"]
+
+
+def test_rf06_deduplicacion_conserva_captura_mas_reciente(monkeypatch, tmp_path):
+    bronce = tmp_path / "bronce"
+    plata = tmp_path / "plata"
+    cuarentena = tmp_path / "cuarentena"
+    (bronce / "banxico").mkdir(parents=True)
+
+    pd.DataFrame(
+        [
+            {
+                "fecha": "2024-01-02",
+                "serie": "SF43718",
+                "valor": 17.0,
+                "fuente": "banxico-sie",
+                "url_origen": "http://x",
+                "capturado_en": "2026-11-01T00:00:00+00:00",
+            }
+        ]
+    ).to_csv(bronce / "banxico" / "c1.csv", index=False)
+    pd.DataFrame(
+        [
+            {
+                "fecha": "2024-01-02",
+                "serie": "SF43718",
+                "valor": 18.5,
+                "fuente": "banxico-sie",
+                "url_origen": "http://x",
+                "capturado_en": "2026-11-02T00:00:00+00:00",
+            }
+        ]
+    ).to_csv(bronce / "banxico" / "c2.csv", index=False)
+
+    monkeypatch.setattr(limpieza, "BRONCE", bronce)
+    monkeypatch.setattr(limpieza, "PLATA", plata)
+    monkeypatch.setattr(limpieza, "CUARENTENA", cuarentena)
+
+    res = limpieza.ejecutar("banxico")
+    assert res["duplicados_descartados"] == 1
+    out = pd.read_csv(plata / "banxico_diario.csv")
+    assert len(out) == 1
+    assert out.loc[0, "valor"] == 18.5
+
+
+def test_run_ejecutar_pipeline_respetando_umbral_5_por_ciento(monkeypatch):
+    monkeypatch.setattr(run.oro, "ejecutar", lambda: None)
+    monkeypatch.setattr(run.manifiesto, "generar_manifiesto", lambda: {})
+    monkeypatch.setattr(run.publicar, "publicar_dataset", lambda: {})
+
+    monkeypatch.setattr(
+        run.limpieza,
+        "ejecutar",
+        lambda f: {"filas_plata": 98, "filas_cuarentena": 2},
+    )
+    assert run.ejecutar_pipeline(fuentes=["banxico"]) == 0
+
+    monkeypatch.setattr(
+        run.limpieza,
+        "ejecutar",
+        lambda f: {"filas_plata": 90, "filas_cuarentena": 10},
+    )
+    assert run.ejecutar_pipeline(fuentes=["banxico"]) == 1

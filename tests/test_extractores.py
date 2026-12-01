@@ -3,6 +3,7 @@ import urllib.robotparser
 
 import pandas as pd
 import pytest
+import requests
 
 from extractores import banxico, base, inegi
 
@@ -135,3 +136,42 @@ def test_inegi_main_oculta_token_en_errores(monkeypatch, tmp_path):
     monkeypatch.setattr(inegi, "capturar", falla)
     assert inegi.main() == 1
     assert "SECRETO123" not in (tmp_path / "bitacora.csv").read_text(encoding="utf-8")
+
+
+def test_base_reintenta_ante_connection_error_y_timeout(monkeypatch):
+    monkeypatch.setattr(base.time, "sleep", lambda s: None)
+    for exc in (requests.ConnectionError("sin red"), requests.Timeout("lento")):
+        ex = _extractor_con_reglas(["User-agent: *", "Allow: /"])
+        intentos = {"n": 0}
+
+        def _fake_get(url, timeout, _exc=exc, _intentos=intentos, **kw):
+            _intentos["n"] += 1
+            if _intentos["n"] == 1:
+                raise _exc
+            return RespuestaFalsa({"ok": 1}, 200)
+
+        ex.sesion.get = _fake_get
+        assert ex.get("https://sitio.mx/api", intentos=2).json() == {"ok": 1}
+
+
+def test_base_no_espera_tras_ultimo_intento(monkeypatch):
+    esperas = []
+    monkeypatch.setattr(base.time, "sleep", lambda s: esperas.append(s))
+    ex = _extractor_con_reglas(["User-agent: *", "Allow: /"])
+
+    def _siempre_falla(url, timeout, **kw):
+        raise requests.Timeout("timeout")
+
+    ex.sesion.get = _siempre_falla
+    with pytest.raises(RuntimeError):
+        ex.get("https://sitio.mx/api", intentos=2)
+    assert len(esperas) == 1
+
+
+def test_rf04_metadatos_bronce_no_nulos():
+    df_bmx = banxico.parsear(PAYLOAD_BANXICO, "http://x/banxico")
+    df_ine = inegi.parsear(PAYLOAD_INEGI, "http://x/inegi/<TOKEN>")
+    for df in (df_bmx, df_ine):
+        for col in ("fuente", "url_origen", "capturado_en"):
+            assert df[col].notna().all()
+            assert (df[col].astype(str).str.strip() != "").all()

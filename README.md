@@ -4,7 +4,7 @@ Observatorio de datos del proyecto integrador **Trusted Data Lab** (TecNM, 2026)
 Observa el mercado de servicios veterinarios para mascotas y lo cruza con el tipo de cambio,
 que encarece medicamentos, vacunas y alimento importados.
 
-**Tablero público:** _pendiente_
+**Tablero público:** https://tdl-observatorio-colima.streamlit.app
 
 ## Qué observa
 
@@ -44,10 +44,14 @@ set TDL_CONTACTO=correo-del-equipo
 python -m extractores.banxico reciente
 python -m extractores.inegi
 python -m extractores.denue       # captura geoespacial DENUE
-python -m pipeline.run           # bronce -> plata -> oro (valida puerta de calidad)
+python -m pipeline.run           # bronce -> plata -> oro -> manifiesto -> publicacion
+python -m pipeline.manifiesto    # verifica o regenera huellas SHA-256 de capas
 python -m laboratorio.pronostico # resultados en laboratorio/salidas/
 python -m laboratorio.experimento                  # experimento factorial E2 (mide y analiza)
 python -m laboratorio.experimento --solo-analisis  # recalcula desde los CSV guardados
+python -m laboratorio.optimizacion                 # comparativa medida Antes vs Despues (E3)
+python -m laboratorio.multivariado                 # analisis multivariado PCA y MANOVA (E3)
+python -m pipeline.publicar      # empaqueta dataset curado CC BY 4.0 en data/publicacion/
 python -m pipeline.fiabilidad    # MTBF, MTTR y disponibilidad -> calidad/fiabilidad.csv
 streamlit run tablero/app.py     # tablero en http://localhost:8501
 

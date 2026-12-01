@@ -13,7 +13,7 @@ menor error en datos no vistos y montamos CI con pruebas, gitleaks y pip-audit, 
 
 | Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
 |---|---|---|
-| Valores faltantes (15) | [`pipeline/limpieza.py`](../../pipeline/limpieza.py) | Los faltantes (`N/E` de Banxico) van a cuarentena con su motivo. **Pendiente:** el diagnóstico MCAR/MAR/MNAR por escrito. |
+| Valores faltantes (15) | [`pipeline/limpieza.py`](../../pipeline/limpieza.py), [`docs/faltantes-mcar-mar-mnar.md`](../faltantes-mcar-mar-mnar.md) | Los faltantes (`N/E` de Banxico) van a cuarentena con su motivo. Diagnóstico MCAR/MAR/MNAR documentado por fuente (actualizado tras auditoría cruzada, H7). |
 | Atípicos y ruido (15) | [`marcar_atipicos_iqr`](../../pipeline/limpieza.py) | IQR k = 1.5; se marcan, no se borran (prueba `test_atipicos_se_marcan_no_se_borran`). |
 | Normalización, discretización y reducción (15) | [`pipeline/oro.py`](../../pipeline/oro.py), [diccionario](../../data/oro/diccionario_oro.csv) | z-score y min-max en ambas series; terciles bajo/medio/alto; reducción diario → mensual: 1,729 → 82 filas (−95 %). |
 | Integración de fuentes (20) | [`data/oro/`](../../data/oro/) | Las dos fuentes quedan en grano mensual (`mes` = YYYY-MM-01). Duplicados por fecha resueltos con la captura más reciente. |

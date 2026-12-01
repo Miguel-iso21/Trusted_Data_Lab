@@ -7,7 +7,6 @@ indice base 2018=100, mensual, nacional. Es una estimacion de encuesta (tiene er
 El token se lee de la variable de entorno INEGI_TOKEN (nunca va en el repo).
 Uso:  python -m extractores.inegi
 """
-import csv
 import os
 import sys
 import time
@@ -15,6 +14,7 @@ from datetime import UTC, datetime
 
 import pandas as pd
 
+from extractores import base
 from extractores.base import ExtractorEtico
 from pipeline.config import BITACORA, BRONCE, INEGI_INDICADOR
 
@@ -55,14 +55,7 @@ def capturar(extractor: ExtractorEtico | None = None) -> pd.DataFrame:
 
 
 def registrar_bitacora(estado, filas, segundos, error=""):
-    BITACORA.parent.mkdir(parents=True, exist_ok=True)
-    nuevo = not BITACORA.exists()
-    with open(BITACORA, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        if nuevo:
-            w.writerow(["timestamp_utc", "fuente", "estado", "filas", "segundos", "error"])
-        ahora = datetime.now(UTC).isoformat(timespec="seconds")
-        w.writerow([ahora, FUENTE, estado, filas, round(segundos, 2), error])
+    base.registrar_bitacora(FUENTE, estado, filas, segundos, error, bitacora=BITACORA)
 
 
 def main() -> int:

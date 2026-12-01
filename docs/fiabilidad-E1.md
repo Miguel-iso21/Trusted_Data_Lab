@@ -45,6 +45,18 @@ No vamos a presentar como medido algo que no medimos.
 desde el 13 de noviembre. El mismo script dará la medición de 7 días el 20 de noviembre y la de
 14 días, que pide el Sello TDL, el 27 de noviembre.
 
+## 2.1. Seguimiento medido a 7 y 17+ días (cierre de hallazgo H1)
+
+Con la captura diaria ejecutándose de forma continua desde el 14 de noviembre de 2026 (`calidad/bitacora_capturas.csv`), la ejecución de `python -m pipeline.fiabilidad` al **1 de diciembre de 2026** arroja los siguientes resultados reales:
+
+| Fuente | Periodo observado | Días observados | Ejecuciones | Fallas | Tasa de éxito | MTTR (h) | MTBF (h) | Disponibilidad | Cumple OC-1 (≥ 95 %) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `banxico-sie` | 14-nov a 01-dic | **17.18** | 20 | 1 | **95.0 %** | 0.0094 | 412.38 | **100.0 %** | **Sí** |
+| `inegi-bise` | 14-nov a 01-dic | **17.17** | 19 | 0 | **100.0 %** | — | — | **100.0 %** | **Sí** |
+| `inegi-denue` | 23-nov a 01-dic | **7.43** | 10 | 0 | **100.0 %** | — | — | **100.0 %** | **Sí** |
+
+Tanto las fuentes originales de E1 (> 17 días observados) como la fuente especializada DENUE (> 7 días) superan con holgura el objetivo **OC-1 / RNF-01 (≥ 95 %)** del Plan SQA.
+
 ## 3. Seguridad del sistema de información
 
 | Control | Herramienta | Resultado | Evidencia |

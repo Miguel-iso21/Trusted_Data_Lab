@@ -6,7 +6,6 @@ Uso:
     python -m extractores.banxico reciente    # diario (GitHub Actions): ultimos 15 dias
 Cada ejecucion queda registrada en calidad/bitacora_capturas.csv.
 """
-import csv
 import os
 import sys
 import time
@@ -14,6 +13,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pandas as pd
 
+from extractores import base
 from extractores.base import ExtractorEtico
 from pipeline.config import BANXICO_SERIE_USD, BITACORA, BRONCE
 
@@ -55,14 +55,7 @@ def capturar(modo: str, extractor: ExtractorEtico | None = None) -> pd.DataFrame
 
 
 def registrar_bitacora(estado, filas, segundos, error=""):
-    BITACORA.parent.mkdir(parents=True, exist_ok=True)
-    nuevo = not BITACORA.exists()
-    with open(BITACORA, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        if nuevo:
-            w.writerow(["timestamp_utc", "fuente", "estado", "filas", "segundos", "error"])
-        ahora = datetime.now(UTC).isoformat(timespec="seconds")
-        w.writerow([ahora, FUENTE, estado, filas, round(segundos, 2), error])
+    base.registrar_bitacora(FUENTE, estado, filas, segundos, error, bitacora=BITACORA)
 
 
 def main(modo: str) -> int:
