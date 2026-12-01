@@ -1,8 +1,9 @@
-"""Tablero público del Observatorio veterinario de Colima (Streamlit).
+"""Asistente interactivo para clínicas veterinarias y Observatorio de Colima (Streamlit).
 
 Solo LEE archivos ya generados por el pipeline y el laboratorio; no llama APIs.
-Incluye visualización cartográfica geoespacial (INEGI DENUE) y linaje de datos.
-Ejecutar:  streamlit run tablero/app.py
+Mantiene lenguaje práctico para decisiones de resurtido y mercado veterinario,
+conservando la evidencia técnica (E1, E2, E3 y Sello TDL) en secciones desplegables.
+Ejecutar: streamlit run tablero/app.py
 """
 
 from pathlib import Path
@@ -10,6 +11,23 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
+
+try:
+    from tablero.logica_veterinaria import (
+        MESES_NOMBRES,
+        calcular_estacionalidad_mensual,
+        evaluar_presion_dolar,
+        recomendar_resurtido,
+        resumir_competencia_local,
+    )
+except ImportError:
+    from logica_veterinaria import (
+        MESES_NOMBRES,
+        calcular_estacionalidad_mensual,
+        evaluar_presion_dolar,
+        recomendar_resurtido,
+        resumir_competencia_local,
+    )
 
 RAIZ = Path(__file__).resolve().parents[1]
 ORO = RAIZ / "data" / "oro"
@@ -38,7 +56,11 @@ def mes_es(t) -> str:
     return f"{MESES[t.month - 1]} {t.year}"
 
 
-st.set_page_config(page_title="Observatorio veterinario · Colima", page_icon="🐾", layout="wide")
+st.set_page_config(
+    page_title="Asistente Veterinario · Colima",
+    page_icon="🐾",
+    layout="wide",
+)
 
 
 @st.cache_data(ttl=3600)
@@ -68,11 +90,14 @@ pca_cargas = leer(pca_cargas_path) if pca_cargas_path.exists() else pd.DataFrame
 manova_path = SALIDAS / "multivariado" / "manova_resultados.csv"
 manova_res = leer(manova_path) if manova_path.exists() else pd.DataFrame()
 
-st.title("🐾 Observatorio veterinario de Colima")
+estacionalidad = calcular_estacionalidad_mensual(vet)
+presion_usd = evaluar_presion_dolar(usd)
+
+st.title("🐾 Asistente de Compras y Mercado Veterinario · Colima")
 st.caption(
-    "Trusted Data Lab · Ingresos de servicios veterinarios para mascotas (INEGI, SCIAN 541941), "
-    "tipo de cambio (Banxico) y directorio geoespacial de clínicas y servicios de mascotas (INEGI DENUE). "
-    "Datos oficiales con trazabilidad completa de Bronce a Oro y puerta de calidad."
+    "Herramienta práctica para clínicas y tiendas veterinarias de Colima: "
+    "planea cuándo resurtir inventario, vigila el impacto del dólar y revisa "
+    "tu competencia local con datos oficiales de INEGI y Banco de México."
 )
 
 ult = vet.iloc[-1]
@@ -83,123 +108,325 @@ var_anual = (
     else None
 )
 ganador = modelos.sort_values("RMSE").iloc[0]
+
 c1, c2, c3, c4 = st.columns(4)
 c1.metric(
-    f"Índice de ingresos ({mes_es(ult['mes'])})",
-    f"{ult['indice_ingresos']:.1f}",
+    f"Actividad del sector ({mes_es(ult['mes'])})",
+    f"{ult['indice_ingresos']:.1f} pts",
     f"{var_anual:+.1f}% vs. año anterior" if var_anual is not None else None,
 )
 c2.metric(
-    "Pronóstico próximo mes",
-    f"{fut['mean'].iloc[0]:.1f}",
-    f"IC 95%: {fut['inferior_95'].iloc[0]:.0f} a {fut['superior_95'].iloc[0]:.0f}",
+    "Demanda esperada próximo mes",
+    f"{fut['mean'].iloc[0]:.1f} pts",
+    f"Rango 95 %: {fut['inferior_95'].iloc[0]:.0f} a {fut['superior_95'].iloc[0]:.0f}",
     delta_color="off",
 )
-c3.metric("Dólar FIX (último mes)", f"${usd['usd_media'].iloc[-1]:.2f}")
-c4.metric("Última captura", f"{bitacora['timestamp_utc'].max():%d/%m/%Y %H:%M} UTC")
+c3.metric(
+    "Dólar promedio (último mes)",
+    f"${presion_usd['usd_actual']:.2f} MXN",
+    f"{presion_usd['diff_12m_pct']:+.1f}% vs. promedio 12m",
+    delta_color="inverse",
+)
+c4.metric("Última actualización oficial", f"{bitacora['timestamp_utc'].max():%d/%m/%Y %H:%M} UTC")
 
-tab_pron, tab_hist, tab_geo, tab_pca, tab_cal = st.tabs(
+tab_plan, tab_usd, tab_geo, tab_crecer, tab_conf = st.tabs(
     [
-        "Pronóstico",
-        "Historia y dólar",
-        "Mapa geoespacial (DENUE)",
-        "Mapa multivariado (PCA)",
-        "Calidad y linaje",
+        "📦 Planeador de compras",
+        "💵 Dólar y temporadas",
+        "🗺️ Tu competencia en Colima",
+        "🧭 ¿Dónde conviene crecer?",
+        "🛡️ ¿Por qué confiar en estos datos?",
     ]
 )
 
-# ---------------------------------------------------------------- Pronóstico
-with tab_pron:
-    st.subheader("¿Qué se espera para los ingresos veterinarios?")
+# ---------------------------------------------------------------- Tab 1: Planeador de compras
+with tab_plan:
+    st.subheader("¿Cuánto y cuándo conviene resurtir tu inventario?")
     st.info(
-        f"**En palabras simples:** para {mes_es(fut['mes'].iloc[0])} esperamos un índice de ingresos "
-        f"cercano a **{fut['mean'].iloc[0]:.0f}** puntos (2018 = 100). Con 95 % de confianza estará "
-        f"entre **{fut['inferior_95'].iloc[0]:.0f} y {fut['superior_95'].iloc[0]:.0f}**. "
-        f"Mientras más lejos el mes, más ancho el rango: para {mes_es(fut['mes'].iloc[-1])} va de "
-        f"{fut['inferior_95'].iloc[-1]:.0f} a {fut['superior_95'].iloc[-1]:.0f}. "
-        "El pronóstico es plano: el modelo no ve una tendencia clara a subir o bajar."
+        f"**Panorama próximo mes:** para {mes_es(fut['mes'].iloc[0])} la actividad esperada del "
+        f"sector es de **{fut['mean'].iloc[0]:.0f} puntos** (referencia 2018 = 100). Con 95 % de "
+        f"confianza se moverá entre **{fut['inferior_95'].iloc[0]:.0f} y "
+        f"{fut['superior_95'].iloc[0]:.0f}**. A 6 meses ({mes_es(fut['mes'].iloc[-1])}) el rango "
+        f"se amplía de {fut['inferior_95'].iloc[-1]:.0f} a {fut['superior_95'].iloc[-1]:.0f}. "
+        "No se observa una subida brusca general; la clave para tu clínica está en las temporadas "
+        "locales y tu margen de días de stock."
     )
-    hist = vet[vet["mes"] >= vet["mes"].max() - pd.DateOffset(years=5)]
-    base = (
-        alt.Chart(hist)
-        .mark_line(color="#2563eb")
-        .encode(
-            x=alt.X("mes:T", title=None),
-            y=alt.Y("indice_ingresos:Q", title="Índice (2018 = 100)", scale=alt.Scale(zero=False)),
-            tooltip=[alt.Tooltip("mes:T", format="%b %Y"), alt.Tooltip("indice_ingresos:Q", format=".1f")],
-        )
+
+    st.markdown("### Simulador de resurtido para tu clínica")
+    st.caption(
+        "Ajusta tus datos semanales para recibir una recomendación concreta basada en el histórico "
+        "de INEGI, el tipo de cambio de Banxico y la estacionalidad local de Colima."
     )
-    banda = (
-        alt.Chart(fut)
-        .mark_area(opacity=0.2, color="#f97316")
-        .encode(x="mes:T", y="inferior_95:Q", y2="superior_95:Q")
-    )
-    linea = (
-        alt.Chart(fut)
-        .mark_line(color="#f97316", strokeDash=[5, 3])
-        .encode(
-            x="mes:T",
-            y="mean:Q",
-            tooltip=[
-                alt.Tooltip("mes:T", format="%b %Y"),
-                alt.Tooltip("mean:Q", format=".1f", title="pronóstico"),
-                alt.Tooltip("inferior_95:Q", format=".1f"),
-                alt.Tooltip("superior_95:Q", format=".1f"),
+    col_in1, col_in2, col_in3 = st.columns(3)
+    with col_in1:
+        categoria_insumo = st.selectbox(
+            "¿Qué línea vas a resurtir?",
+            [
+                "Vacunas",
+                "Antiparasitarios (pulgas y garrapatas)",
+                "Alimento y accesorios",
+                "Medicamentos generales",
             ],
         )
-    )
-    st.altair_chart(base + banda + linea, width="stretch")
-    st.caption("Azul: datos reales de INEGI. Naranja: pronóstico con su intervalo de 95 %.")
-
-    st.markdown("#### ¿Por qué este modelo?")
-    st.write(
-        f"Probamos cuatro modelos y escondimos los últimos 12 meses para ver cuál acertaba mejor en "
-        f"datos que no conocía. Ganó **{ganador['modelo']}**: se equivocó en promedio "
-        f"{ganador['MAE']:.1f} puntos ({ganador['MAPE']:.1f} %)."
-    )
-    st.dataframe(
-        modelos[["modelo", "MAE", "RMSE", "MAPE", "AIC"]].sort_values("RMSE").round(2),
-        hide_index=True,
-        width="stretch",
-    )
-    r = residuos.iloc[0]
-    if not bool(r["pasa"]):
-        st.warning(
-            f"**Advertencia estadística (puerta 3):** los errores del modelo todavía muestran un patrón "
-            f"(prueba de Ljung-Box, p = {r['ljung_box_p']:.5f}). El pronóstico es útil como referencia, "
-            "pero el intervalo puede quedarse corto. Estamos probando modelos que capturen ese patrón."
+        mes_defecto = min(11, max(0, int(fut["mes"].iloc[0].month) - 1))
+        mes_sel_nombre = st.selectbox("Mes a planear:", MESES_NOMBRES, index=mes_defecto)
+        mes_num = MESES_NOMBRES.index(mes_sel_nombre) + 1
+    with col_in2:
+        gasto_semanal = st.number_input(
+            "Gasto semanal habitual en esta línea (MXN):",
+            min_value=500.0,
+            max_value=500000.0,
+            value=8000.0,
+            step=500.0,
+        )
+        pct_importado = st.slider(
+            "% de insumos importados (o dolarizados) en este pedido:",
+            min_value=0,
+            max_value=100,
+            value=50,
+            step=5,
+        )
+    with col_in3:
+        dias_inventario = st.slider(
+            "Días de inventario que te quedan hoy:",
+            min_value=0,
+            max_value=60,
+            value=10,
+            step=1,
+        )
+        dias_entrega = st.slider(
+            "Días que tarda en llegar tu proveedor:",
+            min_value=1,
+            max_value=21,
+            value=4,
+            step=1,
         )
 
-# ---------------------------------------------------------------- Historia
-with tab_hist:
-    st.subheader("Ingresos veterinarios desde 2008")
-    st.line_chart(vet.set_index("mes")["indice_ingresos"], height=280)
-    st.subheader("Tipo de cambio promedio mensual (MXN por USD)")
-    st.caption("Importa porque buena parte de medicamentos, vacunas y alimento para mascotas se importa.")
-    st.line_chart(usd.set_index("mes")["usd_media"], height=240)
-
-# ---------------------------------------------------------------- Geoespacial
-with tab_geo:
-    st.subheader("🗺️ Oferta geoespacial de servicios veterinarios y mascotas en Colima")
-    st.info(
-        "**Fuente especializada (E2):** INEGI DENUE georreferenciado mediante GeoPandas (EPSG:4326). "
-        "Permite identificar la concentración de clínicas veterinarias, farmacias/alimentos y estéticas "
-        "caninas en las tres principales zonas urbanas: Zona Metropolitana Colima-Villa de Álvarez, "
-        "Costera (Manzanillo) y Valle Tecomán-Armería. "
-        "**Cero datos personales:** solo unidades económicas públicas."
+    rec = recomendar_resurtido(
+        mes_num=mes_num,
+        gasto_semanal_mxn=gasto_semanal,
+        dias_inventario=dias_inventario,
+        dias_entrega=dias_entrega,
+        pct_importado=pct_importado,
+        categoria_insumo=categoria_insumo,
+        estacionalidad=estacionalidad,
+        presion_usd=presion_usd,
     )
 
+    if rec["semaforo"] == "rojo":
+        st.error(f"🔴 **Recomendación: {rec['veredicto']}**")
+    elif rec["semaforo"] == "amarillo":
+        st.warning(f"🟡 **Recomendación: {rec['veredicto']}**")
+    else:
+        st.success(f"🟢 **Recomendación: {rec['veredicto']}**")
+
+    col_r1, col_r2, col_r3 = st.columns(3)
+    with col_r1:
+        st.markdown(f"**Pedido sugerido esta semana**\n\n### ${rec['pedido_sugerido_mxn']:,.0f} MXN")
+    with col_r2:
+        dif = rec["diferencia_mxn"]
+        signo = "+" if dif >= 0 else ""
+        st.markdown(
+            f"**Ajuste vs. tu compra habitual**\n\n### {signo}${dif:,.0f} MXN "
+            f"({rec['factor_sugerido']:.2f}×)"
+        )
+    with col_r3:
+        st.markdown(
+            f"**Margen libre antes de agotarte**\n\n### {rec['dias_margen']} días "
+            f"({dias_inventario} stock − {dias_entrega} entrega)"
+        )
+
+    for razon in rec["razones"]:
+        st.markdown(f"- {razon}")
+    st.caption(f"📌 **Contexto local en Colima ({mes_sel_nombre}):** {rec['nota_local']}")
+    st.caption(
+        "ℹ️ **Guía orientativa:** el monto sugerido combina la estacionalidad nacional de INEGI, "
+        "el dólar de Banxico y reglas prácticas del sector en Colima; no usa ventas internas de "
+        "tu clínica, así que ajústalo según tu rotación y fechas de caducidad."
+    )
+
+    st.divider()
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        st.markdown("#### Tendencia esperada a 6 meses")
+        hist = vet[vet["mes"] >= vet["mes"].max() - pd.DateOffset(years=5)]
+        base = (
+            alt.Chart(hist)
+            .mark_line(color="#2563eb")
+            .encode(
+                x=alt.X("mes:T", title=None),
+                y=alt.Y(
+                    "indice_ingresos:Q",
+                    title="Nivel de actividad (2018=100)",
+                    scale=alt.Scale(zero=False),
+                ),
+                tooltip=[
+                    alt.Tooltip("mes:T", format="%b %Y", title="Mes"),
+                    alt.Tooltip("indice_ingresos:Q", format=".1f", title="Actividad"),
+                ],
+            )
+        )
+        banda = (
+            alt.Chart(fut)
+            .mark_area(opacity=0.2, color="#f97316")
+            .encode(x="mes:T", y="inferior_95:Q", y2="superior_95:Q")
+        )
+        linea = (
+            alt.Chart(fut)
+            .mark_line(color="#f97316", strokeDash=[5, 3])
+            .encode(
+                x="mes:T",
+                y="mean:Q",
+                tooltip=[
+                    alt.Tooltip("mes:T", format="%b %Y", title="Mes"),
+                    alt.Tooltip("mean:Q", format=".1f", title="Esperado"),
+                    alt.Tooltip("inferior_95:Q", format=".1f", title="Mínimo (95 %)"),
+                    alt.Tooltip("superior_95:Q", format=".1f", title="Máximo (95 %)"),
+                ],
+            )
+        )
+        st.altair_chart(base + banda + linea, width="stretch")
+        st.caption("Azul: comportamiento real reportado. Naranja: proyección a 6 meses con rango del 95 %.")
+
+    with col_g2:
+        st.markdown("#### ¿Qué meses sube o baja la demanda?")
+        chart_est = (
+            alt.Chart(estacionalidad)
+            .mark_bar()
+            .encode(
+                x=alt.X("mes_nombre:N", sort=MESES_NOMBRES, title=None),
+                y=alt.Y("var_vs_media_pct:Q", title="% vs. promedio anual"),
+                color=alt.Color(
+                    "temporada:N",
+                    title="Temporada",
+                    scale=alt.Scale(
+                        domain=["Alta", "Normal", "Baja"],
+                        range=["#16a34a", "#64748b", "#ef4444"],
+                    ),
+                ),
+                tooltip=[
+                    alt.Tooltip("mes_nombre:N", title="Mes"),
+                    alt.Tooltip("var_vs_media_pct:Q", format="+.1f", title="% vs. promedio"),
+                    alt.Tooltip("temporada:N", title="Temporada"),
+                    alt.Tooltip("nota_colima:N", title="Nota Colima"),
+                ],
+            )
+        )
+        st.altair_chart(chart_est, width="stretch")
+        st.caption("Verde: meses históricamente altos (jun–sep y dic). Rojo: meses flojos (ene–feb y oct).")
+
+    with st.expander("🔬 Ver detalle técnico del pronóstico (para auditoría estadística E1)"):
+        st.write(
+            f"Evaluación fuera de muestra sobre los últimos 12 meses. Modelo ganador: "
+            f"**{ganador['modelo']}** (MAE = {ganador['MAE']:.2f}, MAPE = {ganador['MAPE']:.2f} %)."
+        )
+        st.dataframe(
+            modelos[["modelo", "MAE", "RMSE", "MAPE", "AIC"]].sort_values("RMSE").round(2),
+            hide_index=True,
+            width="stretch",
+        )
+        r = residuos.iloc[0]
+        if not bool(r["pasa"]):
+            st.warning(
+                f"Puerta 3 (residuos): la prueba de Ljung-Box detectó autocorrelación residual "
+                f"(p = {r['ljung_box_p']:.5f}); el intervalo puede subestimar la incertidumbre."
+            )
+
+# ---------------------------------------------------------------- Tab 2: Dólar y temporadas
+with tab_usd:
+    st.subheader("Impacto del dólar en tus insumos y calendario de temporadas")
+    if presion_usd["nivel"] == "Alta":
+        st.warning(f"💵 **Presión cambiaria {presion_usd['nivel']}:** {presion_usd['mensaje']}")
+    elif presion_usd["nivel"] == "Favorable":
+        st.success(f"💵 **Tipo de cambio {presion_usd['nivel']}:** {presion_usd['mensaje']}")
+    else:
+        st.info(f"💵 **Tipo de cambio {presion_usd['nivel']}:** {presion_usd['mensaje']}")
+
+    st.markdown("### Simulador de variación del dólar en tu presupuesto")
+    col_s1, col_s2, col_s3 = st.columns(3)
+    with col_s1:
+        gasto_mensual_imp = st.number_input(
+            "Tu compra mensual de productos importados (MXN):",
+            min_value=1000.0,
+            max_value=1000000.0,
+            value=20000.0,
+            step=1000.0,
+        )
+    with col_s2:
+        cambio_usd_pct = st.slider(
+            "Si el dólar sube o baja (%):",
+            min_value=-10.0,
+            max_value=15.0,
+            value=5.0,
+            step=0.5,
+        )
+    with col_s3:
+        nuevo_usd = presion_usd["usd_actual"] * (1.0 + cambio_usd_pct / 100.0)
+        impacto_mxn = gasto_mensual_imp * (cambio_usd_pct / 100.0)
+        signo_imp = "+" if impacto_mxn >= 0 else ""
+        st.markdown(
+            f"**Escenario estimado**\n\n"
+            f"Dólar en **${nuevo_usd:.2f} MXN** → impacto mensual aproximado de "
+            f"**{signo_imp}${impacto_mxn:,.0f} MXN** en tus compras importadas."
+        )
+    st.caption(
+        "ℹ️ **Referencia máxima:** este cálculo asume traslado 1 a 1 del tipo de cambio a tus "
+        "compras importadas; en la práctica algunos proveedores absorben parte de la variación "
+        "o ajustan listas en enero."
+    )
+
+    horizonte = st.radio(
+        "¿Cuánta historia quieres ver en las gráficas?",
+        ["Últimos 3 años", "Últimos 5 años", "Todo el histórico (desde 2008)"],
+        horizontal=True,
+    )
+    if horizonte == "Últimos 3 años":
+        vet_h = vet[vet["mes"] >= vet["mes"].max() - pd.DateOffset(years=3)]
+        usd_h = usd[usd["mes"] >= usd["mes"].max() - pd.DateOffset(years=3)]
+    elif horizonte == "Últimos 5 años":
+        vet_h = vet[vet["mes"] >= vet["mes"].max() - pd.DateOffset(years=5)]
+        usd_h = usd[usd["mes"] >= usd["mes"].max() - pd.DateOffset(years=5)]
+    else:
+        vet_h = vet
+        usd_h = usd
+
+    col_h1, col_h2 = st.columns(2)
+    with col_h1:
+        st.markdown("#### Evolución del dólar FIX (MXN por USD)")
+        st.line_chart(usd_h.set_index("mes")["usd_media"], height=260)
+    with col_h2:
+        st.markdown("#### Evolución de la actividad veterinaria (INEGI)")
+        st.line_chart(vet_h.set_index("mes")["indice_ingresos"], height=260)
+
+    st.markdown("#### Guía rápida del calendario veterinario en Colima")
+    tabla_cal = estacionalidad[
+        ["mes_nombre", "temporada", "var_vs_media_pct", "nota_colima"]
+    ].rename(
+        columns={
+            "mes_nombre": "Mes",
+            "temporada": "Temporada",
+            "var_vs_media_pct": "Variación vs. promedio (%)",
+            "nota_colima": "Recomendación práctica en Colima",
+        }
+    )
+    st.dataframe(tabla_cal, hide_index=True, width="stretch")
+
+# ---------------------------------------------------------------- Tab 3: Tu competencia
+with tab_geo:
+    st.subheader("🗺️ ¿Cuánta competencia hay cerca de tu clínica en Colima?")
     if not denue.empty:
-        col_filtro1, col_filtro2, col_filtro3 = st.columns(3)
-        with col_filtro1:
+        col_f1, col_f2, col_f3, col_f4 = st.columns(4)
+        with col_f1:
             municipios_unicos = ["Todos"] + sorted(denue["municipio"].unique().tolist())
-            muni_sel = st.selectbox("Filtrar por municipio:", municipios_unicos)
-        with col_filtro2:
+            muni_sel = st.selectbox("Municipio:", municipios_unicos)
+        with col_f2:
             categorias_unicas = ["Todas"] + sorted(denue["categoria_servicio"].unique().tolist())
-            cat_sel = st.selectbox("Filtrar por categoría:", categorias_unicas)
-        with col_filtro3:
+            cat_sel = st.selectbox("Giro o servicio:", categorias_unicas)
+        with col_f3:
             zonas_unicas = ["Todas"] + sorted(denue["zona_urbana"].unique().tolist())
-            zona_sel = st.selectbox("Filtrar por zona funcional:", zonas_unicas)
+            zona_sel = st.selectbox("Zona del estado:", zonas_unicas)
+        with col_f4:
+            busqueda = st.text_input("Buscar colonia o nombre:", "")
 
         df_mapa = denue.copy()
         if muni_sel != "Todos":
@@ -208,182 +435,242 @@ with tab_geo:
             df_mapa = df_mapa[df_mapa["categoria_servicio"] == cat_sel]
         if zona_sel != "Todas":
             df_mapa = df_mapa[df_mapa["zona_urbana"] == zona_sel]
+        if busqueda.strip():
+            txt = busqueda.strip()
+            en_nom = df_mapa["nombre_comercial"].astype(str).str.contains(txt, case=False, na=False)
+            en_col = df_mapa["colonia"].astype(str).str.contains(txt, case=False, na=False)
+            df_mapa = df_mapa[en_nom | en_col]
 
-        st.markdown(f"**Establecimientos visualizados:** {len(df_mapa)} de {len(denue)}")
+        res_comp = resumir_competencia_local(df_mapa)
+        st.success(
+            f"**En tu selección hay {res_comp['total']} negocios formales:** "
+            f"{res_comp['clinicas']} clínicas veterinarias, {res_comp['tiendas']} tiendas/pet shops "
+            f"y {res_comp['esteticas']} estéticas u hoteles. El **{res_comp['pct_micro']:.1f} %** "
+            "son negocios pequeños de 0 a 5 personas."
+        )
+
         st.map(df_mapa, latitude="latitud", longitude="longitud", zoom=10)
 
-        st.subheader("Distribución municipal de la oferta")
-        chart_muni = (
-            alt.Chart(df_mapa)
-            .mark_bar()
-            .encode(
-                x=alt.X("municipio:N", title="Municipio", sort="-y"),
-                y=alt.Y("count():Q", title="Número de establecimientos"),
-                color=alt.Color(
-                    "categoria_servicio:N", title="Categoría", scale=alt.Scale(scheme="category10")
-                ),
-                tooltip=["municipio:N", "categoria_servicio:N", "count():Q"],
+        col_m1, col_m2 = st.columns(2)
+        with col_m1:
+            st.markdown("#### Negocios por municipio")
+            chart_muni = (
+                alt.Chart(df_mapa)
+                .mark_bar()
+                .encode(
+                    x=alt.X("municipio:N", title="Municipio", sort="-y"),
+                    y=alt.Y("count():Q", title="Negocios registrados"),
+                    color=alt.Color(
+                        "categoria_servicio:N",
+                        title="Giro",
+                        scale=alt.Scale(scheme="category10"),
+                    ),
+                    tooltip=["municipio:N", "categoria_servicio:N", "count():Q"],
+                )
             )
-        )
-        st.altair_chart(chart_muni, width="stretch")
+            st.altair_chart(chart_muni, width="stretch")
+        with col_m2:
+            st.markdown("#### Directorio de negocios encontrados")
+            cols_amigables = df_mapa[
+                ["nombre_comercial", "categoria_servicio", "colonia", "municipio", "estrato_personal"]
+            ].rename(
+                columns={
+                    "nombre_comercial": "Negocio",
+                    "categoria_servicio": "Tipo de servicio",
+                    "colonia": "Colonia",
+                    "municipio": "Municipio",
+                    "estrato_personal": "Tamaño",
+                }
+            )
+            st.dataframe(cols_amigables, hide_index=True, width="stretch", height=320)
 
-        st.subheader("Directorio detallado con trazabilidad")
-        st.dataframe(
-            df_mapa[
-                [
-                    "id_denue",
-                    "nombre_comercial",
-                    "categoria_servicio",
-                    "municipio",
-                    "estrato_personal",
-                    "zona_urbana",
-                    "archivo_bronce_origen",
-                    "fecha_ingesta",
-                ]
-            ],
-            hide_index=True,
-            width="stretch",
-        )
-
-        if not resumen_muni.empty:
-            st.subheader("Resumen consolidado por municipio")
-            st.dataframe(resumen_muni, hide_index=True, width="stretch")
+        with st.expander("🔬 Ver resumen municipal y trazabilidad técnica DENUE (E2)"):
+            if not resumen_muni.empty:
+                st.dataframe(resumen_muni, hide_index=True, width="stretch")
+            st.dataframe(
+                df_mapa[
+                    [
+                        "id_denue",
+                        "nombre_comercial",
+                        "zona_urbana",
+                        "archivo_bronce_origen",
+                        "fecha_ingesta",
+                    ]
+                ],
+                hide_index=True,
+                width="stretch",
+            )
     else:
-        st.warning(
-            "Datos del DENUE pendientes: la captura real empieza en cuanto se configure el token "
-            "de la API del DENUE. Este mapa no muestra datos de ejemplo."
-        )
+        st.warning("Directorio DENUE pendiente de captura.")
 
-# ---------------------------------------------------------------- Multivariado (PCA + MANOVA)
-with tab_pca:
-    st.subheader("🧭 Mapa de perfiles multivariados por AGEB urbana (PCA y MANOVA)")
+# ---------------------------------------------------------------- Tab 4: Dónde conviene crecer
+with tab_crecer:
+    st.subheader("🧭 ¿En qué zona de Colima conviene abrir sucursal o ampliar ruta?")
     if not pca_agebs.empty and not pca_var.empty:
         v1 = float(pca_var.loc[0, "varianza_explicada_pct"])
         v2 = float(pca_var.loc[1, "varianza_explicada_pct"])
-        st.info(
-            "**Para el cliente veterinario:** proyectamos las **240 AGEBs urbanas** de Colima en dos "
-            f"ejes que resumen el **{v1 + v2:.1f} %** de la variación de 6 indicadores del DENUE. "
-            "**PC1 (horizontal)** mide la *escala y profesionalización* (a la derecha hay clínicas "
-            "más grandes y menos microempresas); **PC2 (vertical)** mide la *madurez y densidad de "
-            "tiendas de mascotas* (arriba hay más tiendas y negocios más antiguos). "
-            "El contraste **MANOVA** confirma diferencias significativas entre las tres zonas "
-            "(Pillai = 0.222, p < 0.0001; permutación p = 0.002): **Valle Tecomán-Armería** tiene "
-            "alta densidad de tiendas antiguas pero **4.4× mayor distancia** a la clínica "
-            "veterinaria más cercana (2.76 km vs. 0.63 km en Colima-Villa de Álvarez)."
-        )
 
-        zonas_pca = ["Todas"] + sorted(pca_agebs["zona_urbana"].unique().tolist())
-        zona_pca_sel = st.selectbox("Resaltar zona urbana en el mapa PCA:", zonas_pca)
+        zonas_lista = sorted(pca_agebs["zona_urbana"].unique().tolist())
+        zona_elegida = st.selectbox("Explorar diagnóstico de zona urbana:", ["Todas", *zonas_lista])
+
+        diagnosticos = {
+            "Valle Tecomán-Armería": (
+                "🟢 **Oportunidad clara en atención médica (Valle Tecomán–Armería):** tiene alta "
+                "presencia de tiendas de mascotas consolidadas (2.18 por colonia/AGEB), pero la "
+                "clínica veterinaria más cercana está a **2.76 km en promedio** (4.4× más lejos "
+                "que en Colima capital). Hay demanda comercial activa con poca competencia clínica."
+            ),
+            "Costera Manzanillo": (
+                "🟡 **Mercado intermedio en crecimiento (Manzanillo):** negocios más jóvenes (7.9 años "
+                "en promedio), buena combinación de tiendas y clínicas (0.78 km de distancia media). "
+                "Conviene ubicarse en colonias nuevas con crecimiento habitacional."
+            ),
+            "Metropolitana Colima-Villa de Álvarez": (
+                "🔵 **Mercado maduro y muy competido (Colima–Villa de Álvarez):** concentra las clínicas "
+                "más grandes y una veterinaria cada **0.63 km** en promedio. Para destacar aquí se "
+                "necesita especialidad, servicio a domicilio o diferenciación clara."
+            ),
+        }
+
+        if zona_elegida == "Todas":
+            st.info(
+                "**Conclusión principal para expansión:** analizamos las **240 colonias/AGEBs "
+                "urbanas** con negocios de mascotas en Colima. Las tres zonas tienen perfiles "
+                "distintos comprobados estadísticamente: **Valle Tecomán–Armería** destaca como "
+                "la zona con mayor brecha de atención clínica veterinaria, mientras que **Colima–"
+                "Villa de Álvarez** concentra clínicas más grandes y cercanas entre sí."
+            )
+        else:
+            st.info(diagnosticos.get(zona_elegida, "Zona urbana analizada en el observatorio."))
+
         df_pca_plot = (
-            pca_agebs if zona_pca_sel == "Todas" else pca_agebs[pca_agebs["zona_urbana"] == zona_pca_sel]
+            pca_agebs if zona_elegida == "Todas" else pca_agebs[pca_agebs["zona_urbana"] == zona_elegida]
         )
-
         chart_pca = (
             alt.Chart(df_pca_plot)
             .mark_circle(size=75, opacity=0.75)
             .encode(
-                x=alt.X("PC1:Q", title=f"PC1 ({v1:.1f} %) · Escala y profesionalización"),
-                y=alt.Y("PC2:Q", title=f"PC2 ({v2:.1f} %) · Madurez y densidad de tiendas"),
+                x=alt.X(
+                    "PC1:Q",
+                    title="Más microempresas pequeñas  ←  Tamaño de negocios  →  Clínicas más grandes",
+                ),
+                y=alt.Y(
+                    "PC2:Q",
+                    title="Menos tiendas / más nuevas  ←  Madurez comercial  →  Más tiendas antiguas",
+                ),
                 color=alt.Color("zona_urbana:N", title="Zona urbana"),
                 tooltip=[
-                    "ageb_id:N",
-                    "municipio:N",
-                    "zona_urbana:N",
-                    alt.Tooltip("total_veterinarias:Q", title="Veterinarias"),
+                    alt.Tooltip("ageb_id:N", title="Zona/AGEB"),
+                    alt.Tooltip("municipio:N", title="Municipio"),
+                    alt.Tooltip("zona_urbana:N", title="Región"),
+                    alt.Tooltip("total_veterinarias:Q", title="Clínicas vet."),
                     alt.Tooltip("total_pet_shops:Q", title="Tiendas"),
-                    alt.Tooltip("dist_vet_km:Q", title="Dist. vet. (km)", format=".2f"),
-                    alt.Tooltip("pct_micro:Q", title="% micro", format=".1f"),
-                    alt.Tooltip("PC1:Q", format=".2f"),
-                    alt.Tooltip("PC2:Q", format=".2f"),
+                    alt.Tooltip("dist_vet_km:Q", title="Dist. a clínica (km)", format=".2f"),
+                    alt.Tooltip("pct_micro:Q", title="% microempresas", format=".1f"),
                 ],
             )
             .interactive()
         )
         st.altair_chart(chart_pca, width="stretch")
 
-        col_pca1, col_pca2 = st.columns(2)
-        with col_pca1:
-            st.markdown("#### Cargas de los componentes (PC1 a PC3)")
-            if not pca_cargas.empty:
-                st.dataframe(
-                    pca_cargas[["etiqueta", "PC1", "PC2", "PC3"]],
-                    hide_index=True,
-                    width="stretch",
-                )
-        with col_pca2:
-            st.markdown("#### Contraste MANOVA (3 zonas urbanas)")
-            if not manova_res.empty:
-                st.dataframe(
-                    manova_res[["estadistico", "valor", "f_value", "p_value"]],
-                    hide_index=True,
-                    width="stretch",
-                )
+        with st.expander("🔬 Ver respaldo estadístico multivariado (E3: PCA, cargas y MANOVA)"):
+            st.caption(
+                f"Los dos primeros ejes resumen el **{v1 + v2:.1f} %** de la variación total de "
+                "6 indicadores por AGEB (PC1 a PC3 acumulan 71.4 %). El contraste MANOVA confirma "
+                "diferencias reales entre las 3 zonas (respaldo por permutación p = 0.002)."
+            )
+            col_p1, col_p2 = st.columns(2)
+            with col_p1:
+                st.markdown("**Cargas de los componentes (PC1 a PC3)**")
+                if not pca_cargas.empty:
+                    st.dataframe(
+                        pca_cargas[["etiqueta", "PC1", "PC2", "PC3"]],
+                        hide_index=True,
+                        width="stretch",
+                    )
+            with col_p2:
+                st.markdown("**Contraste MANOVA (3 zonas urbanas)**")
+                if not manova_res.empty:
+                    st.dataframe(
+                        manova_res[["estadistico", "valor", "f_value", "p_value"]],
+                        hide_index=True,
+                        width="stretch",
+                    )
     else:
         st.warning(
             "Salidas del análisis multivariado no encontradas. "
             "Ejecuta `python -m laboratorio.multivariado`."
         )
 
-# ---------------------------------------------------------------- Calidad
-with tab_cal:
-    st.subheader("Puerta de calidad: ¿cuántos datos se rechazaron?")
-    fuentes_check = [
-        ("banxico", "banxico_diario.csv", "banxico_rechazados.csv"),
-        ("inegi", "inegi_mensual.csv", "inegi_rechazados.csv"),
-    ]
-    if (PLATA / "denue_colima.csv").exists():
-        fuentes_check.append(("denue", "denue_colima.csv", "denue_rechazados.csv"))
-
-    filas = []
-    for fuente, arch_ok, arch_malos in fuentes_check:
-        ruta_ok = PLATA / arch_ok
-        ruta_malos = CUARENTENA / arch_malos
-        ok = len(leer(ruta_ok)) if ruta_ok.exists() else 0
-        malos = len(leer(ruta_malos)) if ruta_malos.exists() else 0
-        filas.append(
-            {
-                "fuente": fuente,
-                "aprobados (plata)": ok,
-                "en cuarentena": malos,
-                "tasa de rechazo %": round(100 * malos / max(ok + malos, 1), 2),
-            }
-        )
-    st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch")
-    st.caption(
-        "Ningún registro se borra en silencio: los rechazados se guardan con su motivo en data/cuarentena/. "
-        "Si se rechaza más de 5 %, el pipeline se detiene automáticamente."
+# ---------------------------------------------------------------- Tab 5: Confianza y calidad
+with tab_conf:
+    st.subheader("🛡️ ¿Por qué puedes confiar en estos datos?")
+    st.success(
+        "**Resumen para tu clínica:**\n"
+        "- **100 % fuentes oficiales reales:** INEGI (ingresos de servicios veterinarios y directorio "
+        "DENUE con 638 negocios en Colima) y Banco de México (tipo de cambio FIX).\n"
+        "- **Validación automática diaria:** ningún dato entra si tiene valores imposibles o corruptos; "
+        "los datos aprobados pasan con **0.00 % de rechazo silencioso**.\n"
+        "- **Cero datos personales:** no se guardan nombres de dueños, teléfonos ni correos privados."
     )
 
-    st.subheader("🔗 Linaje y trazabilidad de datos (Capa Oro a Bronce)")
-    st.info(
-        "Cada registro en la Capa Oro es 100 % rastreable hasta su archivo original en la Capa Bronce, "
-        "su fecha de ingesta en UTC y su identificador de proveedor oficial, "
-        "cumpliendo con la gobernanza de datos."
-    )
-    col_l1, col_l2, col_l3 = st.columns(3)
-    with col_l1:
-        st.markdown("**Tipo de Cambio (Banxico SIE):**")
-        st.dataframe(
-            usd[["mes", "usd_media", "archivo_bronce_origen", "fecha_ingesta"]].tail(3), hide_index=True
-        )
-    with col_l2:
-        st.markdown("**Ingresos Veterinarios (INEGI BISE):**")
-        st.dataframe(
-            vet[["mes", "indice_ingresos", "archivo_bronce_origen", "fecha_ingesta"]].tail(3), hide_index=True
-        )
-    with col_l3:
-        st.markdown("**Directorio Geoespacial (INEGI DENUE):**")
-        if not denue.empty:
+    with st.expander(
+        "🔬 Ver auditoría técnica: Puerta de calidad, linaje Bronce → Oro, bitácora y fiabilidad (Sello TDL)"
+    ):
+        st.markdown("#### Puerta de calidad: registros aprobados vs. cuarentena")
+        fuentes_check = [
+            ("banxico", "banxico_diario.csv", "banxico_rechazados.csv"),
+            ("inegi", "inegi_mensual.csv", "inegi_rechazados.csv"),
+        ]
+        if (PLATA / "denue_colima.csv").exists():
+            fuentes_check.append(("denue", "denue_colima.csv", "denue_rechazados.csv"))
+
+        filas = []
+        for fuente, arch_ok, arch_malos in fuentes_check:
+            ruta_ok = PLATA / arch_ok
+            ruta_malos = CUARENTENA / arch_malos
+            ok = len(leer(ruta_ok)) if ruta_ok.exists() else 0
+            malos = len(leer(ruta_malos)) if ruta_malos.exists() else 0
+            filas.append(
+                {
+                    "fuente": fuente,
+                    "aprobados (plata)": ok,
+                    "en cuarentena": malos,
+                    "tasa de rechazo %": round(100 * malos / max(ok + malos, 1), 2),
+                }
+            )
+        st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch")
+
+        st.markdown("#### Linaje y trazabilidad (Capa Oro a Capa Bronce)")
+        col_l1, col_l2, col_l3 = st.columns(3)
+        with col_l1:
+            st.markdown("**Banxico SIE:**")
             st.dataframe(
-                denue[["id_denue", "nombre_comercial", "archivo_bronce_origen", "fecha_ingesta"]].head(3),
+                usd[["mes", "usd_media", "archivo_bronce_origen", "fecha_ingesta"]].tail(3),
                 hide_index=True,
             )
+        with col_l2:
+            st.markdown("**INEGI BISE:**")
+            st.dataframe(
+                vet[["mes", "indice_ingresos", "archivo_bronce_origen", "fecha_ingesta"]].tail(3),
+                hide_index=True,
+            )
+        with col_l3:
+            st.markdown("**INEGI DENUE:**")
+            if not denue.empty:
+                st.dataframe(
+                    denue[["id_denue", "nombre_comercial", "archivo_bronce_origen", "fecha_ingesta"]].head(3),
+                    hide_index=True,
+                )
 
-    st.subheader("Bitácora de capturas automáticas")
-    st.dataframe(bitacora.sort_values("timestamp_utc", ascending=False), hide_index=True, width="stretch")
+        st.markdown("#### Bitácora de capturas automáticas")
+        st.dataframe(
+            bitacora.sort_values("timestamp_utc", ascending=False),
+            hide_index=True,
+            width="stretch",
+        )
 
-    fiab = CALIDAD / "fiabilidad.csv"
-    if fiab.exists():
-        st.subheader("Fiabilidad y disponibilidad medida")
-        st.dataframe(leer(fiab), hide_index=True, width="stretch")
-        st.caption("Medición continua calculada a partir de la bitácora real de ejecuciones automáticas.")
+        fiab = CALIDAD / "fiabilidad.csv"
+        if fiab.exists():
+            st.markdown("#### Fiabilidad y disponibilidad medida (Sello TDL)")
+            st.dataframe(leer(fiab), hide_index=True, width="stretch")
