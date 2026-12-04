@@ -1,0 +1,13 @@
+fecha,serie,valor,fuente,url_origen,capturado_en
+2026-11-19,SF43718,19.027,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-20,SF43718,19.0228,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-23,SF43718,19.1648,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-24,SF43718,19.3668,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-25,SF43718,19.704,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-26,SF43718,19.7203,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-27,SF43718,19.6598,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-11-30,SF43718,19.7268,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-12-01,SF43718,19.6533,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-12-02,SF43718,19.6127,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-12-03,SF43718,19.6772,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
+2026-12-04,SF43718,19.7427,banxico-sie,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-19/2026-12-04,2026-12-04T21:49:39+00:00
