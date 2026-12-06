@@ -1,5 +1,5 @@
 {
-  "generado_en_utc": "2026-12-05T21:43:54+00:00",
+  "generado_en_utc": "2026-12-06T21:38:24+00:00",
   "capas": {
     "bronce": {
       "banxico/historico_20261114T000429.csv": {
@@ -94,6 +94,10 @@
         "sha256": "dfa76715ac7ecb682603fc03cfe8ad41801279626030d0561cebd105fac2522a",
         "bytes": 1775
       },
+      "banxico/reciente_20261206T213813.csv": {
+        "sha256": "67d3edd7f3cda67473820d9c924ebe334d34da84a8f291525edcebffe61ae789",
+        "bytes": 1618
+      },
       "denue/denue_colima_20261127T061403.csv": {
         "sha256": "7a18aa2169e9ec29f43bb2bb8dfbf95f3147acfb67db175f17fadc7f5c6756f6",
         "bytes": 235521
@@ -128,6 +132,10 @@
       },
       "denue/denue_colima_20261205T214353.csv": {
         "sha256": "6e8ce427c7266487997b14b3cd1f15f32c9f67001bd48d3c1c9e19ce86257e9a",
+        "bytes": 235521
+      },
+      "denue/denue_colima_20261206T213823.csv": {
+        "sha256": "0098d9f81391ffe84807762a972a4cfe741265a22e9c9fb97e2d2b9a8eb204a7",
         "bytes": 235521
       },
       "inegi/indicadores_20261114T002832.csv": {
@@ -221,57 +229,61 @@
       "inegi/indicadores_20261205T214344.csv": {
         "sha256": "86c9183e38a6b17d024564cfef9d656eb7641d9d66fa0da92c7b02b3e089f9b1",
         "bytes": 43279
+      },
+      "inegi/indicadores_20261206T213814.csv": {
+        "sha256": "bc7a7bc71f49053c49313e2967dad694e82f8035709a73370aa95876508b1236",
+        "bytes": 43279
       }
     },
     "plata": {
       "banxico_diario.csv": {
-        "sha256": "f5a6b63849dc8b98139a6f0fbcf96d3880355c10638a7365f32f5ef0b1c2316e",
+        "sha256": "e6aae97011f9469e2e3437f583f5d1cedaf8d58d296a5193c62a9e29f56ffa11",
         "bytes": 336093
       },
       "banxico_diario.parquet": {
-        "sha256": "dbee3ff52d29abc30329fb212c1a8b587cecc34cb624a747f8f6dba31c061a1b",
-        "bytes": 27868
+        "sha256": "6659367018de96bde70edef4d4025f0bcf4f83a52d4fb0d7e29a23990e5269cf",
+        "bytes": 27903
       },
       "denue_colima.csv": {
-        "sha256": "0408d261cab19d0f44394413188b8a1cbb9b9503c9eafc7c490ae6fc09e9a722",
+        "sha256": "ef23f98fe1d3f19387f5d0fccf7c6b282d99630d21169a09ed2b98667770a357",
         "bytes": 256834
       },
       "denue_colima.geojson": {
-        "sha256": "9dfb8491b327f66886abe4465ae20e96f08b99c156b1dda672562a6db3aaf49f",
+        "sha256": "f9c61d79baa07720e260250079f09401195f51b78aa7332c58357463df3004a9",
         "bytes": 566579
       },
       "denue_colima.parquet": {
-        "sha256": "ef04592cbfca2ca865bcb02827724d632fe8d0cc17e9ad8d165b91165027b0de",
+        "sha256": "867f7fadfa623479365e72037dda1a2c82cf730fef709fc67a1351dcbd7196c7",
         "bytes": 59711
       },
       "inegi_mensual.csv": {
-        "sha256": "b72023663298a3105dc826fdfbc914c691b039891a5bcfd843bc30e9fd39f8f7",
+        "sha256": "005af26e0db9e856ffc0de8136a7717d3a5a9f18c85c45bba92c37fd3b731afe",
         "bytes": 51863
       },
       "inegi_mensual.parquet": {
-        "sha256": "77b628de3746d933f73b52624bd5bb4625c8649d7bd34d75c3d4ed003c8a34a5",
+        "sha256": "40e6122c407190b3bd4d3967eacd4149a8669e113e74cc50d44fa536cb3d12de",
         "bytes": 9013
       }
     },
     "oro": {
       "denue_colima_geo.csv": {
-        "sha256": "884483e63c52454e97a009651df1117f6529406aaaced37318da62ad00aa662a",
+        "sha256": "5815b36dc6b2b1ac6de21b3e2da6de5ec586ec465f925ea214ca52e886fdb1b7",
         "bytes": 326527
       },
       "denue_colima_geo.geojson": {
-        "sha256": "38fad13b62662dd1da2b18c1123ba97389e37c2d5630b4ba14097909e51e73df",
+        "sha256": "0abbad3e644c6393b5c9cbe7e8c50fa727e8c9b72c950ddfc360f56365c8de6e",
         "bytes": 692351
       },
       "denue_colima_geo.parquet": {
-        "sha256": "8483a29eb9f19a0f391eb691276d5f631cb0612b5de298994bac49d47db7c50b",
+        "sha256": "c2f8da68983201730f5a6cf7b9feeaf07e2d745b24b7bb07d00ee8cc254dbafa",
         "bytes": 62704
       },
       "denue_resumen_municipal.csv": {
-        "sha256": "fb59336984580f57ce1892ee4e2623c4903f08542aaed74ad08011a7530881eb",
+        "sha256": "d6eb7355ef9821439e1e1f44b43e51a139acd68d83832d4ee88de7d89d844c30",
         "bytes": 889
       },
       "denue_resumen_municipal.parquet": {
-        "sha256": "c374aafb661c25cb4bc37545eb5cfde72a75cea7522b167bbb6246cb98aedb0d",
+        "sha256": "d6991310db02d7050c0646bf1e895b58e3d153e4ec2c6c83aca27c3e281e25fa",
         "bytes": 6644
       },
       "diccionario_oro.csv": {
@@ -279,19 +291,19 @@
         "bytes": 4364
       },
       "usd_mxn_mensual.csv": {
-        "sha256": "c1709597d8cadee8435b25a4944a040efb2daf9c53d0f98ae35bfe8697d67d20",
+        "sha256": "00813332735f1672ae246b7261a64b3d02d2a303522804b3b6d9203c7cab9e43",
         "bytes": 14172
       },
       "usd_mxn_mensual.parquet": {
-        "sha256": "f63249191a679ec87434570b8579259cc5beed46cb8a94c725e71740686f6bfb",
+        "sha256": "766238cb13b3fab8b07ba27e19931ca988c520255646bd5ad9f022a011cef43d",
         "bytes": 11697
       },
       "vet_ingresos_mensual.csv": {
-        "sha256": "da38d07b72230061e2ef2d16ebaec45bd0cb52fe4c807493947eec0226b863cc",
+        "sha256": "d5d8651b6f08a1aa9ac2cbb8b3113f6e9c36cc7f83d9812910415b906437b358",
         "bytes": 30816
       },
       "vet_ingresos_mensual.parquet": {
-        "sha256": "8f4351e6aaa8e544149c57d879debeb5e59b7d38117823b9806fa4af2b56f6d7",
+        "sha256": "54cc703f64dfec0aa0539e539d21c7177a169f26a8f4c9f84bbb6ee9172790bb",
         "bytes": 13698
       }
     }
