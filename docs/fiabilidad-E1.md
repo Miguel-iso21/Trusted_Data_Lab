@@ -57,6 +57,32 @@ Con la captura diaria ejecutándose de forma continua desde el 14 de noviembre d
 
 Tanto las fuentes originales de E1 (> 17 días observados) como la fuente especializada DENUE (> 7 días) superan con holgura el objetivo **OC-1 / RNF-01 (≥ 95 %)** del Plan SQA.
 
+## 2.2. Corrección y nueva medición (9 de diciembre de 2026)
+
+**Corrección.** La fila de `inegi-denue` de la tabla anterior empieza el 23 de noviembre, pero las
+capturas del 23 al 26 de noviembre guardaban una lista de 45 establecimientos escritos a mano en el
+extractor, no datos de la API (ver la sección 5.4 de [`etica-datos.md`](etica-datos.md)). Esas cinco
+ejecuciones no miden la fuente real. Desde el 9 de diciembre, `pipeline/fiabilidad.py` las excluye
+(constante `INICIO_DATOS_REALES`) y el DENUE se mide desde la primera captura real, el 27 de noviembre.
+
+**Nueva medida: cobertura diaria.** La disponibilidad (A) solo considera las ejecuciones que sí
+ocurrieron. GitHub Actions no ejecutó la captura programada algunos días (por ejemplo, el 30 de
+noviembre y el 7 de diciembre). Ese día no queda en la bitácora y no cuenta como falla, así que
+ahora también se reporta la **cobertura diaria** = días con al menos una ejecución ÷ días del periodo.
+
+Medición del 9 de diciembre, `python -m pipeline.fiabilidad --ultimos-dias 14` (ventana del Sello TDL):
+
+| Fuente | Ejecuciones | Fallas | Tasa de éxito | Disponibilidad (A) | Días con captura | Cobertura diaria |
+|---|---:|---:|---:|---:|---:|---:|
+| `banxico-sie` | 13 | 0 | 100 % | 100 % | 13 de 15 | 86.7 % |
+| `inegi-bise` | 13 | 0 | 100 % | 100 % | 13 de 15 | 86.7 % |
+| `inegi-denue` (desde 27-nov) | 12 | 0 | 100 % | 100 % | 11 de 13 | 84.6 % |
+
+**Lectura:** cuando la captura corre, no falla (A = 100 %, cumple OC-1). Pero no corre todos los
+días: la cobertura diaria queda debajo de 95 %. La causa está en la programación de GitHub Actions,
+no en el código del observatorio. Una mejora posible es programar dos ejecuciones al día para que
+un día saltado no deje el día sin captura.
+
 ## 3. Seguridad del sistema de información
 
 | Control | Herramienta | Resultado | Evidencia |

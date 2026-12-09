@@ -1,0 +1,22 @@
+tabla,caracteristica,metrica,valor,meta,cumple
+usd_mxn_mensual,completitud,% celdas con valor en columnas obligatorias,100.0,>= 95.0,True
+usd_mxn_mensual,exactitud,"% de usd_media dentro del rango válido [5.0, 50.0]",100.0,>= 95.0,True
+usd_mxn_mensual,consistencia,meses sin duplicar y sin huecos (1 = sí),1.0,1,True
+usd_mxn_mensual,conformidad,% de meses con formato YYYY-MM-DD,100.0,>= 95.0,True
+usd_mxn_mensual,actualidad,días desde el último mes publicado,38.0,<= 62,True
+usd_mxn_mensual,credibilidad,% de registros de fuente oficial (INEGI/Banxico),100.0,>= 95.0,True
+usd_mxn_mensual,trazabilidad,% de registros cuyo archivo de origen existe en bronce,100.0,>= 95.0,True
+vet_ingresos_mensual,completitud,% celdas con valor en columnas obligatorias,100.0,>= 95.0,True
+vet_ingresos_mensual,exactitud,"% de indice_ingresos dentro del rango válido [10.0, 500.0]",100.0,>= 95.0,True
+vet_ingresos_mensual,consistencia,meses sin duplicar y sin huecos (1 = sí),1.0,1,True
+vet_ingresos_mensual,conformidad,% de meses con formato YYYY-MM-DD,100.0,>= 95.0,True
+vet_ingresos_mensual,actualidad,días desde el último mes publicado,99.0,<= 120,True
+vet_ingresos_mensual,credibilidad,% de registros de fuente oficial (INEGI/Banxico),100.0,>= 95.0,True
+vet_ingresos_mensual,trazabilidad,% de registros cuyo archivo de origen existe en bronce,100.0,>= 95.0,True
+denue_colima_geo,completitud,% celdas con valor en columnas obligatorias,100.0,>= 95.0,True
+denue_colima_geo,exactitud,"% con coordenadas en Colima, municipio y giro SCIAN válidos",100.0,>= 95.0,True
+denue_colima_geo,consistencia,id_denue sin duplicar (1 = sí),1.0,1,True
+denue_colima_geo,consistencia,suma del resumen municipal = establecimientos (1 = sí),1.0,1,True
+denue_colima_geo,actualidad,días desde la última captura,0.0,<= 2,True
+denue_colima_geo,credibilidad,% de registros de fuente oficial (INEGI/Banxico),100.0,>= 95.0,True
+denue_colima_geo,trazabilidad,% de registros cuyo archivo de origen existe en bronce,100.0,>= 95.0,True

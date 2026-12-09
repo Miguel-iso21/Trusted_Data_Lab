@@ -1,4 +1,4 @@
-fuente,desde_utc,hasta_utc,dias_observados,ejecuciones,fallas,tasa_exito,mttr_horas,mtbf_horas,disponibilidad
-banxico-sie,2026-11-14T00:03:55+00:00,2026-12-09T00:33:08+00:00,25.02,27,1,0.963,0.0094,600.4775,1.0
-inegi-bise,2026-11-14T00:28:32+00:00,2026-12-09T00:33:09+00:00,25.0,26,0,1.0,,,1.0
-inegi-denue,2026-11-23T18:11:15+00:00,2026-12-09T00:33:18+00:00,15.27,17,0,1.0,,,1.0
+fuente,desde_utc,hasta_utc,dias_observados,ejecuciones,fallas,tasa_exito,mttr_horas,mtbf_horas,disponibilidad,dias_con_captura,dias_periodo,cobertura_diaria
+banxico-sie,2026-11-14T00:03:55+00:00,2026-12-09T00:33:08+00:00,25.02,27,1,0.963,0.0094,600.4775,1.0,23,26,0.8846
+inegi-bise,2026-11-14T00:28:32+00:00,2026-12-09T00:33:09+00:00,25.0,26,0,1.0,,,1.0,23,26,0.8846
+inegi-denue,2026-11-27T06:14:03+00:00,2026-12-09T00:33:18+00:00,11.76,12,0,1.0,,,1.0,11,13,0.8462
