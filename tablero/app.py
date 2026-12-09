@@ -132,12 +132,11 @@ c3.metric(
 )
 c4.metric("Última actualización oficial", f"{bitacora['timestamp_utc'].max():%d/%m/%Y %H:%M} UTC")
 
-tab_plan, tab_usd, tab_geo, tab_crecer, tab_conf = st.tabs(
+tab_plan, tab_usd, tab_geo, tab_conf = st.tabs(
     [
         "📦 Planeador de compras",
         "💵 Dólar y temporadas",
         "🗺️ Tu competencia en Colima",
-        "🧭 ¿Dónde conviene crecer?",
         "🛡️ ¿Por qué confiar en estos datos?",
     ]
 )
@@ -412,9 +411,7 @@ with tab_usd:
         st.line_chart(vet_h.set_index("mes")["indice_ingresos"], height=260)
 
     st.markdown("#### Guía rápida del calendario veterinario en Colima")
-    tabla_cal = estacionalidad[
-        ["mes_nombre", "temporada", "var_vs_media_pct", "nota_colima"]
-    ].rename(
+    tabla_cal = estacionalidad[["mes_nombre", "temporada", "var_vs_media_pct", "nota_colima"]].rename(
         columns={
             "mes_nombre": "Mes",
             "temporada": "Temporada",
@@ -516,80 +513,93 @@ with tab_geo:
     else:
         st.warning("Directorio DENUE pendiente de captura.")
 
-# ---------------------------------------------------------------- Tab 4: Dónde conviene crecer
-with tab_crecer:
-    st.subheader("🧭 ¿En qué zona de Colima conviene abrir sucursal o ampliar ruta?")
+    # ------------------------------------------------ Perfil de tu zona (mapa PCA de E3)
+    st.divider()
+    st.subheader("🧭 ¿Cómo es la zona donde está tu clínica?")
     if not pca_agebs.empty and not pca_var.empty:
         v1 = float(pca_var.loc[0, "varianza_explicada_pct"])
         v2 = float(pca_var.loc[1, "varianza_explicada_pct"])
-
         zonas_lista = sorted(pca_agebs["zona_urbana"].unique().tolist())
-        zona_elegida = st.selectbox("Explorar diagnóstico de zona urbana:", ["Todas", *zonas_lista])
-
-        diagnosticos = {
-            "Valle Tecomán-Armería": (
-                "🟢 **Oportunidad clara en atención médica (Valle Tecomán–Armería):** tiene alta "
-                "presencia de tiendas de mascotas consolidadas (2.18 por colonia/AGEB), pero la "
-                "clínica veterinaria más cercana está a **2.76 km en promedio** (4.4× más lejos "
-                "que en Colima capital). Hay demanda comercial activa con poca competencia clínica."
-            ),
-            "Costera Manzanillo": (
-                "🟡 **Mercado intermedio en crecimiento (Manzanillo):** negocios más jóvenes (7.9 años "
-                "en promedio), buena combinación de tiendas y clínicas (0.78 km de distancia media). "
-                "Conviene ubicarse en colonias nuevas con crecimiento habitacional."
-            ),
-            "Metropolitana Colima-Villa de Álvarez": (
-                "🔵 **Mercado maduro y muy competido (Colima–Villa de Álvarez):** concentra las clínicas "
-                "más grandes y una veterinaria cada **0.63 km** en promedio. Para destacar aquí se "
-                "necesita especialidad, servicio a domicilio o diferenciación clara."
-            ),
-        }
+        zona_elegida = st.selectbox("Tu zona:", ["Todas", *zonas_lista], key="zona_pca")
 
         if zona_elegida == "Todas":
             st.info(
-                "**Conclusión principal para expansión:** analizamos las **240 colonias/AGEBs "
-                "urbanas** con negocios de mascotas en Colima. Las tres zonas tienen perfiles "
-                "distintos comprobados estadísticamente: **Valle Tecomán–Armería** destaca como "
-                "la zona con mayor brecha de atención clínica veterinaria, mientras que **Colima–"
-                "Villa de Álvarez** concentra clínicas más grandes y cercanas entre sí."
+                f"Comparamos las **{len(pca_agebs)} colonias (AGEBs urbanas)** con negocios de mascotas en "
+                "Colima usando 6 indicadores a la vez: clínicas, tiendas, tamaño de los negocios, "
+                "distancia a la clínica más cercana y antigüedad. Las tres zonas tienen perfiles de "
+                "competencia distintos (comprobado con MANOVA). Elige tu zona para ver qué significa "
+                "para tu clínica."
             )
         else:
-            st.info(diagnosticos.get(zona_elegida, "Zona urbana analizada en el observatorio."))
+            prom = pca_agebs[["total_veterinarias", "total_pet_shops", "dist_vet_km", "pct_micro"]].mean()
+            z = pca_agebs[pca_agebs["zona_urbana"] == zona_elegida][
+                ["total_veterinarias", "total_pet_shops", "dist_vet_km", "pct_micro"]
+            ].mean()
+            consejos = []
+            if z["dist_vet_km"] > prom["dist_vet_km"]:
+                consejos.append(
+                    "Tus clientes tienen **pocas clínicas cerca**: la consulta y las vacunas son tu "
+                    "ventaja. No te quedes sin vacunas (revisa el Planeador de compras)."
+                )
+            else:
+                consejos.append(
+                    "Hay **otra clínica cerca**: compites por consulta. Diferénciate con servicio: "
+                    "horario, recordatorios de vacunación o visitas a domicilio."
+                )
+            if z["total_pet_shops"] > prom["total_pet_shops"]:
+                consejos.append(
+                    "Hay **muchas tiendas de mascotas** alrededor: en alimento y accesorios compites con "
+                    "ellas. No acumules alimento; enfócate en lo que solo una clínica vende "
+                    "(medicamentos y vacunas)."
+                )
+            else:
+                consejos.append(
+                    "Hay **pocas tiendas de mascotas**: tus clientes probablemente te compran alimento y "
+                    "antiparasitarios a ti. Ten esas líneas siempre surtidas."
+                )
+            if z["pct_micro"] >= prom["pct_micro"]:
+                consejos.append("La mayoría de los negocios son micro (0 a 5 personas), como el tuyo.")
+            else:
+                consejos.append("En tu zona hay más clínicas grandes que en el resto del estado.")
+            st.info(
+                f"**{zona_elegida}**, en promedio por colonia: {z['total_veterinarias']:.1f} clínicas, "
+                f"{z['total_pet_shops']:.1f} tiendas de mascotas, la clínica más cercana a "
+                f"{z['dist_vet_km']:.2f} km y {z['pct_micro']:.0f} % de micronegocios.\n\n"
+                + "\n".join(f"- {c}" for c in consejos)
+            )
 
-        df_pca_plot = (
-            pca_agebs if zona_elegida == "Todas" else pca_agebs[pca_agebs["zona_urbana"] == zona_elegida]
+        st.markdown(
+            "Cada punto es una colonia. Colonias cercanas en el mapa tienen una competencia parecida."
+        )
+        df_pca_plot = pca_agebs.assign(
+            es_tu_zona=(pca_agebs["zona_urbana"] == zona_elegida) | (zona_elegida == "Todas")
         )
         chart_pca = (
             alt.Chart(df_pca_plot)
-            .mark_circle(size=75, opacity=0.75)
+            .mark_circle(size=70)
             .encode(
-                x=alt.X(
-                    "PC1:Q",
-                    title="Más microempresas pequeñas  ←  Tamaño de negocios  →  Clínicas más grandes",
-                ),
-                y=alt.Y(
-                    "PC2:Q",
-                    title="Menos tiendas / más nuevas  ←  Madurez comercial  →  Más tiendas antiguas",
-                ),
-                color=alt.Color("zona_urbana:N", title="Zona urbana"),
+                x=alt.X("PC1:Q", title="← más micronegocios · negocios más grandes →"),
+                y=alt.Y("PC2:Q", title="← menos tiendas · más tiendas y más antiguas →"),
+                color=alt.Color("zona_urbana:N", title="Zona"),
+                opacity=alt.condition("datum.es_tu_zona", alt.value(0.85), alt.value(0.12)),
                 tooltip=[
-                    alt.Tooltip("ageb_id:N", title="Zona/AGEB"),
+                    alt.Tooltip("ageb_id:N", title="Colonia/AGEB"),
                     alt.Tooltip("municipio:N", title="Municipio"),
-                    alt.Tooltip("zona_urbana:N", title="Región"),
-                    alt.Tooltip("total_veterinarias:Q", title="Clínicas vet."),
+                    alt.Tooltip("total_veterinarias:Q", title="Clínicas"),
                     alt.Tooltip("total_pet_shops:Q", title="Tiendas"),
-                    alt.Tooltip("dist_vet_km:Q", title="Dist. a clínica (km)", format=".2f"),
-                    alt.Tooltip("pct_micro:Q", title="% microempresas", format=".1f"),
+                    alt.Tooltip("dist_vet_km:Q", title="Clínica más cercana (km)", format=".2f"),
+                    alt.Tooltip("pct_micro:Q", title="% micronegocios", format=".0f"),
                 ],
             )
+            .properties(height=420)
             .interactive()
         )
         st.altair_chart(chart_pca, width="stretch")
 
         with st.expander("🔬 Ver respaldo estadístico multivariado (E3: PCA, cargas y MANOVA)"):
             st.caption(
-                f"Los dos primeros ejes resumen el **{v1 + v2:.1f} %** de la variación total de "
-                "6 indicadores por AGEB (PC1 a PC3 acumulan 71.4 %). El contraste MANOVA confirma "
+                f"Mapa de componentes principales: los dos ejes resumen el **{v1 + v2:.1f} %** de la "
+                "variación de 6 indicadores por AGEB (PC1 a PC3 acumulan 71.4 %). El MANOVA confirma "
                 "diferencias reales entre las 3 zonas (respaldo por permutación p = 0.002)."
             )
             col_p1, col_p2 = st.columns(2)
@@ -611,11 +621,11 @@ with tab_crecer:
                     )
     else:
         st.warning(
-            "Salidas del análisis multivariado no encontradas. "
-            "Ejecuta `python -m laboratorio.multivariado`."
+            "Salidas del análisis multivariado no encontradas. Ejecuta `python -m laboratorio.multivariado`."
         )
 
-# ---------------------------------------------------------------- Tab 5: Confianza y calidad
+
+# ---------------------------------------------------------------- Tab 4: Confianza y calidad
 with tab_conf:
     st.subheader("🛡️ ¿Por qué puedes confiar en estos datos?")
     st.success(

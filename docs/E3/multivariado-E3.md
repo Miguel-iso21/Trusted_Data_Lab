@@ -77,7 +77,7 @@ Los tres primeros componentes tienen $\lambda > 1$ y explican **71.40 %** de la 
 - **PC2 (*Madurez y densidad de tiendas*):** agrupa AGEBs con mayor concentración de tiendas/forrajeras (`+0.808`) y negocios más antiguos (`+0.720`).
 - **PC3 (*Cobertura clínica*):** opone AGEBs con clínicas veterinarias propias (`+0.775`) contra zonas alejadas de cualquier veterinaria (`−0.687` en distancia).
 
-El biplot interpretado se guarda en [`pca_biplot.png`](../../laboratorio/salidas/multivariado/pca_biplot.png) y la proyección interactiva de las 240 AGEBs se publicó en la pestaña **Mapa multivariado (PCA)** de [`tablero/app.py`](../../tablero/app.py).
+El biplot interpretado se guarda en [`pca_biplot.png`](../../laboratorio/salidas/multivariado/pca_biplot.png) y la proyección interactiva de las 240 AGEBs se publica en la sección **"¿Cómo es la zona donde está tu clínica?"** de la pestaña **Tu competencia en Colima** de [`tablero/app.py`](../../tablero/app.py).
 
 ---
 
