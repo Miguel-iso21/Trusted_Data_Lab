@@ -7,7 +7,7 @@
 
 ## 1. Contexto de la auditoría
 
-El repositorio recibió el **[Reporte de Auditoría Técnica Cruzada (estado `e1`)](reporte-auditoria-cruzada.pdf)** elaborado por **Emilio Ayala y Karol Gabriel Morán Aréchiga** el 29 de noviembre de 2026 (0 hallazgos críticos, 8 mayores y 6 menores), complementado con la revisión interna de E2–E3. Todas las observaciones técnicas de ambos frentes se atendieron con evidencia verificable.
+El repositorio recibió el **[Reporte de Auditoría Técnica Cruzada (estado `e1`)](reporte-auditoria-cruzada.pdf)** elaborado por **Emilio Ayala y Karol Gabriel Morán Aréchiga** el 29 de noviembre de 2026 (0 hallazgos críticos, 8 mayores y 6 menores), complementado con la revisión interna de E2–E3. Todas las observaciones técnicas de ambos frentes se atendieron con evidencia verificable. Asimismo, el reporte de la auditoría cruzada que nuestro equipo realizó al observatorio par (`TDL-MANZADOCKER`) se encuentra archivado en **[`auditoria-realizada-manzadocker.pdf`](auditoria-realizada-manzadocker.pdf)**.
 
 ---
 
