@@ -46,7 +46,7 @@ Formalizamos la Declaración de Ética y Legalidad (`docs/etica-datos.md`), eval
 | Evaluación ISO/IEC 25010 (30) | [`docs/E2/iso25010.md`](iso25010.md) | **Hecho el 9-dic (tarde).** Una métrica medida por cada una de las 8 características, con su comando para reproducirla: 7 cumplen y 1 parcial (fiabilidad, por días sin captura). La portabilidad era parcial por una prueba que fallaba en Windows; se corrigió el mismo día con `.gitattributes`. |
 | Evaluación ISO/IEC 25012 (25) | [`pipeline/calidad_datos.py`](../../pipeline/calidad_datos.py), [`calidad/iso25012.csv`](../../calidad/iso25012.csv), [`tests/test_calidad_datos.py`](../../tests/test_calidad_datos.py) | **Hecho el 9-dic (tarde).** 7 características (completitud, exactitud, consistencia, conformidad, actualidad, credibilidad y trazabilidad) medidas sobre las 3 tablas de oro: 21 de 21 métricas cumplen. Completitud global 99.41 % (todas las columnas). |
 | Antecedentes normativos (10) | [`docs/E2/normas.md`](normas.md) | **Hecho el 9-dic (tarde).** Cuadro ISO/IEC 9126 → SQuaRE (25010:2011 y 2023, 25012) y la ISO 9001:2015 con su enfoque a procesos aplicado al equipo. |
-| Auditoría cruzada (25) | **Pendiente** | Falta el reporte de la auditoría que hicimos al equipo asignado y el que recibimos. |
+| Auditoría cruzada (25) | [`docs/E3/auditoria-realizada-manzadocker.pdf`](../E3/auditoria-realizada-manzadocker.pdf) | Auditoría del 29-nov al observatorio del puerto de Manzanillo (repositorio TDL-MANZADOCKER), en su estado `e1`, en modo de solo lectura sobre un clon limpio. **14 hallazgos: 0 críticos, 10 mayores y 4 menores**, cada uno con norma y característica (ISO/IEC 25010, 25012 e ISO 9001), evidencia con archivo y línea, y recomendación. *Subido al repositorio el 9-dic.* |
 
 ---
 
