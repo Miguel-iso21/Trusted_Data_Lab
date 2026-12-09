@@ -66,3 +66,6 @@ timestamp_utc,fuente,estado,filas,segundos,error
 2026-12-08T03:21:52+00:00,banxico-sie,ok,11,1.39,
 2026-12-08T03:21:53+00:00,inegi-bise,ok,225,1.4,
 2026-12-08T03:22:03+00:00,inegi-denue,ok,638,8.63,
+2026-12-09T00:33:08+00:00,banxico-sie,ok,11,1.09,
+2026-12-09T00:33:09+00:00,inegi-bise,ok,225,1.14,
+2026-12-09T00:33:18+00:00,inegi-denue,ok,638,8.59,
