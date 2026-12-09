@@ -1,5 +1,8 @@
 """Lógica de negocio para apoyar decisiones de resurtido e inventario veterinario en Colima."""
 
+import math
+from datetime import date, timedelta
+
 import pandas as pd
 
 MESES_NOMBRES = [
@@ -126,106 +129,137 @@ def evaluar_presion_dolar(usd: pd.DataFrame) -> dict:
     }
 
 
-def recomendar_resurtido(
-    mes_num: int,
-    gasto_semanal_mxn: float,
-    dias_inventario: int,
+# Inventario: cada cuántos días hace pedido el veterinario entrevistado (una vez a la semana).
+CICLO_PEDIDO_DIAS = 7
+# Colchón de seguridad, en días de consumo, por línea. Las vacunas son lo que más se le acaba.
+COLCHON_DIAS = {
+    "Vacunas": 5,
+    "Antiparasitarios (pulgas y garrapatas)": 4,
+    "Alimento y accesorios": 3,
+    "Medicamentos generales": 3,
+}
+# Meses que el veterinario reporta flojos en Colima (regreso a clases y Feria de Colima).
+MESES_BAJA_LOCAL = {9, 11}
+DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+
+
+def fecha_es(d: date) -> str:
+    """date -> 'jueves 17 de diciembre'."""
+    return f"{DIAS_SEMANA[d.weekday()]} {d.day} de {MESES_NOMBRES[d.month - 1].lower()}"
+
+
+def calcular_punto_reorden(
+    hoy: date,
+    existencia: float,
+    consumo_semanal: float,
     dias_entrega: int,
-    pct_importado: float,
     categoria_insumo: str,
     estacionalidad: pd.DataFrame,
     presion_usd: dict,
+    pct_importado: float,
 ) -> dict:
-    """Calcula una recomendación práctica de resurtido semanal en lenguaje claro."""
-    dias_margen = int(dias_inventario) - int(dias_entrega)
-    factor = 1.0
+    """Dice cuándo pedir y cuánto, a partir de lo que el veterinario sabe: cuánto tiene y cuánto usa.
+
+    Modelo de punto de reorden:
+      consumo diario   d  = consumo semanal / 7 x ajuste de temporada
+      stock seguridad  SS = d x días de colchón de la línea
+      punto de reorden PR = d x días de entrega + SS
+      pedir en (existencia - PR) / d días
+    """
+    if consumo_semanal <= 0:
+        raise ValueError("El consumo semanal debe ser mayor que cero")
+    mes_num = hoy.month
     razones: list[str] = []
 
-    riesgo_desabasto = dias_margen <= 2
-    if riesgo_desabasto:
-        factor += 0.20
+    fila = estacionalidad[estacionalidad["mes_num"] == mes_num]
+    var_est = float(fila["var_vs_media_pct"].iloc[0]) if not fila.empty else 0.0
+    nota_local = (
+        str(fila["nota_colima"].iloc[0])
+        if not fila.empty
+        else "Demanda estable; mantener reposición semanal regular."
+    )
+    mes_nombre = MESES_NOMBRES[mes_num - 1]
+    ajuste = max(-0.10, min(0.15, var_est / 100.0))
+    if mes_num in MESES_BAJA_LOCAL and ajuste > 0:
         razones.append(
-            f"Margen crítico de inventario ({dias_margen} días libres tras la entrega): "
-            "refuerza el pedido (+20 %) para evitar desabasto."
+            f"El histórico nacional marca {mes_nombre.lower()} {var_est:+.1f} % sobre el promedio, pero en "
+            "Colima suele ser un mes flojo; no se aumenta tu consumo esperado."
         )
-
-    fila_mes = estacionalidad[estacionalidad["mes_num"] == mes_num]
-    if not fila_mes.empty:
-        var_est = float(fila_mes["var_vs_media_pct"].iloc[0])
-        temporada = str(fila_mes["temporada"].iloc[0])
-        nota_local = str(fila_mes["nota_colima"].iloc[0])
-        mes_nombre = str(fila_mes["mes_nombre"].iloc[0])
-    else:
-        var_est = 0.0
-        temporada = "Normal"
-        nota_local = "Demanda estable; mantener reposición semanal regular."
-        mes_nombre = MESES_NOMBRES[mes_num - 1]
-
-    ajuste_est = max(-0.10, min(0.15, var_est / 100.0))
-    factor += ajuste_est
-    if temporada == "Alta":
+        ajuste = 0.0
+    elif abs(ajuste) >= 0.01:
         razones.append(
-            f"{mes_nombre} es temporada alta en el histórico nacional ({var_est:+.1f} % vs. promedio)."
+            f"{mes_nombre} va {var_est:+.1f} % vs. el promedio anual del sector: tu consumo esperado "
+            f"se ajusta {ajuste * 100:+.0f} %."
         )
-    elif temporada == "Baja":
-        razones.append(
-            f"{mes_nombre} suele tener menor flujo ({var_est:+.1f} % vs. promedio): evita sobreinventario."
-        )
-    else:
-        razones.append(f"{mes_nombre} presenta demanda regular ({var_est:+.1f} % vs. promedio anual).")
-
+    factor = 1.0 + ajuste
     if categoria_insumo == "Antiparasitarios (pulgas y garrapatas)" and mes_num in (6, 7, 8, 9):
         factor += 0.15
-        razones.append(
-            "Verano y lluvias en Colima elevan el consumo de productos contra pulgas y garrapatas (+15 %)."
-        )
-    elif categoria_insumo == "Vacunas":
-        factor += 0.10
-        razones.append(
-            "Colchón adicional (+10 %) en vacunas por ser el insumo de mayor rotación y riesgo de faltante."
-        )
+        razones.append("Calor y lluvias en Colima: los antiparasitarios se gastan más rápido (+15 %).")
 
-    if mes_num in (11, 12) and pct_importado >= 30:
-        factor += 0.10
-        razones.append(
-            "Prevención de fin de año (+10 %): proveedores suelen actualizar precios de lista en enero."
-        )
+    consumo_diario = consumo_semanal / 7.0 * factor
+    colchon = COLCHON_DIAS.get(categoria_insumo, 3)
+    stock_seguridad = consumo_diario * colchon
+    punto_reorden = consumo_diario * dias_entrega + stock_seguridad
+    dias_cobertura = existencia / consumo_diario
+    dias_para_pedir = (existencia - punto_reorden) / consumo_diario
+    fecha_agotamiento = hoy + timedelta(days=int(dias_cobertura))
 
-    nivel_usd = presion_usd.get("nivel", "Estable")
-    if nivel_usd == "Alta" and pct_importado >= 30:
-        razones.append(
-            f"Dólar con presión alta ({presion_usd.get('diff_12m_pct', 0.0):+.1f} % vs. 12m) "
-            f"y {pct_importado:.0f} % de compra importada: cubre tu rotación sin acumular de más."
-        )
-    elif nivel_usd == "Favorable" and pct_importado >= 30:
-        factor += 0.10
-        razones.append(
-            "Dólar favorable frente al promedio anual: conviene adelantar stock importado no perecedero "
-            "(+10 %)."
-        )
-
-    factor = max(0.80, min(1.45, factor))
-    pedido_sugerido_mxn = round(float(gasto_semanal_mxn) * factor, 2)
-    diferencia_mxn = round(pedido_sugerido_mxn - float(gasto_semanal_mxn), 2)
-
-    if riesgo_desabasto:
-        semaforo = "rojo"
-        veredicto = "Resurtir de inmediato: riesgo alto de quedarte sin stock"
-    elif factor >= 1.12 or (nivel_usd == "Alta" and pct_importado >= 40):
-        semaforo = "amarillo"
-        veredicto = "Conviene adelantar o reforzar tu pedido esta semana"
+    if dias_para_pedir <= 0:
+        fecha_pedido = hoy
+        # Llevar el inventario hasta cubrir un ciclo de pedido + la entrega + el colchón.
+        cantidad = consumo_diario * (CICLO_PEDIDO_DIAS + dias_entrega) + stock_seguridad - existencia
+        if existencia < consumo_diario * dias_entrega:
+            semaforo = "rojo"
+            veredicto = (
+                f"Pide hoy: se te acaba el {fecha_es(fecha_agotamiento)}, antes de que llegue el pedido"
+            )
+        else:
+            semaforo = "rojo"
+            veredicto = "Pide hoy: ya llegaste a tu punto de reorden"
     else:
-        semaforo = "verde"
-        veredicto = "Compra normal: resurtido regular según tu rotación"
+        fecha_pedido = hoy + timedelta(days=int(dias_para_pedir))
+        cantidad = consumo_diario * CICLO_PEDIDO_DIAS
+        if dias_para_pedir <= CICLO_PEDIDO_DIAS:
+            semaforo = "amarillo"
+            veredicto = f"Haz tu pedido a más tardar el {fecha_es(fecha_pedido)}"
+        else:
+            semaforo = "verde"
+            veredicto = f"Todavía no hace falta: tu próximo pedido toca el {fecha_es(fecha_pedido)}"
+
+    razones.append(
+        f"Colchón de seguridad de {colchon} días para {categoria_insumo.lower()} "
+        f"({stock_seguridad:.0f} unidades) por si el consumo sube o el proveedor se retrasa."
+    )
+    nivel_usd = presion_usd.get("nivel", "Estable")
+    if pct_importado >= 30:
+        if nivel_usd == "Alta":
+            razones.append(
+                f"El dólar está {presion_usd.get('diff_12m_pct', 0.0):+.1f} % sobre su promedio de 12 meses: "
+                "compra lo necesario y no adelantes producto importado."
+            )
+        elif nivel_usd == "Favorable":
+            razones.append(
+                "El dólar está por debajo de su promedio anual: si el producto no caduca pronto, "
+                "conviene adelantar compra importada."
+            )
+        if mes_num in (11, 12):
+            razones.append(
+                "Tus proveedores suben precios una vez al año, en enero: si tienes espacio y no caduca, "
+                "adelantar antes de fin de año puede ahorrarte."
+            )
 
     return {
         "semaforo": semaforo,
         "veredicto": veredicto,
-        "factor_sugerido": round(factor, 2),
-        "pedido_sugerido_mxn": pedido_sugerido_mxn,
-        "diferencia_mxn": diferencia_mxn,
-        "dias_margen": dias_margen,
-        "riesgo_desabasto": riesgo_desabasto,
+        "fecha_pedido": fecha_pedido,
+        "fecha_agotamiento": fecha_agotamiento,
+        "dias_para_pedir": max(0, int(dias_para_pedir)),
+        "dias_cobertura": round(dias_cobertura, 1),
+        "consumo_semanal_ajustado": round(consumo_diario * 7, 1),
+        "stock_seguridad": round(stock_seguridad, 1),
+        "punto_reorden": round(punto_reorden, 1),
+        "cantidad_sugerida": max(0, math.ceil(cantidad)),
+        "factor_temporada": round(factor, 2),
         "razones": razones,
         "nota_local": nota_local,
     }

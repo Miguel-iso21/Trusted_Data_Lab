@@ -6,6 +6,7 @@ conservando la evidencia técnica (E1, E2, E3 y Sello TDL) en secciones desplega
 Ejecutar: streamlit run tablero/app.py
 """
 
+from datetime import date
 from pathlib import Path
 
 import altair as alt
@@ -16,16 +17,18 @@ try:
     from tablero.logica_veterinaria import (
         MESES_NOMBRES,
         calcular_estacionalidad_mensual,
+        calcular_punto_reorden,
         evaluar_presion_dolar,
-        recomendar_resurtido,
+        fecha_es,
         resumir_competencia_local,
     )
 except ImportError:
     from logica_veterinaria import (
         MESES_NOMBRES,
         calcular_estacionalidad_mensual,
+        calcular_punto_reorden,
         evaluar_presion_dolar,
-        recomendar_resurtido,
+        fecha_es,
         resumir_competencia_local,
     )
 
@@ -160,15 +163,16 @@ with tab_plan:
         "para tu clínica está en las temporadas locales y tu margen de días de stock."
     )
 
-    st.markdown("### Simulador de resurtido para tu clínica")
+    st.markdown("### ¿Cuándo te toca pedir?")
     st.caption(
-        "Ajusta tus datos semanales para recibir una recomendación concreta basada en el histórico "
-        "de INEGI, el tipo de cambio de Banxico y la estacionalidad local de Colima."
+        "Dinos cuánto tienes y cuánto usas en una semana normal (sale de tus registros). "
+        "El observatorio ajusta tu consumo por temporada y te dice hasta cuándo te alcanza y "
+        "qué día hacer tu pedido."
     )
     col_in1, col_in2, col_in3 = st.columns(3)
     with col_in1:
         categoria_insumo = st.selectbox(
-            "¿Qué línea vas a resurtir?",
+            "¿Qué línea quieres revisar?",
             [
                 "Vacunas",
                 "Antiparasitarios (pulgas y garrapatas)",
@@ -176,32 +180,15 @@ with tab_plan:
                 "Medicamentos generales",
             ],
         )
-        mes_defecto = min(11, max(0, int(fut["mes"].iloc[0].month) - 1))
-        mes_sel_nombre = st.selectbox("Mes a planear:", MESES_NOMBRES, index=mes_defecto)
-        mes_num = MESES_NOMBRES.index(mes_sel_nombre) + 1
+        hoy = st.date_input("Fecha de revisión:", value=date.today(), format="DD/MM/YYYY")
     with col_in2:
-        gasto_semanal = st.number_input(
-            "Gasto semanal habitual en esta línea (MXN):",
-            min_value=500.0,
-            max_value=500000.0,
-            value=8000.0,
-            step=500.0,
+        existencia = st.number_input(
+            "¿Cuántas unidades tienes hoy?", min_value=0, max_value=100000, value=40, step=1
         )
-        pct_importado = st.slider(
-            "% de insumos importados (o dolarizados) en este pedido:",
-            min_value=0,
-            max_value=100,
-            value=50,
-            step=5,
+        consumo_semanal = st.number_input(
+            "¿Cuántas usas en una semana normal?", min_value=1, max_value=100000, value=15, step=1
         )
     with col_in3:
-        dias_inventario = st.slider(
-            "Días de inventario que te quedan hoy:",
-            min_value=0,
-            max_value=60,
-            value=10,
-            step=1,
-        )
         dias_entrega = st.slider(
             "Días que tarda en llegar tu proveedor:",
             min_value=1,
@@ -209,48 +196,66 @@ with tab_plan:
             value=4,
             step=1,
         )
+        pct_importado = st.slider(
+            "% de producto importado (o en dólares):",
+            min_value=0,
+            max_value=100,
+            value=50,
+            step=5,
+        )
 
-    rec = recomendar_resurtido(
-        mes_num=mes_num,
-        gasto_semanal_mxn=gasto_semanal,
-        dias_inventario=dias_inventario,
+    rec = calcular_punto_reorden(
+        hoy=hoy,
+        existencia=existencia,
+        consumo_semanal=consumo_semanal,
         dias_entrega=dias_entrega,
-        pct_importado=pct_importado,
         categoria_insumo=categoria_insumo,
         estacionalidad=estacionalidad,
         presion_usd=presion_usd,
+        pct_importado=pct_importado,
     )
 
     if rec["semaforo"] == "rojo":
-        st.error(f"🔴 **Recomendación: {rec['veredicto']}**")
+        st.error(f"🔴 **{rec['veredicto']}**")
     elif rec["semaforo"] == "amarillo":
-        st.warning(f"🟡 **Recomendación: {rec['veredicto']}**")
+        st.warning(f"🟡 **{rec['veredicto']}**")
     else:
-        st.success(f"🟢 **Recomendación: {rec['veredicto']}**")
+        st.success(f"🟢 **{rec['veredicto']}**")
 
     col_r1, col_r2, col_r3 = st.columns(3)
     with col_r1:
-        st.markdown(f"**Pedido sugerido esta semana**\n\n### ${rec['pedido_sugerido_mxn']:,.0f} MXN")
-    with col_r2:
-        dif = rec["diferencia_mxn"]
-        signo = "+" if dif >= 0 else ""
         st.markdown(
-            f"**Ajuste vs. tu compra habitual**\n\n### {signo}${dif:,.0f} MXN "
-            f"({rec['factor_sugerido']:.2f}×)"
+            f"**Te alcanza hasta**\n\n### {fecha_es(rec['fecha_agotamiento'])}\n\n"
+            f"{rec['dias_cobertura']} días con tu consumo de temporada"
+        )
+    with col_r2:
+        st.markdown(
+            f"**Pide cuando te queden**\n\n### {rec['punto_reorden']:.0f} unidades\n\n"
+            f"tu punto de reorden (incluye {rec['stock_seguridad']:.0f} de colchón)"
         )
     with col_r3:
         st.markdown(
-            f"**Margen libre antes de agotarte**\n\n### {rec['dias_margen']} días "
-            f"({dias_inventario} stock − {dias_entrega} entrega)"
+            f"**Cantidad sugerida**\n\n### {rec['cantidad_sugerida']} unidades\n\n"
+            f"consumo esperado: {rec['consumo_semanal_ajustado']} por semana"
         )
 
     for razon in rec["razones"]:
         st.markdown(f"- {razon}")
-    st.caption(f"📌 **Contexto local en Colima ({mes_sel_nombre}):** {rec['nota_local']}")
+    st.caption(f"📌 **Contexto local en Colima ({mes_es(hoy)}):** {rec['nota_local']}")
+    with st.expander("¿Cómo se calcula?"):
+        st.markdown(
+            "- **Consumo diario** = lo que usas en una semana ÷ 7, ajustado por la temporada del mes "
+            "(histórico de INEGI) y por la temporada de pulgas y garrapatas en Colima.\n"
+            "- **Colchón de seguridad** = consumo diario × días de colchón de la línea "
+            "(vacunas 5, antiparasitarios 4, alimento y medicamentos 3).\n"
+            "- **Punto de reorden** = consumo diario × días de entrega + colchón. Cuando tu inventario "
+            "llega a ese número, hay que pedir para no quedarte sin producto mientras llega el pedido.\n"
+            "- **Cantidad sugerida** = una semana de consumo (pides una vez por semana); si ya vas "
+            "tarde, se suma lo necesario para cubrir la entrega y el colchón."
+        )
     st.caption(
-        "ℹ️ **Guía orientativa:** el monto sugerido combina la estacionalidad nacional de INEGI, "
-        "el dólar de Banxico y reglas prácticas del sector en Colima; no usa ventas internas de "
-        "tu clínica, así que ajústalo según tu rotación y fechas de caducidad."
+        "ℹ️ **Guía orientativa:** el ajuste por temporada viene del sector en México y de lo que nos "
+        "contó un veterinario de Colima; tu consumo real manda. Revisa caducidades antes de adelantar."
     )
 
     st.divider()
