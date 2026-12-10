@@ -4,9 +4,9 @@
 **Elaborado por:** Observatorio veterinario de Colima (José Miguel Castellanos y Leonardo Rodríguez García)
 
 > **En una frase:** la demanda del sector se mantiene estable, así que lo que te cuesta o te ahorra
-> dinero son las **temporadas** y el **momento de compra**: asegura vacunas antes del pico de
-> diciembre, adelanta en diciembre lo importado que no caduque (tus proveedores suben en enero) y
-> compra solo reposición en enero y febrero.
+> dinero son las **temporadas** y el **momento de compra**: esta semana asegura vacunas para lo que
+> queda de diciembre, adelanta lo importado que no caduque antes de que tus proveedores cierren por
+> vacaciones (suben precios en enero) y compra solo reposición en enero y febrero.
 
 ---
 
@@ -32,8 +32,7 @@ en esos dos meses, aunque el dato nacional sea un poco más alto.
 
 **Qué tan seguros estamos.** Al probar el pronóstico con los últimos 12 meses reales, se equivocó en
 promedio **10 puntos (8.6 %)**. El rango probable para marzo de 2027 va de **101 a 151 puntos**. Ese
-rango puede quedarse corto: una prueba estadística (Ljung-Box) indica que el modelo todavía no
-captura todo el patrón. Úsalo como referencia para planear, no como cifra exacta.
+rango puede quedarse corto, porque el modelo todavía no capta todo el patrón de los datos. Úsalo como referencia para planear, no como cifra exacta.
 
 ## Hallazgo 2 · El dólar está caro y tus precios suben en enero
 
@@ -45,7 +44,7 @@ Según la entrevista, los proveedores **no cambian precios cada vez que se mueve
 vez al año, en enero**.
 
 **Qué hacer.**
-- **En diciembre**, adelanta la compra de productos importados **que no caduquen pronto** (por
+- **Antes del 15 de diciembre** (o de que tus proveedores cierren por vacaciones), adelanta la compra de productos importados **que no caduquen pronto** (por
   ejemplo, alimento seco y accesorios), si tienes espacio y flujo de efectivo.
 - **No adelantes perecederos** ni vacunas de más: una vacuna caducada cuesta más que el aumento.
 - **En enero y febrero**, la demanda baja y los precios ya subieron: compra solo lo necesario.
@@ -59,8 +58,8 @@ de lo que nos contó el veterinario, no de un cálculo.
 **Qué encontramos.** Con el directorio oficial de negocios de INEGI (DENUE) ubicamos **638
 negocios de mascotas en Colima**: **122 clínicas veterinarias**, **492 tiendas de alimento y
 accesorios** y **22 estéticas, hoteles y servicios de cuidado**. Comparamos 240 colonias con seis
-indicadores a la vez, y las tres zonas urbanas tienen perfiles distintos (diferencia comprobada con
-estadística multivariada, MANOVA):
+indicadores a la vez, y las tres zonas urbanas tienen perfiles distintos (lo comprobamos con
+estadística):
 
 | Zona | Clínica más cercana (promedio) | Tiendas de mascotas por colonia | Qué significa para ti |
 |---|---|---|---|
@@ -75,8 +74,8 @@ informales no aparecen, así que la competencia real puede ser un poco mayor.
 
 ## Recomendaciones para los próximos 3 meses
 
-1. **Diciembre:** asegura **vacunas**, que es lo que más se te acaba, antes del pico del mes.
-2. **Diciembre:** adelanta lo importado que no caduque, antes del alza de enero.
+1. **Esta semana (a más tardar el 15 de diciembre):** asegura **vacunas** para lo que queda del mes; es lo que más se te acaba.
+2. **Antes de las vacaciones de tus proveedores:** adelanta lo importado que no caduque, antes del alza de enero.
 3. **Enero y febrero:** compra solo reposición; son los meses más flojos.
 4. **Cada semana:** usa el **Planeador de compras** del tablero (https://observatorio-vet-colima.streamlit.app). Pones cuántas unidades tienes y
    cuántas usas por semana, y te dice **qué día pedir y cuánto**, ya ajustado por temporada.
