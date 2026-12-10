@@ -29,7 +29,7 @@ Trabajamos ambos integrantes al mismo tiempo en una sola computadora (programaci
 | 22-nov 15:00–17:00 | Visualización cartográfica interactiva, filtros espaciales y visores de trazabilidad en Streamlit (`tablero/app.py`) | Ambos, en pareja | 2.00 |
 | 23-nov 10:00–11:45 | Pruebas unitarias (`tests/test_denue.py`, `tests/test_linaje.py`), corrección del defecto JMC-2 (GDAL) y relatoría E2 | Ambos, en pareja | 1.75 |
 | | **Total de la etapa E2 (17 al 23 de noviembre)** | | **13.75 h por persona** |
-| 26-nov [COMPLETAR: hora] | **Después de la etiqueta `e2` (entrega tardía):** cambio a la ruta de ingeniería; experimento 2³, diseño de dos factores, 2⁴ vs. 2⁴⁻¹ y confirmación (`laboratorio/experimento.py`, `docs/experimento-E2.md`) | [COMPLETAR] | [COMPLETAR] |
+| 26-nov 18:00–20:00 | **Después de la etiqueta `e2` (entrega tardía):** cambio a la ruta de ingeniería; experimento 2³, diseño de dos factores, 2⁴ vs. 2⁴⁻¹ y confirmación (`laboratorio/experimento.py`, `docs/experimento-E2.md`) | Ambos, en pareja | 2.00 |
 
 La etiqueta `e2` (23 de noviembre) se puso **sin** el experimento factorial: la ficha de entrega
 describía un experimento de negocio que no se había corrido. El 26 de noviembre lo corregimos: se
