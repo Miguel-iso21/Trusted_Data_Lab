@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reporte Técnico Ejecutivo · Observatorio Veterinario de Colima</title>
+<!--
+  Fuente del PDF docs/reporte-final.pdf. Para regenerarlo (Chrome 131 o más nuevo):
+  chrome --headless=new --no-pdf-header-footer --print-to-pdf=docs/reporte-final.pdf docs/reporte-final.html
+-->
+<style>
+  :root { --azul: #1e3a5f; --azul2: #2563eb; --gris: #475569; --borde: #cbd5e1; --fondo: #f1f5f9; --verde: #15803d; --ambar: #b45309; }
+  @page {
+    size: letter; margin: 18mm 15mm 16mm 15mm;
+    @top-left { content: "Observatorio Veterinario de Colima · Trusted Data Lab"; font: 8pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+    @top-right { content: "Reporte Técnico Ejecutivo (E4)"; font: 8pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+    @bottom-left { content: "TecNM Campus Colima · Código MIT / Datos CC BY 4.0"; font: 8pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+  }
+  @page :first { @top-left { content: none; } @top-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font: 9.1pt/1.38 "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 0; }
+  h1 { font-size: 22pt; color: var(--azul); margin: 0 0 6px; line-height: 1.15; }
+  h2 { font-size: 13.5pt; color: var(--azul); border-bottom: 2px solid var(--azul); padding-bottom: 3px; margin: 0 0 8px; break-after: avoid; }
+  h3 { font-size: 10.4pt; color: var(--azul); margin: 9px 0 4px; break-after: avoid; }
+  p { margin: 0 0 7px; text-align: justify; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: var(--fondo); padding: 0 3px; border-radius: 3px; }
+  pre { font: 7.9pt/1.32 Consolas, "Courier New", monospace; background: #0f172a; color: #e2e8f0; padding: 9px 11px; border-radius: 6px; margin: 6px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 8.2pt; }
+  tr { break-inside: avoid; }
+  th { background: var(--azul); color: #fff; text-align: left; padding: 5px 6px; font-weight: 600; }
+  td { border-bottom: 1px solid var(--borde); padding: 3px 5px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .seccion { break-before: page; }
+  .bloque h2 { margin-top: 16px; }
+  .nota { background: #fff7ed; border-left: 4px solid var(--ambar); padding: 7px 10px; margin: 8px 0; font-size: 9pt; break-inside: avoid; }
+  .clave { background: #eff6ff; border-left: 4px solid var(--azul2); padding: 7px 10px; margin: 8px 0; font-size: 9pt; break-inside: avoid; }
+  .ok { color: var(--verde); font-weight: 700; } .parcial { color: var(--ambar); font-weight: 700; }
+  figure { margin: 8px 0 10px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 235px; border: 1px solid var(--borde); border-radius: 4px; }
+  figcaption { font-size: 8.4pt; color: var(--gris); margin-top: 4px; }
+  ul { margin: 2px 0 8px 18px; padding: 0; } li { margin-bottom: 3px; }
+  /* Portada */
+  .portada { padding-top: 8mm; }
+  .etiqueta { font-size: 8.5pt; letter-spacing: .08em; color: var(--azul2); font-weight: 700; margin-bottom: 10px; }
+  .subtitulo { color: var(--gris); font-size: 10.5pt; margin: 6px 0 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 14px 0 18px; }
+  .kpi { border: 1px solid var(--borde); border-top: 4px solid var(--azul2); border-radius: 6px; padding: 9px 10px; }
+  .kpi b { display: block; font-size: 17pt; color: var(--azul); line-height: 1.1; margin-bottom: 4px; }
+  .kpi span { font-size: 8.3pt; color: var(--gris); }
+  .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 9.2pt; }
+  .datos div small { display: block; font-size: 7.8pt; letter-spacing: .07em; color: var(--azul2); font-weight: 700; margin-bottom: 2px; }
+  .indice { background: var(--fondo); border-radius: 6px; padding: 9px 14px; margin-bottom: 14px; }
+  .indice ol { margin: 4px 0 0 18px; padding: 0; }
+  /* Diagrama de arquitectura */
+  .flujo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 4px; font-size: 8.2pt; }
+  .caja { border: 1.5px solid var(--azul); border-radius: 6px; padding: 6px 7px; background: #f8fafc; }
+  .caja b { display: block; color: var(--azul); margin-bottom: 3px; font-size: 8.8pt; }
+  .salidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; font-size: 8.2pt; }
+  .gob { margin-top: 6px; border: 1.5px dashed var(--azul2); border-radius: 6px; padding: 6px 8px; font-size: 8.2pt; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tarjeta { border: 1px solid var(--borde); border-radius: 6px; padding: 8px 10px; font-size: 8.8pt; break-inside: avoid; }
+  .tarjeta h4 { margin: 0 0 5px; color: var(--azul); font-size: 9.4pt; }
+  .tarjeta ul { margin-left: 15px; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== PORTADA -->
+<section class="portada">
+  <div class="etiqueta">PROYECTO INTEGRADOR · TRUSTED DATA LAB (TECNM 2026)</div>
+  <h1>Reporte Técnico Ejecutivo:<br>Observatorio Veterinario de Colima</h1>
+  <p class="subtitulo">Documentación integral de arquitectura, guía de reproducción y operación autónoma del pipeline,
+  resultados analíticos y de calidad, relatoría final de aprendizaje (E0–E4) y modelo de negocio sostenible.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>100.0 %</b><span>Disponibilidad de las capturas ejecutadas en los últimos 14 días (Banxico, INEGI y DENUE); cobertura diaria de 84.6–86.7 %</span></div>
+    <div class="kpi"><b>99.41 %</b><span>Completitud global de la Capa Oro (ISO/IEC 25012); 21 de 21 métricas de calidad de datos cumplen</span></div>
+    <div class="kpi"><b>−83.2 %</b><span>Reducción de tiempo de la puerta de calidad en escala real (−96.3 % a 20×) y 0 errores de esquema (Parquet)</span></div>
+    <div class="kpi"><b>638 / 240</b><span>Establecimientos reales DENUE en los 10 municipios y AGEBs urbanas analizadas con PCA/MANOVA</span></div>
+    <div class="kpi"><b>0 / 0</b><span>Secretos expuestos (gitleaks) y hallazgos críticos de auditoría abiertos (20 de 21 cerrados)</span></div>
+    <div class="kpi"><b>67 · 76 %</b><span>Pruebas automáticas y cobertura de código; pasan en Linux (CI) y en Windows</span></div>
+  </div>
+
+  <div class="datos">
+    <div><small>EQUIPO RESPONSABLE</small>José Miguel Castellanos (Data Engineer)<br>Leonardo Rodríguez García (Data Statistician)</div>
+    <div><small>INSTITUCIÓN Y FECHA</small>Tecnológico Nacional de México, Campus Colima<br>Entrega Final (E4) · versión actualizada al 9 de diciembre de 2026</div>
+    <div><small>REPOSITORIO Y REPRODUCIBILIDAD</small>github.com/Miguel-iso21/Trusted_Data_Lab<br>Licencia: MIT (código) · CC BY 4.0 (datos)</div>
+    <div><small>TABLERO PÚBLICO EN PRODUCCIÓN</small>observatorio-vet-colima.streamlit.app<br>Etiquetas inmutables: <code>e0</code> <code>e1</code> <code>e2</code> <code>e3</code> <code>e4</code></div>
+  </div>
+</section>
+
+<!-- ===================================================================== 1. RESUMEN -->
+<section class="seccion">
+  <div class="indice"><b>CONTENIDO DEL REPORTE TÉCNICO EJECUTIVO</b>
+    <ol>
+      <li>Resumen Ejecutivo y Contexto del Observatorio</li>
+      <li>Arquitectura Integral, Ética y Linaje de Datos</li>
+      <li>Manual de Reproducción y Operación del Pipeline</li>
+      <li>Resultados Analíticos y Optimización Medida</li>
+      <li>Aseguramiento de Calidad, Auditoría y Sello TDL</li>
+      <li>Relatoría Final de Aprendizaje (E0–E4) y PSP</li>
+      <li>Modelo de Negocio, Sostenibilidad y Hoja de Ruta</li>
+    </ol>
+  </div>
+
+  <h2>1. Resumen Ejecutivo y Contexto del Observatorio</h2>
+  <p>El <b>Observatorio Veterinario de Colima</b> es una plataforma abierta, automatizada y auditable de inteligencia de datos para el
+  sector de servicios veterinarios para mascotas (SCIAN <code>541941</code>) y su cadena de insumos en el Estado de Colima. Su propósito es
+  responder, con evidencia oficial y reproducible, tres preguntas para clínicas veterinarias independientes, distribuidoras de biológicos
+  y alimento, y el colegio de médicos veterinarios: <b>cómo evolucionará la demanda del sector en los próximos 6 meses</b>, <b>cuándo y
+  cuánto conviene resurtir inventario</b> y <b>cómo es la competencia en cada zona urbana de Colima</b>.</p>
+
+  <h3>1.1 Validación con el sector real (entrevista en Colima)</h3>
+  <p>El diseño partió de una entrevista telefónica y una llamada de seguimiento (9 y 24 de noviembre de 2026) con un médico veterinario
+  propietario de una clínica en Colima (identidad anonimizada conforme a la LFPDPPP). Sus respuestas moldearon el tablero y las hipótesis:</p>
+  <ul>
+    <li><b>Riesgo operativo principal:</b> quedarse sin inventario, sobre todo vacunas, con pedidos semanales y un repunte de productos
+    contra pulgas y garrapatas en verano y lluvias.</li>
+    <li><b>Estacionalidad local que el índice nacional no ve:</b> baja de afluencia en septiembre (regreso a clases) y noviembre (Feria de Colima).</li>
+    <li><b>Traslado rezagado del tipo de cambio:</b> los proveedores ajustan precios una vez al año, en enero; el efecto del dólar en
+    insumos importados no es inmediato mes a mes.</li>
+  </ul>
+  <p>En diciembre de 2026 el tablero público se entregó a ese mismo veterinario y la sesión de entrega quedó registrada en video.</p>
+
+  <h3>1.2 Síntesis de resultados por entrega (E0–E4)</h3>
+  <table>
+    <tr><th style="width:8%">Etapa</th><th style="width:20%">Pregunta / Objetivo</th><th>Resultado principal verificado</th><th style="width:22%">Evidencia clave</th></tr>
+    <tr><td>E0–E1</td><td>Pronóstico de demanda (6 meses) y arquitectura Medallion</td>
+      <td>Serie INEGI BISE (225 meses, 2008-01 a 2026-09) + Banxico FIX. Ganador en prueba (últimos 12 meses): Suavizamiento Exponencial
+      Simple (SES), MAE 10.35, RMSE 10.87, MAPE 8.55 %. Pronóstico oct-2026 a mar-2027: 125.64 (IC 95 % nominal, publicado con advertencia de Ljung-Box).</td>
+      <td><code>laboratorio/pronostico.py</code><br><code>comparacion_modelos.csv</code></td></tr>
+    <tr><td>E2</td><td>Fuente geoespacial DENUE, linaje y experimento factorial 2³</td>
+      <td>Captura oficial DENUE (638 establecimientos en los 10 municipios, 0 datos personales). Linaje fila a fila en Capa Oro. Experimento 2³
+      (ruta ingeniería): Pandera reduce el tiempo a ×0.26 (p = 0.0001); confirmación 5 vs. 5: Parquet + Pandera 37 % más rápido (p = 3 × 10⁻⁷),
+      0 errores de clasificación. Evaluación ISO/IEC 25010 (7 de 8 características cumplen) e ISO/IEC 25012 (21 de 21 métricas).</td>
+      <td><code>extractores/denue.py</code><br><code>laboratorio/experimento.py</code><br><code>docs/E2/iso25010.md</code></td></tr>
+    <tr><td>E3</td><td>Optimización en producción, PCA/MANOVA y Sello TDL</td>
+      <td>Parquet Snappy + validación vectorizada: −83.2 % tiempo (1×), −96.3 % (20×), −76.9 % RAM y 2→0 errores de esquema. PCA (3 componentes =
+      71.40 % de la varianza) y MANOVA (Pillai = 0.2221, p<sub>perm</sub> = 0.002) distinguen tres perfiles de competencia por zona. Dataset publicado en CC BY 4.0.</td>
+      <td><code>laboratorio/optimizacion.py</code><br><code>laboratorio/multivariado.py</code><br><code>data/publicacion/</code></td></tr>
+    <tr><td>E4</td><td>Entrega al cliente, cierre de auditorías y sostenibilidad</td>
+      <td>Tablero público con planeador que calcula la fecha de pedido (punto de reorden) y entrega al veterinario entrevistado. 20 de 21
+      hallazgos cerrados (0 críticos abiertos), manifiesto SHA-256, aviso de privacidad, reporte de inteligencia para el cliente y modelo Open-Core.</td>
+      <td><code>tablero/app.py</code><br><code>docs/reporte-inteligencia.md</code><br><code>docs/E3/cierre-auditoria.md</code></td></tr>
+  </table>
+</section>
+
+<!-- ===================================================================== 2. ARQUITECTURA -->
+<section class="bloque">
+  <h2>2. Arquitectura Integral, Ética y Linaje de Datos</h2>
+  <p>El observatorio implementa una <b>Arquitectura Medallion</b> (Bronce → Plata → Oro → Publicación) orientada a DataOps. El tablero público
+  (<code>tablero/app.py</code>) nunca consulta APIs externas en vivo: solo lee artefactos validados de la Capa Oro y salidas reproducibles del
+  laboratorio. Así carga rápido, resiste caídas de terceros y es auditable.</p>
+
+  <div class="flujo">
+    <div class="caja"><b>APIs oficiales</b>INEGI BISE (716898)<br>Banxico SIE (SF43718)<br>INEGI DENUE (entidad 06)<br><i>robots.txt + pausa ≥ 1.5 s</i></div>
+    <div class="caja"><b>Capa Bronce</b>CSV inmutables con timestamp UTC y origen<br><i>Privacy by Design: 0 datos personales en disco</i></div>
+    <div class="caja"><b>Puerta 1 → Plata</b>Pandera vectorizado · deduplicación · BBox Colima EPSG:4326 · atípicos IQR marcados<br><i>Parquet + CSV · cuarentena (≤ 5 %)</i></div>
+    <div class="caja"><b>Capa Oro + linaje</b>Series mensuales · DENUE geo y resumen · linaje fila a fila · <code>diccionario_oro.csv</code> · <code>manifiesto_linaje.json</code> (SHA-256)</div>
+  </div>
+  <div class="salidas">
+    <div class="caja"><b>Laboratorio estadístico</b>Pronóstico · 2³ · optimización · PCA/MANOVA</div>
+    <div class="caja"><b>Tablero público (Streamlit)</b>Solo lectura · planeador de compras · dólar · competencia · confianza</div>
+    <div class="caja"><b>Dataset abierto (CC BY 4.0)</b><code>data/publicacion/</code> + datasheet</div>
+  </div>
+  <div class="gob"><b>Gobernanza DataOps y CI/CD</b> (GitHub Actions fijadas por SHA): <code>captura.yml</code> (diaria) · <code>ci.yml</code> (ruff + pytest ≥ 60 % +
+  Puerta 1 + pip-audit + gitleaks) · <code>bitacora_capturas.csv</code> → <code>fiabilidad.csv</code> (MTBF, MTTR, A y cobertura diaria) · <code>calidad_datos.py</code> → <code>iso25012.csv</code></div>
+  <figure><figcaption>Figura 1. Arquitectura Medallion y flujo DataOps de extremo a extremo.</figcaption></figure>
+
+  <h3>2.1 Fuentes oficiales, protocolos éticos y política de privacidad</h3>
+  <table>
+    <tr><th>Fuente</th><th>Indicador / alcance</th><th>Frecuencia</th><th>Validación (Puerta 1)</th><th>Base legal y privacidad</th></tr>
+    <tr><td>INEGI BISE</td><td>Indicador <code>716898</code>: ingresos de servicios veterinarios para mascotas (SCIAN 541941, base 2018 = 100)</td><td>Mensual desde 2008-01; ~2–3 meses de rezago</td>
+      <td>Fecha <code>YYYY-MM-DD</code>, rango [10, 500], deduplicación por captura más reciente, <code>atipico_iqr</code> (k = 1.5)</td><td>LSNIEG / libre uso INEGI. Dato agregado, sin personas físicas.</td></tr>
+    <tr><td>Banxico SIE</td><td>Serie <code>SF43718</code>: tipo de cambio FIX MXN/USD</td><td>Diaria en días hábiles (histórico 2020 + ventana de 15 días)</td>
+      <td>Rechazo de <code>N/E</code>, rango [5, 50], agregación mensual sin el mes incompleto</td><td>Términos del SIE API con token personal. Dato macroeconómico.</td></tr>
+    <tr><td>INEGI DENUE</td><td>Entidad 06 (Colima), método <code>BuscarAreaAct</code>: clases 541941, 541942, 461121 y 812990 (filtrada por nombre)</td><td>Captura diaria del directorio</td>
+      <td>Coordenadas en BBox Colima (lat 18.50–19.60, lon −104.80 a −103.40), CRS EPSG:4326, municipio y giro válidos</td><td>LFPDPPP: descarta razón social, teléfono, correo y sitio web antes de escribir Bronce.</td></tr>
+  </table>
+  <p><b>Extracción ética centralizada</b> (<code>extractores/base.py</code>): toda petición HTTP pasa por <code>ExtractorEtico</code>, que respeta <code>robots.txt</code> y
+  <code>Crawl-delay</code>, se identifica con <code>User-Agent: TDL-Observatorio/1.0 (proyecto academico; contacto: $TDL_CONTACTO)</code>, pausa al menos 1.5 s por dominio
+  y reintenta con retroceso exponencial ante 429, 5xx, <code>ConnectionError</code> y <code>Timeout</code>. Cada ejecución queda en <code>calidad/bitacora_capturas.csv</code>.</p>
+
+  <h3>2.2 Trazabilidad, linaje criptográfico y estructura del repositorio</h3>
+  <p>Cada fila de la Capa Oro (<code>vet_ingresos_mensual</code>, <code>usd_mxn_mensual</code>, <code>denue_colima_geo</code>) incluye <code>archivo_bronce_origen</code>,
+  <code>fecha_ingesta</code> (UTC) y <code>fuente_origen</code>, documentadas en <code>data/oro/diccionario_oro.csv</code>. <code>pipeline/manifiesto.py</code> genera
+  <code>data/oro/manifiesto_linaje.json</code> con huellas SHA-256 de todos los archivos de Bronce, Plata y Oro, verificado por <code>tests/test_linaje.py</code>.
+  Un archivo <code>.gitattributes</code> evita que git cambie los saltos de línea de <code>data/</code> en Windows, para que las huellas coincidan en cualquier sistema.
+  El aviso de privacidad conforme a la LFPDPPP está en <code>docs/aviso-privacidad.md</code> y <code>.pdf</code>.</p>
+  <div class="dos">
+    <div class="tarjeta"><h4>Módulos de producción</h4><ul>
+      <li><code>extractores/</code>: base, banxico, inegi, denue</li>
+      <li><code>pipeline/</code>: config, limpieza, oro, manifiesto, publicar, fiabilidad, calidad_datos, run</li>
+      <li><code>tablero/</code>: app y logica_veterinaria (Streamlit)</li>
+      <li><code>.github/workflows/</code>: captura.yml y ci.yml</li></ul></div>
+    <div class="tarjeta"><h4>Analítica, datos, calidad y pruebas</h4><ul>
+      <li><code>laboratorio/</code>: pronostico, experimento, optimizacion, multivariado y <code>salidas/</code></li>
+      <li><code>data/</code>: bronce, plata, oro, cuarentena, publicacion</li>
+      <li><code>calidad/</code>: bitácora, fiabilidad, iso25012 y registros PSP</li>
+      <li><code>tests/</code>: 12 módulos, 67 pruebas unitarias y de integración</li></ul></div>
+  </div>
+</section>
+
+<!-- ===================================================================== 3. MANUAL -->
+<section class="bloque">
+  <h2>3. Manual de Reproducción y Operación del Pipeline</h2>
+  <p>Esta sección permite a cualquier tercero clonar, configurar, ejecutar y operar el observatorio desde cero en Windows, Linux o macOS y obtener los mismos resultados.</p>
+  <h3>3.1 Requisitos previos y preparación del entorno</h3>
+  <ul>
+    <li><b>Python</b> ≥ 3.11 (la CI valida sobre Python 3.13). No requiere instalar GDAL en Windows: el GeoJSON se exporta con <code>gdf.to_json()</code>.</li>
+    <li><b>Dependencias fijadas</b> en <code>requirements.txt</code> (pandas 3.0.5, pandera 0.36.0, pyarrow 26.0.1, statsmodels 0.15.0, geopandas ≥ 1.0, streamlit 1.66.1, pytest 9.2.0, ruff 0.17.5, entre otras).</li>
+    <li><b>Tokens gratuitos</b> de Banxico SIE, INEGI BISE e INEGI DENUE (este último es distinto del de BISE). Nunca se escriben en código ni se suben a git.</li>
+  </ul>
+<pre># 1. Clonar el repositorio y crear entorno virtual
+git clone https://github.com/Miguel-iso21/Trusted_Data_Lab.git
+cd Trusted_Data_Lab
+python -m venv .venv
+# 2. Activar entorno e instalar dependencias exactas
+.venv\Scripts\activate              # Windows (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt
+# 3. Credenciales como variables de entorno (solo para captura en vivo) — PowerShell:
+$env:BANXICO_TOKEN = "tu_token_banxico"
+$env:INEGI_TOKEN   = "tu_token_inegi_bise"
+$env:DENUE_TOKEN   = "tu_token_inegi_denue"
+$env:TDL_CONTACTO  = "correo@institucion.mx"      # Linux/macOS: export VAR="valor"</pre>
+
+  <h3>3.2 Secuencia completa de ejecución del pipeline y laboratorio</h3>
+  <p>Para reproducir el procesamiento, los modelos y el tablero con los datos ya versionados en <code>data/bronce/</code> no se necesitan tokens: basta ejecutar desde el paso 4.</p>
+<pre># Pasos 1–3 (opcional, ingesta fresca): captura ética a Bronce
+python -m extractores.banxico reciente     # Últimos 15 días ('historico' para 2020–hoy)
+python -m extractores.inegi                # Serie mensual completa 716898
+python -m extractores.denue                # Directorio georreferenciado de Colima (entidad 06)
+# Paso 4: pipeline Medallion (Bronce -> Plata -> Oro -> manifiesto SHA-256 -> publicación)
+python -m pipeline.run                     # Termina con exit 1 si una fuente supera 5 % de rechazo
+# Paso 5: módulos analíticos y de calidad
+python -m laboratorio.pronostico           # Descomposición, ADF, 4 modelos, Ljung-Box, pronóstico a 6 meses
+python -m laboratorio.experimento          # 2^3, 3x3, 2^4 vs 2^(4-1) y confirmación (--solo-analisis: recalcula)
+python -m laboratorio.optimizacion         # Benchmark antes vs. después (1x y 20x)
+python -m laboratorio.multivariado         # 240 AGEBs, Mardia, PCA y MANOVA + 500 permutaciones
+python -m pipeline.fiabilidad              # MTBF, MTTR, disponibilidad y cobertura diaria (--ultimos-dias 14)
+python -m pipeline.calidad_datos           # ISO/IEC 25012 sobre la Capa Oro -> calidad/iso25012.csv
+python -m pipeline.manifiesto              # Verifica o regenera las huellas SHA-256
+# Paso 6: calidad de código y pruebas
+ruff check .
+pytest --cov --cov-report=term --cov-fail-under=60
+# Paso 7: tablero local (http://localhost:8501); público: https://observatorio-vet-colima.streamlit.app
+streamlit run tablero/app.py</pre>
+</section>
+
+<section>
+  <h3>3.3 Operación autónoma en GitHub Actions (CI/CD)</h3>
+  <div class="dos">
+    <div class="tarjeta"><h4>Captura diaria (<code>captura.yml</code>)</h4><ul>
+      <li><b>Disparador:</b> cron <code>0 14 * * *</code> (08:00 de Colima) + <code>workflow_dispatch</code>. GitHub no garantiza la hora: las capturas
+      observadas ocurrieron entre las 20:00 y las 00:30 UTC, y algunos días no se ejecutaron (ver 5.1).</li>
+      <li><b>Configuración:</b> secrets <code>BANXICO_TOKEN</code>, <code>INEGI_TOKEN</code>, <code>DENUE_TOKEN</code> y variable <code>TDL_CONTACTO</code>.</li>
+      <li><b>Aislamiento de fallas:</b> cada fuente corre con <code>continue-on-error</code>; la falla queda en la bitácora.</li>
+      <li><b>Auto-actualización:</b> ejecuta <code>pipeline.run</code>, <code>pipeline.fiabilidad</code> y <code>laboratorio.pronostico</code> y hace commit a <code>main</code>;
+      Streamlit vuelve a desplegar el tablero.</li></ul></div>
+    <div class="tarjeta"><h4>Integración continua (<code>ci.yml</code>)</h4><ul>
+      <li><b>Disparador:</b> cada push y pull request, con permiso mínimo <code>contents: read</code>.</li>
+      <li><b>Controles:</b> <code>ruff check .</code>, <code>pytest --cov-fail-under=60</code> (extractores, pipeline y laboratorio), <code>python -m pipeline.run</code> (Puerta 1), <code>pip-audit</code> y <code>gitleaks</code> con <code>fetch-depth: 0</code>.</li>
+      <li><b>Cadena de suministro:</b> todas las acciones externas están fijadas por SHA de commit.</li></ul></div>
+  </div>
+
+  <h3>3.4 Runbook operativo: diagnóstico y respuesta ante incidentes</h3>
+  <table>
+    <tr><th style="width:24%">Incidente / alerta</th><th style="width:30%">Causa más probable</th><th>Acción correctiva</th></tr>
+    <tr><td><code>pipeline.run</code> termina con exit 1</td><td>La cuarentena superó 5 % (<code>MAX_RECHAZO = 0.05</code>).</td><td>Revisar <code>data/cuarentena/*_rechazados.csv</code> y su <code>motivo_rechazo</code>. Si cambió el formato de la API, actualizar el parser y agregar una prueba de regresión.</td></tr>
+    <tr><td>Falla HTTP 400/401/403 en la captura</td><td>Token expirado o revocado, o falta <code>TDL_CONTACTO</code>.</td><td>Revisar el log de Actions y la última fila de la bitácora; renovar el token, actualizar el secret y relanzar <code>workflow_dispatch</code>.</td></tr>
+    <tr><td>Un día no aparece en la bitácora</td><td>GitHub Actions no ejecutó la tarea programada.</td><td>Relanzar con <code>workflow_dispatch</code>. Mejora prevista: dos ejecuciones al día (hoja de ruta, 7.3).</td></tr>
+    <tr><td>Falla <code>test_linaje.py</code> (hash SHA-256)</td><td>Se modificó un archivo de <code>data/</code> sin regenerar el manifiesto.</td><td>Ejecutar <code>python -m pipeline.run</code> o <code>python -m pipeline.manifiesto</code> y verificar con <code>pytest tests/test_linaje.py</code>.</td></tr>
+    <tr><td>Alerta de gitleaks o pip-audit</td><td>Credencial en un commit o vulnerabilidad conocida (CVE).</td><td>Revocar de inmediato el token expuesto; para un CVE, actualizar la versión fijada y correr toda la suite.</td></tr>
+    <tr><td>El tablero tarda en abrir</td><td>Streamlit Community Cloud "duerme" las apps sin visitas.</td><td>Pulsar el botón para despertarla; carga en unos 30 segundos.</td></tr>
+  </table>
+</section>
+
+<!-- ===================================================================== 4. RESULTADOS -->
+<section class="bloque">
+  <h2>4. Resultados Analíticos y Optimización Medida</h2>
+  <h3>4.1 Pronóstico de demanda veterinaria (series de tiempo · E1)</h3>
+  <p>Sobre la serie de ingresos de servicios veterinarios para mascotas (INEGI BISE <code>716898</code>, 225 meses de enero de 2008 a septiembre de 2026),
+  la prueba de Dickey-Fuller aumentada, calculada solo sobre el conjunto de entrenamiento para evitar fuga de datos (cierre del hallazgo H11), confirmó
+  que la serie no es estacionaria en nivel (ADF = −0.381, p = 0.9132) y lo es con una diferencia (ADF = −4.748, p = 6.83 × 10⁻⁵ ⇒ d = 1).</p>
+  <table>
+    <tr><th>Modelo evaluado</th><th>AIC (ajuste interno)</th><th>MAE (12 m prueba)</th><th>RMSE (12 m prueba)</th><th>MAPE (%)</th><th>Decisión</th></tr>
+    <tr><td>Suavizamiento Exponencial Simple (SES)</td><td>1,562.09</td><td>10.35</td><td>10.87</td><td>8.55 %</td><td class="ok">Ganador (menor error)</td></tr>
+    <tr><td>Holt-Winters (estacional)</td><td>1,548.82</td><td>11.27</td><td>11.81</td><td>9.27 %</td><td>2.º lugar en prueba</td></tr>
+    <tr><td>ARIMA(2, 1, 0) (elegido por AIC)</td><td>1,542.95</td><td>11.32</td><td>11.88</td><td>9.35 %</td><td>Mejor AIC, mayor error real</td></tr>
+    <tr><td>Holt (tendencia lineal)</td><td>1,564.75</td><td>12.83</td><td>13.10</td><td>10.56 %</td><td>Mayor error en prueba</td></tr>
+  </table>
+  <div class="nota"><b>Transparencia de la Puerta 3 (supuestos):</b> el pronóstico a 6 meses (oct-2026 a mar-2027) proyecta un índice central de 125.64
+  (intervalo nominal de 95 % de 107.68–143.61 en oct-2026 a 100.75–150.54 en mar-2027). Los residuos del modelo SES no pasan la prueba de
+  Ljung-Box (p = 2.64 × 10⁻⁵): queda autocorrelación sin modelar. Por eso el tablero comunica el intervalo como orientativo (hallazgo H8)
+  y la hoja de ruta plantea SARIMA con rezagos del tipo de cambio.</div>
+  <figure><img src="../laboratorio/salidas/pronostico.png" alt="Pronóstico"><figcaption>Figura 2. Serie histórica (INEGI 716898) y pronóstico a 6 meses con banda nominal de 95 % (<code>laboratorio/salidas/pronostico.png</code>).</figcaption></figure>
+
+  <h3>4.2 Del pronóstico a la decisión: planeador de compras</h3>
+  <p>El planeador del tablero convierte el pronóstico en una fecha de pedido. El veterinario captura lo que sabe (unidades en existencia y consumo
+  semanal) y el sistema calcula el consumo de la temporada (estacionalidad de INEGI y temporada de pulgas y garrapatas; en septiembre y noviembre no
+  se aplica el alza nacional, por la baja local), el colchón de seguridad por línea (vacunas 5 días, antiparasitarios 4, alimento y medicamentos 3), el
+  <b>punto de reorden</b> (consumo diario × días de entrega + colchón) y la cantidad sugerida. La salida es una instrucción concreta, por ejemplo:
+  <i>"Haz tu pedido a más tardar el jueves 17 de diciembre"</i> (<code>tablero/logica_veterinaria.py</code>, 5 pruebas).</p>
+</section>
+
+<section>
+  <h3>4.3 Diseño experimental (E2) y optimización medida en producción (E3)</h3>
+  <p>El experimento factorial 2³ (16 corridas aleatorizadas con bloqueo por réplica) sobre la puerta de calidad mostró que la validación vectorizada
+  con Pandera reduce el tiempo a ×0.26 (p = 0.0001), con interacción significativa motor × tamaño (p = 0.0003) y efecto de bloque significativo
+  (p = 0.013). La confirmación (5 vs. 5) validó la combinación Parquet + validación vectorizada con 0 registros mal clasificados. Al llevarla a
+  producción en <code>pipeline/limpieza.py</code> y <code>pipeline/oro.py</code> (benchmark en <code>laboratorio/optimizacion.py</code>) se midieron estos ahorros:</p>
+  <table>
+    <tr><th>Escala / carga</th><th>Configuración</th><th>Tiempo medio (s)</th><th>Pico RAM (MB)</th><th>Disco Plata (KB)</th><th>Errores de esquema</th></tr>
+    <tr><td rowspan="2">Real (1×) · 2,375 registros</td><td>Antes (CSV + iterrows)</td><td>0.7027</td><td>1.379</td><td>570.07</td><td>2</td></tr>
+    <tr><td>Después (Parquet Snappy + vectorizado)</td><td class="ok">0.1181 (−83.2 %)</td><td class="ok">0.319 (−76.9 %)</td><td class="ok">84.71 (−85.1 %)</td><td class="ok">0 (−100 %)</td></tr>
+    <tr><td rowspan="2">Escalada (20×) · 47,500 registros</td><td>Antes (CSV + iterrows)</td><td>12.2517</td><td>17.326</td><td>11,395.46</td><td>2</td></tr>
+    <tr><td>Después (Parquet Snappy + vectorizado)</td><td class="ok">0.4499 (−96.3 %)</td><td class="ok">4.495 (−74.1 %)</td><td class="ok">198.28 (−98.3 %)</td><td class="ok">0 (−100 %)</td></tr>
+  </table>
+  <figure><img src="../laboratorio/salidas/optimizacion/optimizacion_antes_despues.png" alt="Optimización"><figcaption>Figura 3. Comparativa antes vs. después en tiempo, memoria, almacenamiento y preservación de esquema.</figcaption></figure>
+
+  <h3>4.4 Análisis multivariado territorial: PCA y MANOVA por AGEB urbana (E3)</h3>
+  <p>Se construyó una matriz de 6 variables (<code>total_veterinarias</code>, <code>total_pet_shops</code>, <code>pct_micro</code>, <code>tamano_medio_personal</code>,
+  <code>dist_vet_km</code> y <code>antiguedad_media_anios</code>) para 240 AGEBs urbanas en las tres zonas definidas en E0. La prueba de Mardia
+  (b₁,₆ = 61.66, p &lt; 0.0001; b₂,₆ = 101.47, Z = 42.59, p &lt; 0.0001) y el Q-Q de Mahalanobis rechazaron normalidad multivariada, lo que activó la
+  Puerta 3: se priorizó la traza de Pillai con respaldo de 500 permutaciones.</p>
+  <ul>
+    <li><b>PCA estandarizado</b> (criterio de Kaiser, λ &gt; 1): tres componentes resumen 71.40 % de la varianza: PC1 (31.17 %) escala y
+    profesionalización, PC2 (20.83 %) madurez y densidad de tiendas, PC3 (19.39 %) cobertura clínica.</li>
+    <li><b>MANOVA:</b> rechaza igualdad de perfiles entre zonas (Wilks = 0.7828, F = 5.04, p = 6.62 × 10⁻⁸; Pillai = 0.2221, F = 4.85,
+    p = 1.51 × 10⁻⁷; p<sub>perm</sub> = 0.0020). Evita la inflación del error Tipo I de 6 ANOVAs separados (α<sub>fam</sub> = 26.5 %).</li>
+  </ul>
+</section>
+
+<section>
+  <table>
+    <tr><th>Zona urbana</th><th>AGEBs</th><th>Vet./AGEB</th><th>Tiendas/AGEB</th><th>% micro</th><th>Personal prom.</th><th>Dist. vet. (km)</th><th>Antigüedad (años)</th></tr>
+    <tr><td>Metropolitana Colima–Villa de Álvarez</td><td>123</td><td>0.59</td><td>1.52</td><td>78.0 %</td><td>4.66</td><td>0.63</td><td>8.22</td></tr>
+    <tr><td>Costera Manzanillo</td><td>54</td><td>0.48</td><td>1.80</td><td>83.9 %</td><td>3.65</td><td>0.78</td><td>7.92</td></tr>
+    <tr><td>Valle Tecomán–Armería</td><td>63</td><td>0.22</td><td>2.18</td><td>95.6 %</td><td>2.90</td><td>2.76</td><td>10.32</td></tr>
+  </table>
+  <div class="clave"><b>Lectura para el cliente:</b> Valle Tecomán–Armería tiene la mayor densidad de tiendas por AGEB (2.18), pero 2.6 veces menos
+  clínicas y una distancia a la clínica más cercana 4.4 veces mayor que la zona metropolitana (2.76 km contra 0.63 km). Para una clínica pequeña,
+  esto define su competencia: en Colima–Villa de Álvarez compite por consulta y le conviene diferenciarse con servicio; en Tecomán–Armería la consulta
+  y las vacunas son su ventaja, pero compite en alimento con muchas tiendas. En el tablero, este análisis aparece en "Tu competencia en Colima" como el
+  perfil de la zona de la clínica. La lectura de expansión territorial queda para el segmento de distribuidoras (sección 7).</div>
+  <figure><img src="../laboratorio/salidas/multivariado/pca_biplot.png" alt="Biplot PCA"><figcaption>Figura 4. Biplot PCA (PC1 vs. PC2) de las 240 AGEBs urbanas de Colima por zona (<code>laboratorio/salidas/multivariado/pca_biplot.png</code>).</figcaption></figure>
+</section>
+
+<!-- ===================================================================== 5. CALIDAD -->
+<section class="bloque">
+  <h2>5. Aseguramiento de Calidad, Auditoría y Sello TDL</h2>
+  <p>El sistema de calidad opera bajo un Plan SQA basado en IEEE 730 (<code>docs/plan-sqa.md</code>) con tres puertas automáticas (Puerta 1 de datos
+  Pandera/cuarentena, Puerta 2 de CI en GitHub Actions y Puerta 3 de supuestos estadísticos) y cinco pilares de observabilidad de datos: frescura,
+  volumen, esquema, distribución y linaje.</p>
+
+  <h3>5.1 Fiabilidad y disponibilidad medidas (al 9 de diciembre de 2026)</h3>
+  <table>
+    <tr><th>Fuente</th><th>Periodo (UTC)</th><th>Ejec.</th><th>Fallas</th><th>Tasa de éxito</th><th>MTTR (h)</th><th>MTBF (h)</th><th>Disponibilidad (A)</th><th>Cobertura diaria (14 días)</th></tr>
+    <tr><td>banxico-sie</td><td>14-nov a 09-dic</td><td>27</td><td>1</td><td>96.3 %</td><td>0.0094</td><td>600.48</td><td class="ok">100.0 %</td><td class="parcial">86.7 % (13 de 15 días)</td></tr>
+    <tr><td>inegi-bise</td><td>14-nov a 09-dic</td><td>26</td><td>0</td><td>100.0 %</td><td>—</td><td>—</td><td class="ok">100.0 %</td><td class="parcial">86.7 % (13 de 15 días)</td></tr>
+    <tr><td>inegi-denue</td><td>27-nov a 09-dic</td><td>12</td><td>0</td><td>100.0 %</td><td>—</td><td>—</td><td class="ok">100.0 %</td><td class="parcial">84.6 % (11 de 13 días)</td></tr>
+  </table>
+  <div class="nota"><b>Corrección respecto a la versión del 4 de diciembre:</b> la fila del DENUE empezaba el 23 de noviembre, pero las capturas del 23 al 26
+  guardaban una lista de 45 establecimientos escritos a mano (hallazgo AUD-01), no datos de la API. <code>pipeline/fiabilidad.py</code> ahora las excluye.
+  También se agregó la <b>cobertura diaria</b>: la disponibilidad A solo considera las ejecuciones que ocurrieron, y GitHub Actions no ejecutó la
+  captura algunos días (por ejemplo, el 30 de noviembre y el 7 de diciembre). Cuando la captura corre, no falla; pero no corre todos los días.</div>
+
+  <h3>5.2 Evaluación con normas ISO/IEC 25010 y 25012</h3>
+  <p><b>Producto (ISO/IEC 25010, <code>docs/E2/iso25010.md</code>):</b> cada característica tiene una métrica medida con un comando reproducible.
+  <span class="ok">7 de 8 cumplen</span> (adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción, seguridad,
+  mantenibilidad y portabilidad) y <span class="parcial">fiabilidad queda parcial</span> por la cobertura diaria. <b>Datos (ISO/IEC 25012,
+  <code>pipeline/calidad_datos.py</code>):</b> 7 características medidas sobre las 3 tablas de Oro (completitud, exactitud, consistencia, conformidad,
+  actualidad, credibilidad y trazabilidad): <span class="ok">21 de 21 métricas cumplen</span>, con completitud global de 99.41 %.
+  El cuadro ISO/IEC 9126 → SQuaRE → ISO 9001 está en <code>docs/E2/normas.md</code>.</p>
+
+  <h3>5.3 Auditorías cruzadas e interna</h3>
+  <ul>
+    <li><b>Auditoría recibida</b> (<code>docs/E3/reporte-auditoria-cruzada.pdf</code>, sobre <code>e1</code>): 14 hallazgos, 0 críticos, 8 mayores y 6 menores (H1–H14).</li>
+    <li><b>Auditoría interna</b> (AUD-01 a AUD-07): 7 hallazgos, 2 críticos, 3 mayores y 2 menores, entre ellos la sustitución de los datos de respaldo
+    del DENUE por la API real y la corrección de la ruta del experimento E2.</li>
+    <li><b>Auditoría realizada</b> por el equipo al observatorio TDL-MANZADOCKER (<code>docs/E3/auditoria-realizada-manzadocker.pdf</code>): 14 hallazgos, 0 críticos, 10 mayores y 4 menores.</li>
+  </ul>
+  <p>De los 21 hallazgos recibidos, <b>20 están cerrados</b> con commit verificable y <b>0 críticos abiertos</b>. Sigue en proceso H3 (protección de la rama
+  <code>main</code> y revisión por pull request). H6 (tablero no publicado) se cerró el 9 de diciembre con la publicación verificada en
+  <code>observatorio-vet-colima.streamlit.app</code>. En la autoevaluación de madurez (<code>docs/E3/modelos-proceso.md</code>) el equipo alcanzó MoProSoft
+  nivel 2 en Operación (APE y DMS) y nivel 1 en Gerencia, y CMMI-DEV nivel 2 en REQM, PP/PMC, CM, PPQA y VER/VAL.</p>
+
+  <h3>5.4 Cumplimiento de los seis criterios del Sello TDL</h3>
+  <table>
+    <tr><th>#</th><th>Criterio</th><th>Umbral</th><th>Resultado medido</th><th>Estado</th></tr>
+    <tr><td>1</td><td>Disponibilidad de la captura</td><td>≥ 95 % (14 días)</td><td>A = 100 % en las tres fuentes; cobertura diaria 84.6–86.7 %</td><td class="ok">Cumple (A)</td></tr>
+    <tr><td>2</td><td>Completitud de la Capa Oro (ISO 25012)</td><td>≥ 95 %</td><td>99.41 % global, reproducible con <code>pipeline.calidad_datos</code></td><td class="ok">Cumple</td></tr>
+    <tr><td>3</td><td>Cobertura de pruebas</td><td>≥ 60 %</td><td>76 % con 67 pruebas (incluye <code>laboratorio/</code>)</td><td class="ok">Cumple</td></tr>
+    <tr><td>4</td><td>Secretos expuestos</td><td>0</td><td>0 (gitleaks sobre todo el historial + pruebas unitarias)</td><td class="ok">Cumple</td></tr>
+    <tr><td>5</td><td>Hallazgos críticos abiertos</td><td>0</td><td>0 críticos abiertos (20 de 21 cerrados)</td><td class="ok">Cumple</td></tr>
+    <tr><td>6</td><td>Reproducibilidad por terceros</td><td>100 %</td><td>Clonación + <code>requirements.txt</code> + <code>pipeline.run</code>; 67 de 67 pruebas en Linux y en Windows</td><td class="ok">Cumple</td></tr>
+  </table>
+</section>
+
+<!-- ===================================================================== 6. RELATORÍA -->
+<section class="bloque">
+  <h2>6. Relatoría Final de Aprendizaje (E0–E4) y Retrospectiva PSP</h2>
+  <p>A lo largo de 18 días efectivos de desarrollo (12 al 29 de noviembre de 2026) y del cierre de diciembre, el equipo trabajó en
+  programación en pareja, con registros individuales de tiempo y defectos conforme a PSP (Personal Software Process).</p>
+  <h3>6.1 Evolución de esfuerzo, estimación y defectos (PSP)</h3>
+  <div class="dos">
+    <table>
+      <tr><th>Etapa</th><th>Est./pers.</th><th>Real/pers.</th><th>Desv.</th><th>Total equipo</th></tr>
+      <tr><td>E0–E1 (12–13 nov)</td><td>8.00 h</td><td>7.25 h</td><td>−9.4 %</td><td>14.50 h</td></tr>
+      <tr><td>E2 (17–23 nov)</td><td>10.00 h</td><td>13.75 h</td><td>+37.5 %</td><td>27.50 h</td></tr>
+      <tr><td>E3 (26–29 nov)</td><td>9.00 h</td><td>9.75 h</td><td>+8.3 %</td><td>19.50 h</td></tr>
+      <tr><td><b>Total E0–E3</b></td><td>27.00 h</td><td>30.75 h</td><td>+13.9 %</td><td><b>61.50 h</b></td></tr>
+    </table>
+    <table>
+      <tr><th>Métrica PSP consolidada (E0–E3)</th><th>Valor</th></tr>
+      <tr><td>Fases: código / planeación / documentación</td><td>53.3 % / 17.9 % / 13.3 %</td></tr>
+      <tr><td>Fases: pruebas / revisión / configuración</td><td>9.3 % / 4.9 % / 1.2 %</td></tr>
+      <tr><td>Defectos registrados (conciliado H13)</td><td>6 defectos (57 min; 9.5 min/def.)</td></tr>
+      <tr><td>Densidad de defectos</td><td>0.20 defectos/hora</td></tr>
+      <tr><td>Review yield vs. pruebas/CI</td><td>16.7 % revisión / 83.3 % pruebas</td></tr>
+    </table>
+  </div>
+  <p><b>Calibración y lección de proceso:</b> la desviación de estimación bajó de +37.5 % en E2 (por las incompatibilidades de GDAL en Windows) a +8.3 %
+  en E3 gracias al histórico medido. La principal oportunidad es dedicar más esfuerzo a la revisión previa a las pruebas (hoy 4.9 %) para elevar el
+  review yield por encima de 50 %. Las horas del cierre de diciembre no se incluyen en esta tabla.</p>
+
+  <h3>6.2 Cierre de diciembre (5 al 9 de diciembre de 2026)</h3>
+  <ul>
+    <li><b>Del dato a la decisión:</b> el planeador pedía al veterinario los "días de inventario que le quedan", justo lo que el sistema debía calcularle.
+    Se rediseñó con el modelo de punto de reorden: ahora el veterinario da lo que sabe y el sistema le dice qué día pedir.</li>
+    <li><b>Enfoque en el cliente:</b> la pestaña "¿Dónde conviene crecer?" (abrir sucursal) no aplicaba a una clínica pequeña. El mapa PCA se conservó,
+    con los mismos datos, como perfil de competencia de la zona.</li>
+    <li><b>Calidad medida:</b> ISO/IEC 25010 y 25012 con métricas reproducibles, cobertura diaria en la fiabilidad, corrección del DENUE y archivo
+    <code>.gitattributes</code> para que las pruebas pasen igual en Windows.</li>
+    <li><b>Entrega:</b> publicación verificada del tablero, reporte de inteligencia de 2 páginas para el cliente y sesión de entrega al veterinario.</li>
+  </ul>
+
+  <h3>6.3 Aprendizajes técnicos integrados por disciplina</h3>
+  <div class="tres">
+    <div class="tarjeta"><h4>Ingeniería de Datos</h4><ul>
+      <li><b>Cuarentena vs. borrado:</b> mandar rechazos con motivo a <code>cuarentena/</code> y marcar atípicos preserva evidencia.</li>
+      <li><b>Nunca respaldos sintéticos silenciosos:</b> AUD-01 (45 registros escritos a mano en el DENUE) mostró que una falla visible es preferible a datos ficticios.</li>
+      <li><b>Parquet garantiza contratos:</b> eliminó 2 errores silenciosos de tipos y aceleró hasta −96.3 %.</li>
+      <li><b>Privacy by Design:</b> descartar campos personales antes de escribir Bronce.</li></ul></div>
+    <div class="tarjeta"><h4>Análisis Estadístico</h4><ul>
+      <li><b>Fuera de muestra &gt; AIC:</b> ARIMA tuvo menor AIC, pero SES pronosticó mejor en los 12 meses no vistos.</li>
+      <li><b>Disciplina de la Puerta 3:</b> reportar la falla de Ljung-Box y usar permutaciones ante el rechazo de Mardia.</li>
+      <li><b>Causalidad experimental:</b> el bloqueo (p = 0.013) y la confirmación 5 vs. 5 separaron señal de ruido.</li>
+      <li><b>Un pronóstico vale cuando decide algo:</b> el punto de reorden convierte el índice en una fecha de pedido.</li></ul></div>
+    <div class="tarjeta"><h4>Calidad en Sistemas (SQA)</h4><ul>
+      <li><b>Aseguramiento vs. control:</b> la CI previno regresiones antes de llegar a <code>main</code>.</li>
+      <li><b>Honestidad métrica:</b> en E1 se declaró insuficiente la ventana de 57 minutos; en diciembre se reportó la cobertura diaria aunque baja el número.</li>
+      <li><b>Valor de auditar y ser auditados:</b> 14 hallazgos recibidos y 14 emitidos enseñaron a ver lo que no se ve desde dentro (por ejemplo, H3).</li></ul></div>
+  </div>
+
+  <h3>6.4 Gobernanza y declaración de uso de IA generativa (ISO/IEC 42001)</h3>
+  <p>El equipo utilizó asistentes basados en LLM (Claude Code y Antigravity) para estructurar extractores, pruebas, scripts de laboratorio y
+  borradores documentales, incluido el rediseño del planeador, las evaluaciones ISO y esta versión del reporte. La selección del sector, la entrevista
+  y la entrega al cliente, la obtención de credenciales, la configuración de GitHub Actions y Streamlit, los registros PSP, las auditorías y la
+  validación de cada cifra contra la ejecución real de los scripts fueron realizados y verificados por los integrantes del equipo.</p>
+</section>
+
+<!-- ===================================================================== 7. NEGOCIO -->
+<section class="bloque">
+  <h2>7. Modelo de Negocio, Sostenibilidad y Hoja de Ruta</h2>
+  <p>Para operar más allá del ciclo académico, el observatorio adopta un modelo <b>Open-Core / Freemium</b>: mantiene abiertos los datos públicos
+  derivados (CC BY 4.0) y el código base (MIT) como motor de confianza, y cobra servicios de valor agregado, analítica privada y consultoría territorial B2B.</p>
+  <h3>7.1 Lienzo de modelo de negocio</h3>
+  <div class="tres">
+    <div class="tarjeta"><h4>1. Segmentos de clientes</h4><ul><li>Clínicas veterinarias independientes de Colima (122 en el DENUE) sin analista propio.</li><li>Distribuidoras de medicamentos, vacunas y alimento que planean rutas.</li><li>Colegio de médicos veterinarios y universidades.</li></ul></div>
+    <div class="tarjeta"><h4>2. Propuesta de valor</h4><ul><li>Traduce INEGI y Banxico en fechas de pedido concretas (vacunas y temporadas).</li><li>Perfil de competencia de cada zona con rigor estadístico.</li><li>Datos trazables, auditables y con Sello TDL.</li></ul></div>
+    <div class="tarjeta"><h4>3. Canales y relación</h4><ul><li>Tablero web público como escaparate.</li><li>Boletín mensual y alertas por WhatsApp/correo.</li><li>Alianza gremial y clínicas piloto.</li></ul></div>
+    <div class="tarjeta"><h4>4. Fuentes de ingreso</h4><ul><li><b>Gratuito:</b> tablero público + dataset CC BY 4.0.</li><li><b>Clínica Pro ($299–$499 MXN/mes):</b> alertas semanales de inventario y dólar, pronóstico calibrado con sus ventas.</li><li><b>Inteligencia B2B ($2,500–$4,500 MXN/mes):</b> mapas por AGEB, rutas y reportes trimestrales para distribuidoras.</li></ul></div>
+    <div class="tarjeta"><h4>5. Recursos y actividades clave</h4><ul><li>Pipeline Medallion automatizado y 67 pruebas.</li><li>Mantenimiento de conectores, monitoreo DataOps y actualización de modelos.</li><li>Cumplimiento LFPDPPP para clientes con datos privados.</li></ul></div>
+    <div class="tarjeta"><h4>6. Socios y costos</h4><ul><li>Socios: TecNM Campus Colima, colegio veterinario, proveedores de nube.</li><li>Costo fase piloto: $0 MXN/mes (GitHub Actions + Streamlit Community Cloud).</li><li>Fase comercial: ~$1,500–$2,500 MXN/mes (servidor, base de datos, alertas, dominio).</li></ul></div>
+  </div>
+
+  <h3>7.2 Viabilidad financiera y punto de equilibrio</h3>
+  <p>Gracias al diseño vectorizado (puerta de calidad en 0.12 s y 0.32 MB de RAM a escala real; pipeline completo en menos de 2 segundos), el costo de
+  cómputo es marginal: en fase piloto la infraestructura cuesta $0 MXN/mes. Una operación comercial (servidor administrado, base de datos privada por
+  clínica, alertas y dominio, estimada en $2,200 MXN/mes) alcanza su punto de equilibrio con 6 clínicas en Plan Pro ($399 MXN/mes) o 1 suscripción B2B
+  ($2,500 MXN/mes). Una cartera realista de primer año (15 clínicas Pro + 2 distribuidoras) generaría unos $11,000 MXN/mes recurrentes.</p>
+
+  <h3>7.3 Hoja de ruta técnica y de sostenibilidad (2027)</h3>
+  <table>
+    <tr><th style="width:10%">Trimestre</th><th>Hitos técnicos y de calidad</th><th>Hitos de negocio y adopción</th></tr>
+    <tr><td>Hecho (dic-2026)</td><td>Tablero público verificado; planeador con punto de reorden; ISO/IEC 25010 y 25012 medidas.</td><td>Entrega del tablero a la clínica entrevistada, registrada en video.</td></tr>
+    <tr><td>Q1 2027</td><td>Protección de rama en GitHub (cierre de H3); dos ejecuciones diarias de captura para llevar la cobertura diaria ≥ 95 %; alertas DataOps si el rechazo supera 5 % o pasan 48 h sin ingesta.</td><td>Validar el planeador con 5 clínicas piloto en Colima–Villa de Álvarez y Tecomán.</td></tr>
+    <tr><td>Q2 2027</td><td>Evaluar SARIMA y regresión con rezagos del tipo de cambio para resolver la autocorrelación residual (Ljung-Box).</td><td>Ejecutar el experimento de negocio 2³ (mensaje × imagen × horario) con clínicas piloto y lanzar el boletín semanal.</td></tr>
+    <tr><td>Q3 2027</td><td>Módulo de ingesta privada (cifrado y contrato LFPDPPP) para cruzar ventas reales de cada clínica con la estacionalidad local.</td><td>Convenio de difusión con el colegio veterinario y primeros reportes B2B a distribuidoras.</td></tr>
+    <tr><td>Q4 2027</td><td>Auditoría anual ISO/IEC 25010, 25012 y 42001; versión 2.0 del dataset con más de un año de captura propia.</td><td>Meta: ≥ 15 clínicas Pro + 2 clientes B2B; evaluar replicar el observatorio en Jalisco y Michoacán.</td></tr>
+  </table>
+  <div class="clave"><b>Cierre ejecutivo:</b> el Observatorio Veterinario de Colima demuestra que un equipo pequeño, con disciplina de ingeniería de datos,
+  rigor estadístico y aseguramiento de calidad automatizado, puede construir un producto de datos reproducible, ético y económicamente viable, y
+  entregarlo a un cliente real para que tome mejores decisiones de compra.</div>
+</section>
+
+</body>
+</html>
