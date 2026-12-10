@@ -4,7 +4,7 @@ Observatorio de datos del proyecto integrador **Trusted Data Lab** (TecNM, 2026)
 Observa el mercado de servicios veterinarios para mascotas y lo cruza con el tipo de cambio,
 que encarece medicamentos, vacunas y alimento importados.
 
-**Tablero público:** https://tdl-observatorio-colima.streamlit.app
+**Tablero público:** https://observatorio-vet-colima.streamlit.app
 
 ## Qué observa
 

@@ -1,6 +1,6 @@
 # Entrega E0 · Observatorio veterinario de Colima
 
-Equipo: José Miguel Castellanos · Leonardo Rodríguez García · Etiqueta: `e0` · Tablero: _pendiente_
+Equipo: José Miguel Castellanos · Leonardo Rodríguez García · Etiqueta: `e0` · Tablero: https://observatorio-vet-colima.streamlit.app (publicado el 9-dic-2026)
 
 > Entrega tardía: la fecha era el 6 de noviembre y se entrega el 26 de noviembre.
 

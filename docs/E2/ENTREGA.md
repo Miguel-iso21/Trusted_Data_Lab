@@ -1,6 +1,6 @@
 # Entrega E2 · Observatorio veterinario de Colima
 
-Equipo: José Miguel Castellanos · Leonardo Rodríguez García · Etiqueta: `e2` · Tablero: _https://tdl-observatorio-colima.streamlit.app_
+Equipo: José Miguel Castellanos · Leonardo Rodríguez García · Etiqueta: `e2` · Tablero: _https://observatorio-vet-colima.streamlit.app_
 
 ## Resumen en tres líneas
 

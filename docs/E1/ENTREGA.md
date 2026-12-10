@@ -1,6 +1,6 @@
 # Entrega E1 · Observatorio veterinario de Colima
 
-Equipo: José Miguel Castellanos · Leonardo Rodríguez García · Etiqueta: `e1` · Tablero: _pendiente_
+Equipo: José Miguel Castellanos · Leonardo Rodríguez García · Etiqueta: `e1` · Tablero: https://observatorio-vet-colima.streamlit.app (publicado el 9-dic-2026)
 
 ## Resumen en tres líneas
 

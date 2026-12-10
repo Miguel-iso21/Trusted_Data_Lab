@@ -78,7 +78,7 @@ informales no aparecen, así que la competencia real puede ser un poco mayor.
 1. **Diciembre:** asegura **vacunas**, que es lo que más se te acaba, antes del pico del mes.
 2. **Diciembre:** adelanta lo importado que no caduque, antes del alza de enero.
 3. **Enero y febrero:** compra solo reposición; son los meses más flojos.
-4. **Cada semana:** usa el **Planeador de compras** del tablero. Pones cuántas unidades tienes y
+4. **Cada semana:** usa el **Planeador de compras** del tablero (https://observatorio-vet-colima.streamlit.app). Pones cuántas unidades tienes y
    cuántas usas por semana, y te dice **qué día pedir y cuánto**, ya ajustado por temporada.
 
 ## De dónde salen estos datos

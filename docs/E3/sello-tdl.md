@@ -3,7 +3,7 @@
 **Observatorio:** Observatorio Veterinario de Colima
 **Equipo:** José Miguel Castellanos · Leonardo Rodríguez García
 **Repositorio:** https://github.com/Miguel-iso21/Trusted_Data_Lab · **Etiqueta:** `e3`
-**Tablero público:** https://tdl-observatorio-colima.streamlit.app
+**Tablero público:** https://observatorio-vet-colima.streamlit.app
 
 ---
 
