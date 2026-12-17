@@ -1,2 +1,2 @@
 modelo,ljung_box_p,pasa
-Suavizamiento simple,2.6392851653554127e-05,False
+"ARIMA(2, 1, 0)",0.0418249238554693,False
